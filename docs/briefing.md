@@ -51,7 +51,7 @@ Início e Sobre têm **fundo liso, sem cards** (a sensação de "piscina infinit
 - Nome: Felipe Barbosa.
 - Primeira frase (a que está no site, aprovada em 07/12/2026): "Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade." Fala só do que ele faz hoje. Nada de "AI engineer".
 - Botões: **Currículo** (principal, com ícone de download), Ver projetos (secundário), Falar comigo (secundário, leva a `#contato`). O Falar comigo voltou em 07/12/2026; o Felipe ainda quer conversar sobre ele depois.
-- **O mascote fica em cima do nome** (ver seção 8). Enquanto o novo não existe, o espaço fica reservado e vazio.
+- **O mascote fica deitado em cima do nome** (ver seção 8).
 - Sem marca-texto em nenhuma frase.
 - Não repetir o selo `{ backend developer }` nem o "Olá, eu sou" do site atual.
 
@@ -146,10 +146,11 @@ Os dois temas existem na primeira versão. O padrão é **escuro** (decisão do 
 
 ## 8. O mascote
 
-- Um **gato âmbar** (token `amber`) **com rabo de cobra** em oliva (token `primary`). Vai ser **refeito do zero** pelo Felipe, animado no **Rive** (decisão de 07/12/2026). O gato-serpente antigo (`cat-snake.js`) sai do site.
+- Um **gato âmbar** (token `amber`) **com rabo de cobra** em oliva (token `primary`), animado no **Rive** (decisão de 07/12/2026). O gato-serpente antigo (`cat-snake.js`) saiu do site.
+- O desenho **MASTER** é do Felipe (`design/mascote/master.png`): gato deitado, um olho em círculo e outro em X com cicatriz, patas claras, rabo de cobra listrado com olho e sorriso. Toda pose nova segue ele. As cores do site são as dos tokens, não as do desenho (decisão de 07/12/2026).
 - Lugares previstos: **em cima do nome**, no Início, e **espiando de dentro da caixa** do Contato. Poses, reações e o tema escuro viram estados da animação no Rive, não código.
-- Enquanto o novo não existe, o site sai **sem mascote**, com o espaço reservado e vazio (tamanho e deslocamento em variáveis CSS).
-- A IA **nunca** desenha, gera ou sugere o gato, nem provisório, nem emoji, nem imagem de banco.
+- Animações da v1: respirar, rabo balançando e cobra piscando. No tema escuro o contorno fica fraco (`border-strong`). Tamanho e deslocamento em variáveis CSS.
+- A IA vetoriza e anima no Rive a partir do desenho do Felipe (decisão dele em 07/12/2026). Nunca inventa personagem, pose ou desenho fora disso, nem emoji, nem imagem de banco.
 - É decorativo: não é botão, não tem texto, fica escondido de leitor de tela.
 - Com `prefers-reduced-motion`, fica parado.
 
@@ -190,7 +191,7 @@ A estrutura de pastas e as regras técnicas ficam no `CLAUDE.md`.
 
 ## 10. Fora da primeira versão
 
-- O mascote novo (o espaço fica reservado), a animação dos tijolos e a da caixa do Contato abrindo e fechando (a caixa entra parada e aberta)
+- A pose da caixa do Contato, a animação dos tijolos e a da caixa do Contato abrindo e fechando (a caixa entra parada e aberta)
 - Qualquer 3D
 - `/aprendizado`, `/clientes` e a tela de escolha da home
 - Inglês e botão de idioma
@@ -208,7 +209,7 @@ Se o prazo apertar, **animação e 3D saem primeiro**. O Felipe pretende usar ag
 ## 12. O que a IA nunca faz
 
 1. Inventar texto, número, projeto, cliente, depoimento, imagem, logo ou link.
-2. Desenhar ou gerar o mascote.
+2. Inventar o mascote fora do desenho do Felipe.
 3. Trazer framework de interface (React, Vue etc.) ou biblioteca nova sem explicar o porquê no `CLAUDE.md` e sem o Felipe aprovar.
 4. Usar card no Início, no Sobre ou no Contato.
 4b. Colocar foto do Felipe no site.
@@ -244,7 +245,7 @@ Fechadas em 07/12/2026: navbar como está; lambe-lambes; ordem Início → Proje
 - `files/cv.pdf` (o CV atual serve)
 - Textos do site atual de felipebsa.github.io (Sobre, trajetória, descrições das conquistas), se ele quiser trocar os que estão
 - Os textos do site, escritos pelo Felipe (a IA não reescreve). Enquanto isso, vale o texto do site atual e as frases propostas
-- O mascote novo no Rive (arquivo `.riv`), a partir das imagens base dele
+- As outras poses do mascote (como a da caixa do Contato), desenhadas por ele
 - Escolher e comprar o domínio
 - Atualizar bio e README do perfil do GitHub (ainda dizem "estágio") junto com o CV novo
 
