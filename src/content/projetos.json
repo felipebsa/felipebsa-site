@@ -1,0 +1,57 @@
+[
+  {
+    "id": "nippon",
+    "ordem": 1,
+    "nome": "Nippon Detail & Custom",
+    "carimbo": "Em produção, cliente real",
+    "descricao": "Gestão completa para uma empresa de estética automotiva, em uso real com cliente pagante. Autenticação, clientes e veículos, serviços, estoque, financeiro e agenda de entregas.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "JWT"
+    ],
+    "site": "https://nippon-detail.netlify.app",
+    "repositorio": "https://github.com/felipebsa/Nippon-System",
+    "imagem": "../assets/img/projetos/nippon.webp"
+  },
+  {
+    "id": "loctis",
+    "ordem": 2,
+    "nome": "LOCTIS",
+    "carimbo": "MVP pronto, deploy em andamento",
+    "descricao": "SaaS multi-tenant para locadores: imóveis, contratos, clientes e controle financeiro, em espaços isolados por locador.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "repositorio": "https://github.com/felipebsa/LocTis",
+    "imagem": "../assets/img/projetos/loctis.webp"
+  },
+  {
+    "id": "cvvj",
+    "ordem": 3,
+    "nome": "CVVJ",
+    "descricao": "Organiza uma coleção de veículos antigos: cadastro, histórico de serviços, upload de imagens e controle de status.",
+    "stacks": [
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite"
+    ],
+    "repositorio": "https://github.com/felipebsa/cvvj",
+    "imagem": "../assets/img/projetos/cvvj.webp"
+  },
+  {
+    "id": "contractsys",
+    "ordem": 4,
+    "nome": "Contractsys",
+    "descricao": "Gestão de contratos de locação, com login e upload de documentos.",
+    "stacks": [
+      "Flask",
+      "SQLite",
+      "Jinja2"
+    ],
+    "repositorio": "https://github.com/felipebsa/Contractsys",
+    "imagem": "../assets/img/projetos/contractsys.webp"
+  }
+]

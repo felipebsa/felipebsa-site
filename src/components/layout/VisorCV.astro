@@ -1,0 +1,36 @@
+---
+/**
+ * Visor do currículo: abre ao clicar em qualquer link com `data-abrir-cv` (src/scripts/visor-cv.ts).
+ * Os links clicáveis por cima da imagem vêm de src/content/cv-links.json,
+ * que o scripts/cv_para_site.py gera quando o PDF muda.
+ */
+import { Image } from "astro:assets";
+import SetaVoltar from "../ui/SetaVoltar.astro";
+import cv from "../../assets/img/cv.webp";
+import cvLinks from "../../content/cv-links.json";
+import perfil from "../../content/perfil.json";
+---
+
+<div id="cv-visor" class="cv-visor" role="dialog" aria-modal="true" aria-label={`Currículo de ${perfil.nome}`} hidden>
+  <div class="tijolos" aria-hidden="true"></div>
+  <div class="mx-auto max-w-[860px] px-4 pb-16 pt-6 md:px-8 md:pt-10">
+    <div class="cv-barra">
+      <SetaVoltar id="cv-voltar" />
+      <a href={perfil.cv} download="Felipe-Barbosa-curriculo.pdf" class="btn btn-cv">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+        Baixar PDF
+      </a>
+    </div>
+    <div class="cv-papel">
+      <Image src={cv} alt={`Currículo de ${perfil.nomeCompleto}`} loading="lazy" decoding="async" />
+      {cvLinks.map((l) => (
+        <a href={l.url} target="_blank" rel="noopener" style={`left:${l.left}%;top:${l.top}%;width:${l.width}%;height:${l.height}%`} aria-label={l.url}></a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  // O Astro junta e otimiza este script; ele roda uma vez quando a página carrega.
+  import "../../scripts/visor-cv";
+</script>

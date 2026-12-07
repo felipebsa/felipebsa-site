@@ -30,4 +30,17 @@ const { pose } = Astro.props;
     left: calc(100% - var(--mascote-largura) + var(--mascote-x));
     bottom: calc(100% - var(--mascote-y));
   }
+  /* Espiando da caixa do Contato: a base encosta na boca da caixa,
+     que fica 78/440 da altura do topo da caixa acima da frente. */
+  .mascote[data-pose="caixa"] {
+    position: absolute;
+    z-index: 1;
+    left: 56%;
+    width: clamp(150px, 17vw, 240px);
+    bottom: 100%;
+    margin-bottom: calc(max(100vw * 440 / 1440, 7rem) * 78 / 440 + 3px);
+  }
+  @media (max-width: 639px) {
+    .mascote[data-pose="caixa"] { left: auto; right: 6%; }
+  }
 </style>

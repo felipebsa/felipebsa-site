@@ -1,0 +1,41 @@
+[
+  {
+    "id": "medalha-prata",
+    "ordem": 1,
+    "icone": "medalha-prata",
+    "data": "mai/2025",
+    "texto": "Medalha de Prata, OBMASP (SEDUC-SP)",
+    "detalhe": "Olimpíada Paulista de Matemática das Escolas, nível 3"
+  },
+  {
+    "id": "medalha-bronze",
+    "ordem": 2,
+    "icone": "medalha-bronze",
+    "data": "jun/2025",
+    "texto": "Medalha de Bronze, OLISP (SEDUC-SP)",
+    "detalhe": "Olimpíada Paulista de Interpretação de Texto, nível 3"
+  },
+  {
+    "id": "moedas",
+    "ordem": 3,
+    "icone": "moedas",
+    "data": "set/2025",
+    "texto": "Destaque, OLITEF 68/74 (B3 e STN)",
+    "detalhe": "Olimpíada de Educação Financeira, nível 3"
+  },
+  {
+    "id": "roseta",
+    "ordem": 4,
+    "icone": "roseta",
+    "data": "out/2025",
+    "texto": "Menção Honrosa, OBMEP (IMPA)",
+    "detalhe": "Olimpíada Brasileira de Matemática das Escolas Públicas, nível 3, fase 2"
+  },
+  {
+    "id": "baloes",
+    "ordem": 5,
+    "icone": "baloes",
+    "texto": "Certificado de inglês, nível B2",
+    "detalhe": "Proficiência intermediária-avançada"
+  }
+]

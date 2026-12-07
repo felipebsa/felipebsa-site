@@ -1,0 +1,12 @@
+/* Peças pequenas usadas em várias seções: seta dos links externos, botões que afundam no clique. */
+@layer components {
+  /* Setinha dos links externos (desenhada, no lugar do caractere ↗) */
+  .icone-seta { width: .8em; height: .8em; flex: none; transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  .btn-pequeno:hover .icone-seta { transform: translate(1px, -1px); }
+  .repo-seta { display: inline-flex; vertical-align: middle; }
+
+  /* Botões respondem ao clique: afundam um pouquinho */
+  .btn, .btn-pequeno, .seta-voltar, #tema-botao, .caixa-btn-email, .caixa-btn-copiar { transition-property: background-color, color, border-color, filter, transform; transition-duration: .16s; transition-timing-function: cubic-bezier(.23,1,.32,1); }
+  .btn:active, .btn-pequeno:active, .seta-voltar:active, #tema-botao:active { transform: scale(.97); }
+  .card-estudos:active { transform: scale(.985); }
+}

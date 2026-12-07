@@ -1,8 +1,12 @@
 ---
 /**
- * Layout de todas as páginas: <head> (SEO, fontes, tema), fundo de tijolos e link "pular para o conteúdo".
- * Uma página usa assim:  <Base titulo="..." descricao="..."> conteúdo </Base>
- * O que a página põe dentro cai no <slot />.
+ * Layout de todas as páginas: <head> (SEO, fontes, tema) e a estrutura do <body>.
+ *
+ * Três "slots" (lugares onde a página encaixa o conteúdo dela):
+ *  - slot="cabecalho": antes de tudo (a navbar);
+ *  - slot padrão: o conteúdo, dentro de #pagina, com o fundo de tijolos;
+ *  - slot="fora": telas que cobrem a página (portal, visor do CV). Ficam fora de #pagina
+ *    porque, quando abrem, #pagina e o cabeçalho ficam `inert` (sem foco nem clique).
  */
 import "../styles/global.css";
 
@@ -41,9 +45,11 @@ const { titulo, descricao } = Astro.props;
   </head>
   <body class="min-h-screen">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">Pular para o conteúdo</a>
-    <div class="relative isolate">
+    <slot name="cabecalho" />
+    <div class="relative isolate" id="pagina">
       <div class="tijolos" aria-hidden="true"></div>
       <slot />
     </div>
+    <slot name="fora" />
   </body>
 </html>

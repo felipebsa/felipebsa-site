@@ -1,0 +1,50 @@
+/* Navbar: no topo larga e transparente; ao descer vira pílula (telas menores) ou coluna lateral (1536px+). JS em src/scripts/navbar.ts. */
+@layer components {
+  /* Navbar flutuante: no topo é larga e transparente; ao rolar encolhe numa pílula com fundo desfocado */
+  .navbar { position: absolute; top: .85rem; left: 50%; z-index: 40; transform: translateX(-50%); width: calc(100% - 1.5rem); max-width: 1180px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem .5rem .45rem 1rem; border: 1px solid transparent; border-radius: 1rem; background: transparent; transition: max-width .55s cubic-bezier(.65,0,.25,1), padding .4s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease; }
+  /* No topo fica do jeito de sempre. Depois que passa do Início (site.js põe .flutuando),
+     ela desce junto como uma pílula compacta com fundo desfocado, pra o Currículo estar sempre à mão. */
+  .navbar.flutuando { position: fixed; max-width: 46rem; padding: .35rem .4rem .35rem .6rem; background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 .8rem 2rem -1rem rgba(0,0,0,.55); animation: navbar-desce .45s cubic-bezier(.2,.7,.2,1); }
+  @keyframes navbar-desce { from { opacity: 0; transform: translate(-50%, -130%); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @media (prefers-reduced-motion: reduce) { .navbar.flutuando { animation: none; } }
+  /* No celular tem menu, que abre numa pílula. */
+  @media (max-width: 767px) {
+    .navbar { flex-wrap: wrap; justify-content: flex-end; }
+    .navbar.flutuando { max-width: 13rem; }
+    .navbar.menu-aberto { max-width: 15.5rem; padding: .35rem .4rem .35rem .6rem; background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 .8rem 2rem -1rem rgba(0,0,0,.55); }
+  }
+  /* Coluna lateral (PC largo, depois de descer um pouco): os itens voam em curva pro canto superior esquerdo (site.js).
+     Só a partir de 1536px, porque abaixo disso a coluna ficaria por cima do conteúdo. */
+  @media (min-width: 1536px) {
+    .navbar.lateral { position: fixed; top: 1.6rem; left: 1.5rem; transform: none; width: auto; max-width: none;
+      flex-direction: column; align-items: flex-start; gap: 1.75rem; padding: 0; background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; animation: none; }
+    .navbar.lateral > ul { flex-direction: column; align-items: flex-start; gap: .1rem; }
+    .navbar.lateral > div { flex-direction: row; align-items: center; gap: .5rem; }
+    .navbar.lateral .nav-link { display: flex; align-items: center; gap: .65rem; padding: .45rem 0; border-radius: 0; background: none; font-size: 1rem; font-weight: 500; color: var(--ink-muted); }
+    .navbar.lateral .nav-link::before { content: ""; height: 1.5px; width: 1rem; border-radius: 2px; background: currentColor; transition: width .3s ease; }
+    .navbar.lateral .nav-link:hover, .navbar.lateral .nav-link[aria-current="true"] { background: none; color: var(--ink); }
+    .navbar.lateral .nav-link:hover::before, .navbar.lateral .nav-link[aria-current="true"]::before { width: 1.75rem; }
+    .navbar.lateral .nav-link[aria-current="true"] { color: var(--primary); }
+    .navbar.lateral .btn-cv { padding: .7rem 1rem !important; font-size: .9rem; border-radius: .7rem !important; }
+    .navbar.lateral .btn-cv svg { width: 1rem; height: 1rem; }
+    .navbar.lateral #tema-botao { width: 2.75rem; height: 2.75rem; border-radius: .7rem; }
+    .navbar.lateral #tema-botao svg { width: 1.2rem; height: 1.2rem; }
+  }
+  .menu-botao { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .65rem; color: var(--ink); }
+  .menu-botao span { position: absolute; left: 50%; width: 1.1rem; height: 2px; margin-left: -.55rem; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.65,0,.25,1), opacity .2s; }
+  .menu-botao span:nth-child(1) { transform: translateY(-6px); }
+  .menu-botao span:nth-child(3) { transform: translateY(6px); }
+  .menu-aberto .menu-botao span:nth-child(1) { transform: rotate(45deg); }
+  .menu-aberto .menu-botao span:nth-child(2) { opacity: 0; }
+  .menu-aberto .menu-botao span:nth-child(3) { transform: rotate(-45deg); }
+  .menu-celular { display: grid; grid-template-rows: 0fr; width: 100%; transition: grid-template-rows .4s cubic-bezier(.65,0,.25,1); }
+  .menu-celular > ul { min-height: 0; overflow: hidden; }
+  .menu-celular li { min-height: 0; opacity: 0; transform: translateY(-.4rem); transition: opacity .25s, transform .3s; }
+  .menu-aberto .menu-celular { grid-template-rows: 1fr; }
+  .menu-aberto .menu-celular > ul { padding: .4rem 0 .2rem; }
+  .menu-aberto .menu-celular li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 40ms + 80ms); }
+  .menu-link { display: block; padding: .7rem .75rem; font-size: 1rem; }
+  .nav-link { display: inline-block; padding: .45rem .75rem; border-radius: .65rem; font-size: .86rem; font-weight: 500; white-space: nowrap; color: var(--ink-muted); transition: background .2s, color .2s; }
+  .nav-link:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+  .nav-link[aria-current="true"] { background: var(--primary-soft); color: var(--primary); }
+}

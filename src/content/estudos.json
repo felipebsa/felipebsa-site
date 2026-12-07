@@ -1,0 +1,110 @@
+[
+  {
+    "id": "Backend-Learning",
+    "ordem": 1,
+    "nome": "Backend-Learning",
+    "url": "https://github.com/felipebsa/Backend-Learning",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "Pytest"
+    ],
+    "descricao": "Da primeira rota no FastAPI até SQLAlchemy 2.0, injeção de dependência, migrations com Alembic e testes com Pytest."
+  },
+  {
+    "id": "architecture-studies",
+    "ordem": 2,
+    "nome": "architecture-studies",
+    "url": "https://github.com/felipebsa/architecture-studies",
+    "tags": [
+      "Arquitetura",
+      "Padrões",
+      "SOLID",
+      "SRP",
+      "DIP"
+    ],
+    "descricao": "Teoria de arquitetura de software (estilos arquiteturais, padrões, SOLID, inversão de dependência), ligada aos meus projetos como LocTis e Nippon-System."
+  },
+  {
+    "id": "sql-study",
+    "ordem": 3,
+    "nome": "sql-study",
+    "url": "https://github.com/felipebsa/sql-study",
+    "tags": [
+      "PostgreSQL"
+    ],
+    "descricao": "SQL puro no PostgreSQL (JOINs, GROUP BY, HAVING e subqueries) usando o schema real do Nippon, sem o ORM no meio."
+  },
+  {
+    "id": "hackerrank_studies",
+    "ordem": 4,
+    "nome": "hackerrank_studies",
+    "url": "https://github.com/felipebsa/hackerrank_studies",
+    "tags": [
+      "Python"
+    ],
+    "descricao": "Prática diária de lógica de programação e Python no HackerRank, com todos os desafios e notas em inglês, para manter os fundamentos afiados para entrevistas técnicas."
+  },
+  {
+    "id": "JS-Studies",
+    "ordem": 5,
+    "nome": "JS-Studies",
+    "url": "https://github.com/felipebsa/JS-Studies",
+    "tags": [
+      "JavaScript",
+      "HTML5"
+    ],
+    "descricao": "JavaScript com foco em consumir APIs REST no front, para entender o outro lado das rotas que eu escrevo."
+  },
+  {
+    "id": "Language-C",
+    "ordem": 6,
+    "nome": "Language-C",
+    "url": "https://github.com/felipebsa/Language-C",
+    "tags": [
+      "C",
+      "C++"
+    ],
+    "descricao": "C e C++ do curso técnico: ponteiros, structs e listas de algoritmos, também como treino para OBI."
+  },
+  {
+    "id": "frontend-study",
+    "ordem": 7,
+    "nome": "frontend-study",
+    "url": "https://github.com/felipebsa/frotend-study",
+    "tags": [
+      "Tailwind CSS",
+      "React",
+      "Next.js"
+    ],
+    "descricao": "Tailwind CSS, React e Next.js, do básico ao avançado, com notas e pequenos experimentos."
+  },
+  {
+    "id": "ai-study",
+    "ordem": 8,
+    "nome": "ai-study",
+    "url": "https://github.com/felipebsa/ai-study",
+    "tags": [
+      "LLMs",
+      "Agentes",
+      "MCP",
+      "Prompts"
+    ],
+    "descricao": "Como funcionam IA, agentes e MCP, e como usar isso para construir e revisar sites."
+  },
+  {
+    "id": "web-business-study",
+    "ordem": 9,
+    "nome": "web-business-study",
+    "url": "https://github.com/felipebsa/web-business-study",
+    "tags": [
+      "SEO",
+      "Pagamentos",
+      "CI/CD",
+      "GitHub Actions"
+    ],
+    "descricao": "SEO, pagamentos, CI/CD e venda de sites para negócios locais."
+  }
+]
