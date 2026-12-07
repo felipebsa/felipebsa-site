@@ -2,7 +2,8 @@
  * Mascote no Rive: carrega o .riv em cada <canvas data-mascote-riv> e liga os controles.
  *
  * O arquivo do Rive tem um View Model "Mascote" com dois botões (booleanos):
- *  - escuro: troca as cores do gato para o tema escuro;
+ *  - escuro: avisa o Rive do tema escuro (hoje o contorno fica preto nos dois temas,
+ *    mas o botão continua ligado para dar para mudar a cor só no .riv, sem mexer aqui);
  *  - parado: congela tudo na pose do desenho (para quem pede menos movimento).
  * A state machine "Mascote" já é a padrão do artboard, então começa sozinha.
  */

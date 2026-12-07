@@ -110,7 +110,7 @@ Gato laranja com rabo de cobra, no Rive. O desenho é do Felipe: `design/mascote
 - No Rive: artboard `Mascote`, state machine `Mascote` (padrão) e View Model `Mascote` com os booleanos `escuro` e `parado` e os números `olharX` e `olharY` (-1 a 1, a pupila da cobra segue o mouse) (no Rive novo, inputs da state machine estão obsoletos; o controle é por View Model).
 - No site: `Mascote.astro` desenha o `<canvas>` e `scripts/mascote.ts` carrega o Rive só depois que a página aparece, com `stateMachine: "Mascote"` e `autoBind: true`, liga `escuro` ao evento `tema-mudou` e `parado` ao `prefers-reduced-motion`. O `.wasm` do Rive é servido pelo próprio site, não por CDN.
 - Poses: só `nome` (deitado em cima do nome) tem arquivo. `caixa` continua espaço vazio.
-- Cores: as do **master**, não os tokens (decisão do Felipe em 07/12/2026: o mascote é uma ilustração e é exceção à regra dos tokens). Só o contorno muda no escuro, para `border-strong`.
+- Cores: as do **master**, não os tokens (decisão do Felipe em 07/12/2026: o mascote é uma ilustração e é exceção à regra dos tokens). O contorno fica preto (o do desenho) nos dois temas (decisão do Felipe em 07/12/2026).
 - Movimento: forte, com a energia do mascote antigo (`cat-snake.js`), mas organizado no Rive. A cobra é um corpo de ossos que avança, recua e ondula; a cabeça do gato e as orelhas mexem; a cobra e o gato seguem o mouse.
 - Arte em partes: `design/mascote/vetorizar.py` gera o SVG em partes (corpo, cabeça, orelhas, pata, cabeça e corpo da cobra) a partir do master.
 
