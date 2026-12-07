@@ -31,6 +31,9 @@ async function iniciar(canvas: HTMLCanvasElement) {
   const rive = new Rive({
     src: canvas.dataset.mascoteRiv!,
     canvas,
+    // Sem isso o runtime web toca só a primeira animação do arquivo (a respiração)
+    // e ignora a state machine, que é quem toca rabo, piscar, tema e olhar.
+    stateMachine: "Mascote",
     autoplay: true,
     // autoBind liga a instância padrão do View Model à animação; sem isso
     // os botões escuro/parado não teriam efeito.
