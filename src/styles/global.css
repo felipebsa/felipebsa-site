@@ -1,0 +1,38 @@
+/* Entrada do CSS do site. A ordem importa: Tailwind, tokens da marca, depois o resto. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./fontes.css";
+@import "./base.css";
+
+/* O tema é escolhido pelo atributo data-theme no <html> (não pelo sistema),
+   então a variante `dark:` do Tailwind passa a seguir esse atributo. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens da marca viram classes do Tailwind: bg-primary, text-ink, border-border...
+   `inline` faz a classe usar a variável CSS (var(--primary)), então troca sozinha com o tema. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-sage: var(--sage);
+  --color-brown: var(--brown);
+  --color-on-brown: var(--on-brown);
+  --color-amber: var(--amber);
+  --color-on-amber: var(--on-amber);
+  --color-peach: var(--peach);
+  --color-on-peach: var(--on-peach);
+  --color-focus: var(--focus);
+
+  /* Igual ao site antigo: `font-display` é a Fraunces (usada nos h1–h3 do código atual). */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-grotesk: "Space Grotesk Variable", system-ui, sans-serif;
+}
