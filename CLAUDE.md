@@ -104,13 +104,15 @@ Início (`#inicio`) → Projetos (`#projetos`) → Tecnologias (`#tecnologias`) 
 
 ## O mascote
 
-Gato âmbar com rabo de cobra, no Rive. O desenho é do Felipe: `design/mascote/master.png` é o **MASTER**, e toda pose nova segue ele (cores dos tokens, contorno grosso, pelo serrilhado, cobra listrada). Decisão de 07/12/2026: o Felipe desenha, e a IA vetoriza e anima no Rive sempre a partir do desenho dele, sem inventar personagem nem pose que ele não pediu.
+Gato laranja com rabo de cobra, no Rive. O desenho é do Felipe: `design/mascote/master.png` é o **MASTER**, e toda pose nova segue ele (cores do próprio desenho, contorno grosso, pelo serrilhado, cobra listrada). Decisão de 07/12/2026: o Felipe desenha, e a IA vetoriza e anima no Rive sempre a partir do desenho dele, sem inventar personagem nem pose que ele não pediu.
 
 - Fonte: projeto Rive CLI `cat-snake` no computador do Felipe (`scene.rml`). O build gera o `.riv`, que vai para `public/rive/mascote.riv`. No plano grátis do Rive o arquivo sai com a tela de abertura do Rive; sem ela, só no plano pago.
 - No Rive: artboard `Mascote`, state machine `Mascote` (padrão) e View Model `Mascote` com os booleanos `escuro` e `parado` e os números `olharX` e `olharY` (-1 a 1, a pupila da cobra segue o mouse) (no Rive novo, inputs da state machine estão obsoletos; o controle é por View Model).
 - No site: `Mascote.astro` desenha o `<canvas>` e `scripts/mascote.ts` carrega o Rive só depois que a página aparece, com `stateMachine: "Mascote"` e `autoBind: true`, liga `escuro` ao evento `tema-mudou` e `parado` ao `prefers-reduced-motion`. O `.wasm` do Rive é servido pelo próprio site, não por CDN.
 - Poses: só `nome` (deitado em cima do nome) tem arquivo. `caixa` continua espaço vazio.
-- Cores: `amber` (corpo), `peach` (sombra e cicatriz), `brown` (orelha), `primary` e `sage` (listras do rabo), `bg` (patas, peito, olhos), contorno do desenho; no escuro o contorno vira `border-strong`.
+- Cores: as do **master**, não os tokens (decisão do Felipe em 07/12/2026: o mascote é uma ilustração e é exceção à regra dos tokens). O contorno fica preto (o do desenho) nos dois temas (decisão do Felipe em 07/12/2026).
+- Movimento: forte, com a energia do mascote antigo (`cat-snake.js`), mas organizado no Rive. A cobra é um corpo de ossos que avança, recua e ondula; a cabeça do gato e as orelhas mexem; a cobra e o gato seguem o mouse.
+- Arte em partes: `design/mascote/vetorizar.py` gera o SVG em partes (corpo, cabeça, orelhas, pata, cabeça e corpo da cobra) a partir do master.
 
 ## Marca (regra, não sugestão)
 
@@ -118,7 +120,7 @@ Fonte da verdade: `design/tokens.json`, espelhado em `src/styles/tokens.css`. Us
 
 - Tema **escuro é o padrão**; claro com botão de trocar, escolha guardada (com `try/catch`). Todo componente funciona nos dois.
 - Fontes: Space Grotesk (títulos), Inter (texto), JetBrains Mono (títulos pequenos, stacks), Fraunces só na capitular. Todas locais.
-- `primary` (oliva) é a cor de força. `amber` só no botão de Currículo e no mascote. `peach` só em detalhe pequeno. `brown` em títulos pequenos e na caixa.
+- `primary` (oliva) é a cor de força. `amber` só no botão de Currículo. `peach` só em detalhe pequeno. `brown` em títulos pequenos e na caixa.
 - `sage` nunca é texto. `amber`/`peach` no claro só como fundo, com `on-amber`/`on-peach`. `brown` no escuro nunca é texto. `violet` só em realce de código.
 - Foco: 2px sólido com 2px de folga, token `focus`.
 - Cursor: ponteiro oliva (claro) / creme (escuro), mãozinha em links e botões.
