@@ -1,0 +1,49 @@
+---
+/**
+ * Layout de todas as páginas: <head> (SEO, fontes, tema), fundo de tijolos e link "pular para o conteúdo".
+ * Uma página usa assim:  <Base titulo="..." descricao="..."> conteúdo </Base>
+ * O que a página põe dentro cai no <slot />.
+ */
+import "../styles/global.css";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#232a14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!--
+      is:inline = o Astro não processa este script, ele vai direto no HTML.
+      Precisa rodar antes da página aparecer, senão ela pisca no tema errado.
+      Tema guardado no navegador (pode falhar, por isso o try/catch). Padrão: escuro.
+    -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("tema");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">Pular para o conteúdo</a>
+    <div class="relative isolate">
+      <div class="tijolos" aria-hidden="true"></div>
+      <slot />
+    </div>
+  </body>
+</html>

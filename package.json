@@ -1,9 +1,20 @@
 {
-  "name": "site-felipe-barbosa",
+  "name": "site-felipe",
+  "type": "module",
   "private": true,
   "scripts": {
-    "css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --minify",
-    "css:watch": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --watch"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
-  "devDependencies": { "tailwindcss": "^3.4.0" }
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
 }

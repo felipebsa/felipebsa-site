@@ -1,0 +1,33 @@
+---
+/**
+ * Espaço do mascote (gato âmbar com rabo de cobra, feito no Rive).
+ *
+ * Hoje: só o espaço reservado, vazio. O mascote antigo (cat-snake.js) saiu do site.
+ *
+ * Quando o arquivo public/rive/mascote.riv existir, este componente vai:
+ *  1. desenhar um <canvas> aqui dentro;
+ *  2. carregar o runtime do Rive (@rive-app/canvas) só depois que a página aparecer;
+ *  3. ligar a state machine, usando `pose` e o tema (claro/escuro) como inputs.
+ * Com prefers-reduced-motion, o mascote fica parado.
+ *
+ * Uso:  <Mascote pose="nome" />   (em cima do nome, no Início)
+ *       <Mascote pose="caixa" />  (espiando da caixa do Contato)
+ */
+interface Props {
+  pose: "nome" | "caixa";
+}
+const { pose } = Astro.props;
+---
+
+<div class="mascote" data-pose={pose} aria-hidden="true"></div>
+
+<style>
+  /* Tamanho e posição vêm das variáveis --mascote-* em src/styles/base.css. */
+  .mascote[data-pose="nome"] {
+    position: absolute;
+    pointer-events: none;
+    width: var(--mascote-largura);
+    left: calc(100% - var(--mascote-largura) + var(--mascote-x));
+    bottom: calc(100% - var(--mascote-y));
+  }
+</style>

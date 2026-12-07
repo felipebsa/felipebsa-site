@@ -1,0 +1,10 @@
+# O Netlify roda isto a cada push na main.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Provisório (302) até a home existir.
+[[redirects]]
+  from = "/"
+  to = "/tecnico"
+  status = 302
