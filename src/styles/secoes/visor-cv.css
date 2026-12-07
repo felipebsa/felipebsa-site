@@ -1,0 +1,17 @@
+/* Visor do currículo. JS em src/scripts/visor-cv.ts. */
+@layer components {
+  /* ---------- Visor do currículo (site.js abre e fecha) ---------- */
+  /* Sempre no verde escuro de tijolos, nos dois temas: o papel branco do CV destaca melhor */
+  .cv-visor { --tijolo-traco: #f2eee3; --tijolo-opacidade: .14; --amber: #e8c16e; --on-amber: #1b2010; --focus: #e8c16e;
+    position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; isolation: isolate; background: #232a14; color: #f2eee3; }
+  .cv-visor[hidden] { display: none; }
+  .cv-visor .tijolos { position: fixed; }
+  .cv-barra { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+  .cv-papel { position: relative; background: #fff; border-radius: .35rem; overflow: hidden; box-shadow: 0 1.2rem 2.4rem -1.4rem rgba(0,0,0,.7); }
+  .cv-papel img { display: block; width: 100%; height: auto; }
+  .cv-papel a { position: absolute; border-radius: .2rem; }
+  .cv-papel a:hover, .cv-papel a:focus-visible { background: rgba(79,91,42,.12); }
+  .cv-visor .cv-papel, .cv-visor .cv-barra { opacity: 0; transform: translateY(1rem); }
+  .cv-visor.aberto .cv-papel, .cv-visor.aberto .cv-barra { opacity: 1; transform: none; transition: opacity .45s ease .25s, transform .55s cubic-bezier(.2,.7,.2,1) .25s; }
+  .cv-visor.aberto .cv-papel { transition-delay: .32s; }
+}

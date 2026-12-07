@@ -1,0 +1,37 @@
+[
+  {
+    "id": "carro",
+    "ordem": 1,
+    "icone": "carro",
+    "data": "dez/2023 a hoje",
+    "texto": "Serviços operacionais e de manutenção, Eficaz Sociedade de Empreendimentos (autônomo)"
+  },
+  {
+    "id": "livro",
+    "ordem": 2,
+    "icone": "livro",
+    "data": "dez/2024 a hoje",
+    "texto": "Estudo autodidata de programação"
+  },
+  {
+    "id": "capelo",
+    "ordem": 3,
+    "icone": "capelo",
+    "data": "2026 a 2028 (previsto)",
+    "texto": "Técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti"
+  },
+  {
+    "id": "site",
+    "ordem": 4,
+    "icone": "site",
+    "data": "jun/2026 a hoje",
+    "texto": "Freelancer, criação e venda de sites"
+  },
+  {
+    "id": "rede",
+    "ordem": 5,
+    "icone": "rede",
+    "data": "nov/2026 a hoje",
+    "texto": "Estudo para AI engineer"
+  }
+]

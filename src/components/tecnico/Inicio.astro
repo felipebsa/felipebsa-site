@@ -1,0 +1,19 @@
+---
+/** Início: nome, frase, botões. O mascote fica em cima do nome. */
+import Mascote from "../mascote/Mascote.astro";
+import IconeCurriculo from "../ui/IconeCurriculo.astro";
+import perfil from "../../content/perfil.json";
+---
+
+<section id="inicio" class="mx-auto max-w-[1200px] px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-44" aria-labelledby="nome">
+  <h1 id="nome" class="relative inline-block max-w-full font-bold leading-[.95] text-ink text-[clamp(3rem,10.2vw,9rem)]">
+    {perfil.nome}
+    <Mascote pose="nome" />
+  </h1>
+  <p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink md:text-xl">Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade.</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href={perfil.cv} data-abrir-cv class="btn btn-cv"><IconeCurriculo />Currículo</a>
+    <a href="#projetos" class="btn btn-contorno">Ver projetos</a>
+    <a href="#contato" class="btn btn-contorno">Falar comigo</a>
+  </div>
+</section>

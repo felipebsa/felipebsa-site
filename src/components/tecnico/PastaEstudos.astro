@@ -1,0 +1,15 @@
+---
+/**
+ * Pasta "Repositórios de estudo". Ao clicar, abre o PortalEstudos (src/scripts/portal-estudos.ts).
+ */
+const frase = "Onde pratico o que estou aprendendo antes de aplicar nos projetos.";
+---
+
+<button type="button" id="portal-abrir" class="card-estudos p-6 md:p-7" aria-haspopup="dialog" aria-controls="portal-estudos">
+  <span class="card-titulo font-display text-3xl font-bold leading-tight">Repositórios de estudo</span>
+  <span class="mt-4 max-w-[17rem] text-sm leading-relaxed md:text-base">{frase}</span>
+  <span class="card-seta mt-auto ml-auto grid h-11 w-11 place-items-center rounded-full border border-on-primary" aria-hidden="true">
+    <svg class="seta h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+  </span>
+</button>
+

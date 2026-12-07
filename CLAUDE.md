@@ -43,25 +43,29 @@ src/
     tecnico.astro       # monta as seções do portfólio
   layouts/
     Base.astro          # <head>, SEO, fontes, tema, fundo de tijolos
+  content.config.ts     # formato (schema) de cada coleção de dados
   components/
-    ui/                 # Botao, Etiqueta, Seta, Icone
-    layout/             # Navbar, BotaoTema, VisorCV
-    mascote/            # Mascote.astro (Rive)
-    tecnico/            # Inicio, Projetos, Cartaz, Tecnologias, PastaEstudos,
-                        # Sobre, Trajetoria, Conquistas, CaixaContato
-  content/              # dados: projetos, stacks, estudos, contatos...
+    ui/                 # IconeSeta, IconeCurriculo, SetaVoltar
+    layout/             # Navbar, VisorCV
+    mascote/            # Mascote.astro (espaço do Rive)
+    tecnico/            # Inicio, Projetos, Cartaz, Tecnologias, PastaEstudos, PortalEstudos,
+                        # Sobre, ListaComIcone, CaixaContato
+      icones/           # desenhos da Trajetória e das Conquistas
+      caixa/            # SVGs da caixa de papelão
+  content/              # dados: projetos, tecnologias, estudos, trajetoria, conquistas,
+                        # perfil (contatos), cv-links
   assets/
     img/projetos/       # otimizadas no build
     img/cv.webp
-    svg/                # caixa, desenhos da trajetória e medalhas (importados nos componentes)
   styles/
     global.css          # entrada: Tailwind + @theme com os tokens
     tokens.css          # claro/escuro, espelho de design/tokens.json
     fontes.css          # @font-face
     base.css            # variáveis ajustáveis, cursor, foco, tijolos, botões
+    secoes/             # CSS de cada seção: navbar, projetos, estudos, sobre, contato, visor-cv, ui
   scripts/              # JS do navegador, um arquivo por função
-    tema.ts  navbar.ts  menu-celular.ts  portal-estudos.ts
-    visor-cv.ts  copiar-email.ts  brilho-cards.ts
+    comum.ts  tema.ts  navbar.ts  portal-estudos.ts
+    visor-cv.ts  copiar-email.ts  papel-onda.ts
 design/                 # fonte da marca (não vai para o site)
   tokens.json  referencia/  mascote/
 docs/briefing.md
@@ -69,13 +73,19 @@ scripts/cv_para_site.py # ferramenta local para gerar img/cv.webp
 legado/                 # site antigo, só para comparar durante a migração. Apagar no fim.
 ```
 
-Como pensar: **uma seção = um componente** em `components/tecnico/`. O CSS que o Tailwind não resolve bem (rasgos dos lambe-lambes, máscara dos tijolos, keyframes) fica num `<style>` dentro do próprio componente; o Astro isola esse CSS sozinho. Peças usadas em mais de uma área vão para `ui/` ou `layout/`.
+Como pensar: **uma seção = um componente** em `components/tecnico/`, com o mesmo nome no CSS (`styles/secoes/`) e no script (`scripts/`), quando tiver.
+
+- Layout com classes do Tailwind direto no HTML do componente.
+- CSS que o Tailwind não resolve bem (rasgos dos lambe-lambes, máscara dos tijolos, keyframes) fica em `styles/secoes/<secao>.css`, importado no `global.css`. Peça pequena e isolada pode usar `<style>` no próprio componente (o Astro isola esse CSS sozinho), como o `Mascote.astro`.
+- O script de uma seção é importado num `<script>` no fim do componente dela. O Astro junta tudo num arquivo só.
+- Telas que cobrem a página (portal, visor do CV) entram no slot `fora` do `Base.astro`, fora do `#pagina`, porque quando abrem o `#pagina` fica `inert`.
+- Peças usadas em mais de uma área vão para `ui/` ou `layout/`.
 
 ## Onde ficam os textos
 
 Dados ficam separados do layout (decisão de 07/12/2026):
 
-- `src/content/` guarda **projetos, stacks (com link oficial de cada uma), repositórios de estudo, contatos, trajetória e conquistas**, em JSON ou Markdown, com o formato descrito em `src/content.config.ts` (o Astro avisa no build se faltar um campo).
+- `src/content/` guarda **projetos, tecnologias, repositórios de estudo, contatos (`perfil.json`), trajetória e conquistas**, em JSON ou Markdown, com o formato descrito em `src/content.config.ts` (o Astro avisa no build se faltar um campo).
 - Os componentes só montam o layout a partir desses dados. Adicionar projeto = adicionar um registro, sem copiar HTML.
 - Texto corrido que só aparece num lugar (frase do Início, parágrafos do Sobre) pode ficar no próprio componente.
 - O `/aprendizado` vai usar o mesmo esquema (cada vídeo, PDF ou cronograma é um registro).
@@ -84,7 +94,7 @@ Dados ficam separados do layout (decisão de 07/12/2026):
 
 Início (`#inicio`) → Projetos (`#projetos`) → Tecnologias (`#tecnologias`) → Sobre (`#sobre`) → Contato (`#contato`). O menu segue a mesma ordem. Detalhes de cada uma no briefing, seção 4.
 
-- **Ação principal: Currículo** (sempre com ícone de download). Abre o visor com `img/cv.webp` e o botão "Baixar PDF" (`public/files/cv.pdf`). Trocou o PDF? `python scripts/cv_para_site.py`.
+- **Ação principal: Currículo** (sempre com ícone de download). Abre o visor com `src/assets/img/cv.webp`, as áreas clicáveis de `src/content/cv-links.json` e o botão "Baixar PDF" (`public/files/cv.pdf`). Trocou o PDF? `python scripts/cv_para_site.py` refaz a imagem e os links.
 - **Início:** nome, frase atual, botões Currículo, Ver projetos e Falar comigo. Espaço do mascote em cima do nome.
 - **Projetos:** quatro lambe-lambes (Nippon, LOCTIS, CVVJ, Contractsys). A classe `revelar` fica no `.mural`, nunca nos cartazes. O status do LOCTIS só muda para "no ar" quando o Felipe disser.
 - **Tecnologias:** stacks à esquerda (principais e secundárias), pasta "Repositórios de estudo" à direita, que abre como portal.

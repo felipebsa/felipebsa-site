@@ -1,0 +1,29 @@
+---
+/**
+ * Projetos: os lambe-lambes no muro, na ordem de src/content/projetos.json.
+ * A classe `revelar` (entrada ao rolar) fica no mural, nunca nos cartazes: trava o transform do hover.
+ */
+import { getCollection } from "astro:content";
+import Cartaz from "./Cartaz.astro";
+
+const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<section id="projetos" class="mx-auto max-w-[1200px] px-5 pb-24 pt-10 md:px-8" aria-labelledby="projetos-titulo">
+  <h2 id="projetos-titulo" class="sr-only">Projetos</h2>
+  <!-- Filtro do papel ondulando (hover do Contractsys, src/scripts/papel-onda.ts) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="papel-onda" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="ruido"/>
+      <feDisplacementMap id="papel-onda-forca" in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div class="mural revelar">
+    {projetos.map((projeto) => <Cartaz projeto={projeto} />)}
+  </div>
+</section>
+
+<script>
+  // O Astro junta e otimiza este script; ele roda uma vez quando a página carrega.
+  import "../../scripts/papel-onda";
+</script>

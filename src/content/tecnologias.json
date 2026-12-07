@@ -1,0 +1,59 @@
+[
+  {
+    "id": "principais",
+    "ordem": 0,
+    "titulo": "Principais",
+    "itens": [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "linguagens",
+    "ordem": 1,
+    "titulo": "Linguagens",
+    "itens": [
+      "C++",
+      "JavaScript",
+      "HTML5",
+      "CSS3"
+    ]
+  },
+  {
+    "id": "frameworks-e-bibliotecas",
+    "ordem": 2,
+    "titulo": "Frameworks e bibliotecas",
+    "itens": [
+      "Flask",
+      "SQLAlchemy",
+      "Alembic",
+      "JWT",
+      "Pydantic",
+      "Pytest"
+    ]
+  },
+  {
+    "id": "bancos-de-dados",
+    "ordem": 3,
+    "titulo": "Bancos de dados",
+    "itens": [
+      "MySQL",
+      "SQLite"
+    ]
+  },
+  {
+    "id": "ferramentas-e-infraestrutura",
+    "ordem": 4,
+    "titulo": "Ferramentas e infraestrutura",
+    "itens": [
+      "Git e GitHub",
+      "Docker",
+      "Linux",
+      "Railway",
+      "Netlify",
+      "Claude Code"
+    ]
+  }
+]

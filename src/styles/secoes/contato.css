@@ -1,0 +1,22 @@
+/* Contato: caixa de papelão (topo em SVG, frente em HTML). */
+@layer components {
+  /* Caixa do Contato: topo em SVG (abas, interior, borda, fita) + frente em HTML onde fica o texto */
+  .caixa { position: relative; margin-top: 4rem; }
+  .caixa-topo { display: block; width: 100%; height: auto; min-height: 7rem; overflow: visible; }
+  .caixa-frente { position: relative; background: var(--brown); color: var(--on-brown); margin-top: -3px; }
+  .cx-linha { fill: none; stroke: color-mix(in srgb, var(--brown) 35%, black); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .cx-aba { fill: color-mix(in srgb, var(--brown) 74%, black); }
+  .cx-tras { fill: color-mix(in srgb, var(--brown) 86%, var(--bg)); }
+  .cx-dentro { fill: color-mix(in srgb, var(--brown) 40%, black); }
+  .cx-borda { fill: color-mix(in srgb, var(--brown) 90%, black); }
+  .cx-fita { fill: color-mix(in srgb, var(--bg) 38%, var(--brown)); opacity: .75; }
+  .cx-hachura { fill: none; stroke: color-mix(in srgb, var(--brown) 30%, black); stroke-width: 1; stroke-linecap: round; opacity: .55; }
+  .caixa-btn-email { background: var(--on-brown); color: var(--brown); }
+  .caixa-btn-email:hover { filter: brightness(.95); }
+  .caixa-btn-copiar { border: 1px solid var(--on-brown); color: var(--on-brown); background: transparent; }
+  .caixa-btn-copiar:hover { background: color-mix(in srgb, var(--on-brown) 14%, transparent); }
+  /* alças da caixa (furos escuros) */
+  .alca { background: color-mix(in srgb, var(--brown) 45%, black); opacity: .85; }
+  /* linha do rodapé dentro da caixa */
+  .caixa-rodape { border-color: color-mix(in srgb, var(--on-brown) 55%, transparent); }
+}

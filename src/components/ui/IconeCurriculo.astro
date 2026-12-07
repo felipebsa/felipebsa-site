@@ -1,0 +1,6 @@
+---
+/** Ícone de documento do botão Currículo. */
+interface Props { class?: string; grossura?: number }
+const { class: classe = "h-4 w-4", grossura = 2.2 } = Astro.props;
+---
+<svg class={classe} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={grossura} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>

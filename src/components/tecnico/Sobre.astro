@@ -1,0 +1,33 @@
+---
+/**
+ * Sobre: texto do Felipe (com a capitular "S"), Trajetória e Conquistas.
+ * Os parágrafos são texto dele: não reescrever. Trajetória e Conquistas vêm de src/content/.
+ */
+import { getCollection } from "astro:content";
+import ListaComIcone from "./ListaComIcone.astro";
+
+const trajetoria = await getCollection("trajetoria");
+const conquistas = await getCollection("conquistas");
+---
+
+<section id="sobre" aria-labelledby="sobre-titulo">
+  <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:px-8">
+    <div>
+      <h2 id="sobre-titulo" class="max-w-[30rem] text-4xl font-bold leading-tight text-ink md:text-5xl">Sobre</h2>
+      <div class="mt-6 max-w-[46rem] space-y-4 leading-relaxed md:text-lg">
+    <p class="capitular text-ink">Sou estudante do técnico em Desenvolvimento de Sistemas na ETEC Vasco Antônio Venchiarutti, com conclusão prevista em dez/2028. Desde dezembro de 2024 estudo programação por conta própria e construo sistemas back-end completos em Python, da modelagem de dados até a API, com foco em FastAPI, SQLAlchemy e PostgreSQL.</p>
+    <p class="text-ink-muted">Também trabalho de segunda a sábado na Eficaz, na manutenção de uma propriedade com um acervo de carros antigos.</p>
+      </div>
+      <div class="mt-20 grid gap-14 md:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] md:gap-16 lg:grid-cols-[minmax(0,34rem)_minmax(0,30rem)] lg:justify-between">
+        <div class="flex flex-col">
+          <h3 class="font-display text-2xl font-bold text-ink md:text-3xl">Trajetória</h3>
+          <ListaComIcone itens={trajetoria} />
+        </div>
+        <div class="flex flex-col">
+          <h3 class="font-display text-2xl font-bold text-ink md:text-3xl">Conquistas</h3>
+          <ListaComIcone itens={conquistas} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

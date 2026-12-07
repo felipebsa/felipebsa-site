@@ -1,0 +1,42 @@
+---
+/**
+ * Contato: a caixa de papelão gigante que fecha a página. O texto fica na face da frente.
+ * Na v1 ela fica parada e aberta; a frente tem id="caixa-corpo" para animar depois.
+ * Botão "Copiar e-mail": src/scripts/copiar-email.ts.
+ */
+import Mascote from "../mascote/Mascote.astro";
+import TopoCaixa from "./caixa/TopoCaixa.astro";
+import DetalhesCaixa from "./caixa/DetalhesCaixa.astro";
+import perfil from "../../content/perfil.json";
+---
+
+<section id="contato" class="caixa" aria-labelledby="contato-titulo">
+  <TopoCaixa />
+  <div id="caixa-corpo" class="caixa-frente">
+    <Mascote pose="caixa" />
+    <DetalhesCaixa />
+
+    <div class="relative mx-auto max-w-[1200px] px-5 pb-6 pt-14 text-center md:px-8 md:pt-24">
+      <h2 id="contato-titulo" class="font-bold leading-[.95] text-[clamp(2.8rem,9vw,7rem)]">Fala comigo</h2>
+      <p class="mx-auto mt-6 max-w-[26rem] text-lg">Quer conversar sobre uma vaga, um projeto ou um site? Me escreve.</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href={`mailto:${perfil.email}`} class="btn caixa-btn-email">{perfil.email}</a>
+        <button type="button" id="copiar-email" class="btn caixa-btn-copiar" data-email={perfil.email}>Copiar e-mail</button>
+      </div>
+      <p id="copiar-aviso" class="mt-3 min-h-[1.25rem] text-sm opacity-90" role="status" aria-live="polite"></p>
+
+      <footer class="caixa-rodape mt-14 flex flex-wrap items-center justify-between gap-4 border-t py-6 text-left text-sm">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          {perfil.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">{l.rotulo}</a></li>)}
+          <li><a href={perfil.cv} data-abrir-cv class="underline-offset-4 hover:underline">Currículo</a></li>
+        </ul>
+        <p class="opacity-90">{perfil.nomeCompleto} · {perfil.cidade}</p>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<script>
+  // O Astro junta e otimiza este script; ele roda uma vez quando a página carrega.
+  import "../../scripts/copiar-email";
+</script>

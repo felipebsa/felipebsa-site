@@ -3,6 +3,13 @@
 @import "./tokens.css";
 @import "./fontes.css";
 @import "./base.css";
+@import "./secoes/ui.css";
+@import "./secoes/navbar.css";
+@import "./secoes/projetos.css";
+@import "./secoes/estudos.css";
+@import "./secoes/sobre.css";
+@import "./secoes/contato.css";
+@import "./secoes/visor-cv.css";
 
 /* O tema é escolhido pelo atributo data-theme no <html> (não pelo sistema),
    então a variante `dark:` do Tailwind passa a seguir esse atributo. */

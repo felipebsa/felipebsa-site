@@ -1,24 +1,44 @@
 ---
 /**
- * /tecnico: o portfólio técnico. Esta página só monta as seções, na ordem do briefing.
- * Cada seção vira um componente em src/components/tecnico/ durante a migração.
- * Enquanto uma seção não foi migrada, o original está em legado/index.html.
+ * /tecnico: o portfólio técnico. Esta página só monta as peças, na ordem do briefing.
+ * Para mexer numa seção, abra o componente dela em src/components/tecnico/.
  */
 import Base from "../layouts/Base.astro";
-import Mascote from "../components/mascote/Mascote.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import VisorCV from "../components/layout/VisorCV.astro";
+import Inicio from "../components/tecnico/Inicio.astro";
+import Projetos from "../components/tecnico/Projetos.astro";
+import Tecnologias from "../components/tecnico/Tecnologias.astro";
+import Sobre from "../components/tecnico/Sobre.astro";
+import CaixaContato from "../components/tecnico/CaixaContato.astro";
+import PortalEstudos from "../components/tecnico/PortalEstudos.astro";
+
+// Ordem da página = ordem do menu.
+const secoes = [
+  { id: "inicio", rotulo: "Início" },
+  { id: "projetos", rotulo: "Projetos" },
+  { id: "tecnologias", rotulo: "Tecnologias" },
+  { id: "sobre", rotulo: "Sobre" },
+  { id: "contato", rotulo: "Contato" },
+];
 ---
 
 <Base
   titulo="Felipe Barbosa | Dev back-end em Python"
   descricao="Portfólio de Felipe Barbosa, dev back-end em Python (FastAPI, SQLAlchemy, PostgreSQL), de Jundiaí, SP."
 >
+  <Navbar slot="cabecalho" itens={secoes} />
+
   <main id="conteudo">
-    <section id="inicio" class="mx-auto max-w-[1200px] px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-44" aria-labelledby="nome">
-      <h1 id="nome" class="relative inline-block max-w-full font-bold leading-[.95] text-ink text-[clamp(3rem,10.2vw,9rem)]">
-        Felipe Barbosa
-        <Mascote pose="nome" />
-      </h1>
-    </section>
-    <!-- A migrar: #projetos, #tecnologias, #sobre, #contato (ver legado/index.html) -->
+    <Inicio />
+    <Projetos />
+    <Tecnologias />
+    <Sobre />
+    <CaixaContato />
   </main>
+
+  <Fragment slot="fora">
+    <VisorCV />
+    <PortalEstudos />
+  </Fragment>
 </Base>

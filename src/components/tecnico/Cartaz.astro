@@ -1,0 +1,33 @@
+---
+/**
+ * Um lambe-lambe (cartaz de projeto). Recebe um item da coleção "projetos".
+ * O rasgo e o hover de cada um vêm da classe lambe--{id} em src/styles/secoes/projetos.css.
+ * Projeto novo: adicione em src/content/projetos.json e crie a classe lambe--{id} no CSS.
+ */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import IconeSeta from "../ui/IconeSeta.astro";
+
+interface Props {
+  projeto: CollectionEntry<"projetos">;
+}
+const { id, data: p } = Astro.props.projeto;
+---
+
+<article class={`lambe lambe--${id}`}>
+  <div class="lambe-papel">
+    <div class="lambe-img"><Image src={p.imagem} alt={`Imagem do projeto ${p.nome}`} loading="lazy" /></div>
+    <div class="lambe-info">
+      <h3 class="lambe-nome">{p.nome}</h3>
+      {p.carimbo && <p class="lambe-carimbo">{p.carimbo}</p>}
+      <p class="lambe-desc">{p.descricao}</p>
+      <ul class="card-p-stack" aria-label="Tecnologias principais">
+        {p.stacks.map((s) => <li><span>{s}</span></li>)}
+      </ul>
+      <div class="lambe-links">
+        {p.site && <a href={p.site} target="_blank" rel="noopener" class="btn-pequeno">Ver site <IconeSeta /></a>}
+        <a href={p.repositorio} target="_blank" rel="noopener" class="btn-pequeno">Repositório <IconeSeta /></a>
+      </div>
+    </div>
+  </div>
+</article>

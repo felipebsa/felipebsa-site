@@ -1,0 +1,12 @@
+{
+  "nome": "Felipe Barbosa",
+  "nomeCompleto": "Felipe Barbosa Santos",
+  "cidade": "Jundiaí, SP",
+  "email": "felipessantosbsa@gmail.com",
+  "cv": "/files/cv.pdf",
+  "links": [
+    { "rotulo": "GitHub", "url": "https://github.com/felipebsa" },
+    { "rotulo": "LinkedIn", "url": "https://www.linkedin.com/in/felipebsa" },
+    { "rotulo": "Instagram", "url": "https://www.instagram.com/felipe__bsa/" }
+  ]
+}

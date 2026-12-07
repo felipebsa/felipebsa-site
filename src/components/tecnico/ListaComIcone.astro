@@ -1,0 +1,45 @@
+---
+/**
+ * Lista da Trajetória e das Conquistas: desenho à esquerda (anima no hover), data e texto.
+ * `icone` de cada item = nome de um arquivo em ./icones/. Desenho novo: crie o .astro lá
+ * e acrescente no mapa abaixo; a animação vai em src/styles/secoes/sobre.css.
+ */
+import type { CollectionEntry } from "astro:content";
+import baloes from "./icones/baloes.astro";
+import capelo from "./icones/capelo.astro";
+import carro from "./icones/carro.astro";
+import livro from "./icones/livro.astro";
+import medalhaBronze from "./icones/medalha-bronze.astro";
+import medalhaPrata from "./icones/medalha-prata.astro";
+import moedas from "./icones/moedas.astro";
+import rede from "./icones/rede.astro";
+import roseta from "./icones/roseta.astro";
+import site from "./icones/site.astro";
+
+const icones: Record<string, typeof carro> = {
+  baloes, capelo, carro, livro, moedas, rede, roseta, site,
+  "medalha-bronze": medalhaBronze,
+  "medalha-prata": medalhaPrata,
+};
+
+interface Props {
+  itens: CollectionEntry<"trajetoria" | "conquistas">[];
+}
+const itens = [...Astro.props.itens].sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<ul class="trajetoria mt-6 text-sm md:text-base">
+  {itens.map(({ data: item }) => {
+    const Icone = icones[item.icone];
+    return (
+      <li class="traj-item">
+        {Icone && <Icone />}
+        <div>
+          {item.data && <p class="data-item">{item.data}</p>}
+          <p class={item.data ? "mt-1 text-ink" : "text-ink"}>{item.texto}</p>
+          {item.detalhe && <p class="mt-1 text-ink-muted">{item.detalhe}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

@@ -1,0 +1,29 @@
+/* Pasta "Repositórios de estudo" e o portal que abre em tela cheia. JS em src/scripts/portal-estudos.ts. */
+@layer components {
+  /* Card de estudos: um "portal" que cresce até a tela inteira (site.js) */
+  /* Card de estudos em forma de pasta de papel: aba em cima à esquerda + textura de papel */
+  .card-estudos { --papel-textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -.9 .55'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .18' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 .95'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)' opacity='.16'/%3E%3Crect width='100%' height='100%' filter='url(%23f)' opacity='.07'/%3E%3C/svg%3E"); position: relative; display: flex; flex-direction: column; width: 100%; height: calc(100% - 1.15rem); min-height: 21rem; margin-top: 1.15rem; text-align: left; border-radius: 0 .6rem .6rem .6rem; background-color: var(--primary); background-image: linear-gradient(to bottom, rgba(255,255,255,.07), transparent 35%), var(--papel-textura); color: var(--on-primary); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(0,0,0,.12), 0 .4rem .9rem -.4rem rgba(0,0,0,.35); transition: transform .3s ease, box-shadow .3s ease; }
+  .card-estudos::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 40%; height: 1.2rem; border-radius: .55rem .3rem 0 0; background-color: var(--primary); background-image: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.07)), var(--papel-textura); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 1px 0 0 rgba(0,0,0,.12); }
+  /* a rampinha que liga a aba ao resto da pasta */
+  .card-estudos::after { content: ""; position: absolute; left: calc(40% - 1px); bottom: calc(100% - 1px); width: 1.3rem; height: calc(1.2rem + 1px); background-color: var(--primary); clip-path: path("M0 0 C 9 0, 9 19.2, 20.8 19.2 L 0 19.2 Z"); background-image: linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.07)), var(--papel-textura); }
+  .card-estudos:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(0,0,0,.12), 0 1rem 1.6rem -1rem rgba(0,0,0,.5); }
+  .card-estudos .seta { transition: transform .3s ease; }
+  .card-estudos:hover .seta { transform: translate(3px, -3px); }
+  .portal { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; background-color: var(--primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -.9 .55'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .18' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 .95'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)' opacity='.16'/%3E%3Crect width='100%' height='100%' filter='url(%23f)' opacity='.07'/%3E%3C/svg%3E"); color: var(--on-primary); }
+  .portal[hidden] { display: none; }
+  /* Seta de voltar (portal e visor do CV): só a seta fina; no hover aparece um círculo claro atrás */
+  .seta-voltar { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 9999px; background: transparent; transition: background .2s ease; }
+  .seta-voltar:hover, .seta-voltar:focus-visible { background: color-mix(in srgb, currentColor 16%, transparent); }
+  .card-estudos.viajando .card-titulo, .card-estudos.viajando .card-seta { visibility: hidden; }
+  .portal-vizinho { transition: transform .6s cubic-bezier(.5,0,.2,1), opacity .5s ease, filter .5s ease; }
+  .portal-vizinho.saindo { transform: translateY(2.5rem); opacity: 0; filter: blur(3px); }
+  .portal-item { opacity: 0; transform: translateY(.8rem); }
+  .portal.aberto .portal-item { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 60ms + 420ms); }
+  .repo { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; padding: 1.4rem .5rem; border-top: 1px solid color-mix(in srgb, var(--on-primary) 30%, transparent); }
+  .repo-nome { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; }
+  .repo-seta { display: inline-block; transition: transform .25s ease; }
+  .repo:hover .repo-seta { transform: translate(3px, -3px); }
+  .repo-desc { grid-column: 1 / -1; max-width: 42rem; font-size: .92rem; line-height: 1.55; opacity: .9; }
+  .repo-tags { grid-row: 1; grid-column: 2; align-self: center; text-align: right; font-family: var(--font-mono); font-size: .7rem; opacity: .7; }
+  @media (max-width: 640px) { .repo { grid-template-columns: 1fr; } .repo-tags { grid-row: auto; grid-column: 1; text-align: left; } }
+}
