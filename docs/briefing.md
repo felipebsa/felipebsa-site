@@ -149,7 +149,7 @@ Os dois temas existem na primeira versão. O padrão é **escuro** (decisão do 
 - Um **gato laranja com rabo de cobra** oliva listrada, animado no **Rive** (decisão de 07/12/2026). O gato-serpente antigo (`cat-snake.js`) saiu do site.
 - O desenho **MASTER** é do Felipe (`design/mascote/master.png`): gato deitado, um olho em círculo e outro em X com cicatriz, patas claras, rabo de cobra listrado com olho e sorriso. Toda pose nova segue ele. O mascote usa **as cores do próprio desenho**, não os tokens: é a exceção à regra das cores (decisão do Felipe em 07/12/2026).
 - Lugares previstos: **em cima do nome**, no Início, e **espiando de dentro da caixa** do Contato. Poses, reações e o tema escuro viram estados da animação no Rive, não código.
-- Movimento **forte**, com a energia do mascote antigo, mas organizado: a cobra avança e recua com o corpo todo, ondula e dá o bote; a cabeça do gato e as orelhas mexem; os dois seguem o mouse; a cobra pisca e mostra a língua. No tema escuro o contorno fica fraco (`border-strong`). Tamanho e deslocamento em variáveis CSS.
+- Movimento **forte**, com a energia do mascote antigo, mas organizado: a cobra avança e recua com o corpo todo, ondula e dá o bote; a cabeça do gato e as orelhas mexem; os dois seguem o mouse; a cobra pisca e mostra a língua. O contorno fica preto (o do desenho) também no tema escuro (decisão do Felipe em 07/12/2026). Tamanho e deslocamento em variáveis CSS.
 - A IA vetoriza e anima no Rive a partir do desenho do Felipe (decisão dele em 07/12/2026). Nunca inventa personagem, pose ou desenho fora disso, nem emoji, nem imagem de banco.
 - É decorativo: não é botão, não tem texto, fica escondido de leitor de tela.
 - Com `prefers-reduced-motion`, fica parado.

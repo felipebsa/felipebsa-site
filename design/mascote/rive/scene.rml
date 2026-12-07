@@ -418,7 +418,7 @@
                     </StateTransition>
                 </AnimationState>
             </StateMachineLayer>
-            <!-- TEMA: escuro=true troca só os contornos para #7f8b5c (a pupila da cobra continua escura). -->
+            <!-- TEMA: escuro=true mantém os contornos no preto do desenho #190100, igual ao claro (decisão do Felipe em 07/12/2026; o botão fica para dar para mudar depois) (a pupila da cobra continua escura). -->
             <StateMachineLayer name="Tema" id="0:230">
                 <AnyState x="400" y="-120" id="0:233"/>
                 <ExitState x="600" y="-120" id="0:234"/>
@@ -2407,16 +2407,16 @@
             <KeyedObject objectId="0:59"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation fps="60" duration="1" name="tema-escuro" id="0:531">
-            <KeyedObject objectId="0:50"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:51"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:52"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:53"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:54"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:55"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:56"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:57"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:58"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="0:59"><KeyedProperty property="colorValue"><KeyFrameColor value="FF7F8B5C" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:50"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:51"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:52"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:53"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:54"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:55"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:56"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:57"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:58"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:59"><KeyedProperty property="colorValue"><KeyFrameColor value="FF190100" frame="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
         <!-- POSE PARADA (parado=true): tudo em zero = exatamente o desenho master, língua escondida, olhos abertos. -->
@@ -2569,7 +2569,7 @@
     <!--
         VIEW MODEL "Mascote": os dados que o site lê/escreve pelo nome.
           - parado (bool): true = tudo vai para a pose do desenho master (prefers-reduced-motion).
-          - escuro (bool): true = só os contornos viram #7f8b5c (tema escuro do site).
+          - escuro (bool): true = contornos continuam pretos #190100 (o botão fica, caso o Felipe queira outra cor no escuro).
           - olharX, olharY (número, -1 a 1): pra onde a cobra (e a cabeça do gato) olham.
             -1 = esquerda/cima, 1 = direita/baixo. O site calcula a partir do mouse.
     -->
