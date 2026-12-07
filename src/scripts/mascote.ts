@@ -57,6 +57,45 @@ async function iniciar(canvas: HTMLCanvasElement) {
         if (parado) parado.value = menosMovimento.matches;
       });
       window.addEventListener("resize", () => rive.resizeDrawingSurfaceToCanvas());
+
+      // A cobra olha para o mouse. O canvas não recebe o mouse (pointer-events: none,
+      // para não atrapalhar o clique no nome), então quem mede é a página inteira e
+      // manda para o Rive dois números de -1 a 1: olharX (esquerda/direita) e olharY (cima/baixo).
+      const olharX = vm?.number("olharX");
+      const olharY = vm?.number("olharY");
+      if (olharX && olharY) {
+        let alvoX = 0;
+        let alvoY = 0;
+        let rodando = false;
+        // A ~400px do olho ela já olha "no máximo" para aquele lado.
+        const limitar = (v: number) => Math.max(-1, Math.min(1, v));
+        // O Rive não suaviza sozinho: a cada quadro a pupila anda 15% do caminho até
+        // o alvo (isso se chama lerp), então ela desliza em vez de pular.
+        const passo = () => {
+          olharX.value += (alvoX - olharX.value) * 0.15;
+          olharY.value += (alvoY - olharY.value) * 0.15;
+          const chegou = Math.abs(alvoX - olharX.value) + Math.abs(alvoY - olharY.value) < 0.002;
+          if (chegou) rodando = false;
+          else requestAnimationFrame(passo);
+        };
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            if (menosMovimento.matches) return;
+            const caixa = canvas.getBoundingClientRect();
+            // Centro do olho da cobra no desenho: x 528 e y 186 de um artboard 1774 x 887.
+            const olhoX = caixa.left + caixa.width * (528 / 1774);
+            const olhoY = caixa.top + caixa.height * (186 / 887);
+            alvoX = limitar((e.clientX - olhoX) / 400);
+            alvoY = limitar((e.clientY - olhoY) / 400);
+            if (!rodando) {
+              rodando = true;
+              requestAnimationFrame(passo);
+            }
+          },
+          { passive: true },
+        );
+      }
     },
     onLoadError: () => {
       // Sem o arquivo, o espaço fica vazio, que é o mesmo visual de antes do mascote.

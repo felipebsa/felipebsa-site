@@ -107,8 +107,8 @@ Início (`#inicio`) → Projetos (`#projetos`) → Tecnologias (`#tecnologias`) 
 Gato âmbar com rabo de cobra, no Rive. O desenho é do Felipe: `design/mascote/master.png` é o **MASTER**, e toda pose nova segue ele (cores dos tokens, contorno grosso, pelo serrilhado, cobra listrada). Decisão de 07/12/2026: o Felipe desenha, e a IA vetoriza e anima no Rive sempre a partir do desenho dele, sem inventar personagem nem pose que ele não pediu.
 
 - Fonte: projeto Rive CLI `cat-snake` no computador do Felipe (`scene.rml`). O build gera o `.riv`, que vai para `public/rive/mascote.riv`. No plano grátis do Rive o arquivo sai com a tela de abertura do Rive; sem ela, só no plano pago.
-- No Rive: artboard `Mascote`, state machine `Mascote` (padrão) e View Model `Mascote` com os booleanos `escuro` e `parado` (no Rive novo, inputs da state machine estão obsoletos; o controle é por View Model).
-- No site: `Mascote.astro` desenha o `<canvas>` e `scripts/mascote.ts` carrega o Rive só depois que a página aparece, com `autoBind: true`, liga `escuro` ao evento `tema-mudou` e `parado` ao `prefers-reduced-motion`. O `.wasm` do Rive é servido pelo próprio site, não por CDN.
+- No Rive: artboard `Mascote`, state machine `Mascote` (padrão) e View Model `Mascote` com os booleanos `escuro` e `parado` e os números `olharX` e `olharY` (-1 a 1, a pupila da cobra segue o mouse) (no Rive novo, inputs da state machine estão obsoletos; o controle é por View Model).
+- No site: `Mascote.astro` desenha o `<canvas>` e `scripts/mascote.ts` carrega o Rive só depois que a página aparece, com `stateMachine: "Mascote"` e `autoBind: true`, liga `escuro` ao evento `tema-mudou` e `parado` ao `prefers-reduced-motion`. O `.wasm` do Rive é servido pelo próprio site, não por CDN.
 - Poses: só `nome` (deitado em cima do nome) tem arquivo. `caixa` continua espaço vazio.
 - Cores: `amber` (corpo), `peach` (sombra e cicatriz), `brown` (orelha), `primary` e `sage` (listras do rabo), `bg` (patas, peito, olhos), contorno do desenho; no escuro o contorno vira `border-strong`.
 
