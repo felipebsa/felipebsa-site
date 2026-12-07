@@ -1,14 +1,13 @@
 ---
 /**
- * Espaço do mascote (gato âmbar com rabo de cobra, feito no Rive).
+ * Mascote: gato âmbar com rabo de cobra, animado no Rive.
  *
- * Hoje: só o espaço reservado, vazio. O mascote antigo (cat-snake.js) saiu do site.
+ * O arquivo é public/rive/mascote.riv (gerado no projeto Rive cat-snake, a partir do desenho
+ * MASTER do Felipe em design/mascote/). Este componente só desenha o <canvas>; quem carrega
+ * o Rive e liga a animação é src/scripts/mascote.ts.
  *
- * Quando o arquivo public/rive/mascote.riv existir, este componente vai:
- *  1. desenhar um <canvas> aqui dentro;
- *  2. carregar o runtime do Rive (@rive-app/canvas) só depois que a página aparecer;
- *  3. ligar a state machine, usando `pose` e o tema (claro/escuro) como inputs.
- * Com prefers-reduced-motion, o mascote fica parado.
+ * Por enquanto só a pose "nome" tem arquivo. A pose "caixa" (espiando da caixa do Contato)
+ * continua como espaço vazio até existir a animação dela.
  *
  * Uso:  <Mascote pose="nome" />   (em cima do nome, no Início)
  *       <Mascote pose="caixa" />  (espiando da caixa do Contato)
@@ -17,9 +16,17 @@ interface Props {
   pose: "nome" | "caixa";
 }
 const { pose } = Astro.props;
+// Pose que já tem arquivo .riv. As outras ficam só com o espaço reservado.
+const temArquivo = pose === "nome";
 ---
 
-<div class="mascote" data-pose={pose} aria-hidden="true"></div>
+<div class="mascote" data-pose={pose} aria-hidden="true">
+  {temArquivo && <canvas class="mascote-canvas" data-mascote-riv="/rive/mascote.riv"></canvas>}
+</div>
+
+<script>
+  import "../../scripts/mascote";
+</script>
 
 <style>
   /* Tamanho e posição vêm das variáveis --mascote-* em src/styles/base.css. */
@@ -29,6 +36,16 @@ const { pose } = Astro.props;
     width: var(--mascote-largura);
     left: calc(100% - var(--mascote-largura) + var(--mascote-x));
     bottom: calc(100% - var(--mascote-y));
+    /* O desenho no Rive tem uma folga transparente embaixo das patas (~5% da largura).
+       A margem negativa faz as patas, e não a folga, encostarem no nome. */
+    margin-bottom: calc(var(--mascote-largura) * -0.05);
+  }
+  /* O artboard do Rive tem 1774 x 887, ou seja, 2 por 1. O canvas segue essa proporção
+     para o gato não esticar; o tamanho real em pixels o script ajusta. */
+  .mascote-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
   }
   /* Espiando da caixa do Contato: a base encosta na boca da caixa,
      que fica 78/440 da altura do topo da caixa acima da frente. */
