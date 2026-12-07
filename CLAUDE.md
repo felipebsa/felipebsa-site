@@ -39,7 +39,7 @@ public/                 # vai para o site sem mudança, com o mesmo caminho
   rive/mascote.riv      # quando existir
 src/
   pages/                # cada arquivo = uma rota
-    index.astro         # / (redireciona para /tecnico)
+    (/ redireciona para /tecnico: `redirects` no astro.config.mjs e no netlify.toml)
     tecnico.astro       # monta as seções do portfólio
   layouts/
     Base.astro          # <head>, SEO, fontes, tema, fundo de tijolos
