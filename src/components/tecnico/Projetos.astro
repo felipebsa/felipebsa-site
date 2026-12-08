@@ -1,7 +1,7 @@
 ---
 /**
  * Projetos: os lambe-lambes no muro, na ordem de src/content/projetos.json.
- * A classe `revelar` (entrada ao rolar) fica no mural, nunca nos cartazes: trava o transform do hover.
+ * Cada cartaz é colado no muro quando aparece, um por vez: src/scripts/colar-lambes.ts.
  */
 import { getCollection } from "astro:content";
 import Cartaz from "./Cartaz.astro";
@@ -18,7 +18,7 @@ const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem -
       <feDisplacementMap id="papel-onda-forca" in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </svg>
-  <div class="mural revelar">
+  <div class="mural">
     {projetos.map((projeto) => <Cartaz projeto={projeto} />)}
   </div>
 </section>
@@ -26,4 +26,5 @@ const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem -
 <script>
   // O Astro junta e otimiza este script; ele roda uma vez quando a página carrega.
   import "../../scripts/papel-onda";
+  import "../../scripts/colar-lambes";
 </script>

@@ -7,7 +7,10 @@
   .cx-linha { fill: none; stroke: color-mix(in srgb, var(--brown) 35%, black); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .cx-aba { fill: color-mix(in srgb, var(--brown) 74%, black); }
   .cx-tras { fill: color-mix(in srgb, var(--brown) 86%, var(--bg)); }
-  .cx-dentro { fill: color-mix(in srgb, var(--brown) 40%, black); }
+  .cx-dentro { fill: url(#caixa-sombra); }
+  .cx-luz { stop-color: color-mix(in srgb, var(--brown) 62%, black); }
+  .cx-meio { stop-color: color-mix(in srgb, var(--brown) 32%, black); }
+  .cx-breu { stop-color: color-mix(in srgb, var(--brown) 10%, black); }
   .cx-borda { fill: color-mix(in srgb, var(--brown) 90%, black); }
   .cx-fita { fill: color-mix(in srgb, var(--bg) 38%, var(--brown)); opacity: .75; }
   .cx-hachura { fill: none; stroke: color-mix(in srgb, var(--brown) 30%, black); stroke-width: 1; stroke-linecap: round; opacity: .55; }
@@ -19,4 +22,28 @@
   .alca { background: color-mix(in srgb, var(--brown) 45%, black); opacity: .85; }
   /* linha do rodapé dentro da caixa */
   .caixa-rodape { border-color: color-mix(in srgb, var(--on-brown) 55%, transparent); }
+
+  /* Abrir a caixa (scripts/abrir-caixa.ts).
+     Cada aba dobra na própria dobradiça: leva a dobradiça para a origem, deita ela na
+     horizontal, vira com scaleY (1 = aberta, negativo = fechada) e desfaz.
+     Os números são pontos do viewBox em TopoCaixa.astro. */
+  #caixa-aba-tras { --dobra: 1; transform: translateY(274px) scaleY(var(--dobra)) translateY(-274px); }
+  #caixa-aba-esq { --dobra: 1; transform: translate(150px, 274px) rotate(-30.4deg) scaleY(var(--dobra)) rotate(30.4deg) translate(-150px, -274px); }
+  #caixa-aba-dir { --dobra: 1; transform: translate(1290px, 274px) rotate(30.4deg) scaleY(var(--dobra)) rotate(-30.4deg) translate(-1290px, -274px); }
+  #caixa-aba-frente { --dobra: 1; transform: translateY(362px) scaleY(var(--dobra)) translateY(-362px); }
+  /* trás e frente fechadas se encontram no meio da boca (y = 318) */
+  .caixa-fechada #caixa-aba-tras { --dobra: -0.35; }
+  .caixa-fechada #caixa-aba-frente { --dobra: -0.6; }
+  .caixa-fechada :is(#caixa-aba-esq, #caixa-aba-dir) { --dobra: -0.6; }
+
+  /* O gato fica escondido abaixo da boca: o clip-path corta tudo que passa da base. */
+  .caixa .mascote { clip-path: inset(-50% -20% 0 -20%); }
+  .caixa-fechada .mascote cat-snake { transform: translateY(100%); }
+
+  /* A transição só existe sem .caixa-fechada: fechar é instantâneo, abrir é animado.
+     Mesma duração e curva nas 4 abas: primeiro trás e frente (estão por cima),
+     depois as laterais, e por último o gato. */
+  .caixa:not(.caixa-fechada) [id^="caixa-aba"] { transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .caixa:not(.caixa-fechada) :is(#caixa-aba-esq, #caixa-aba-dir) { transition-delay: 450ms; }
+  .caixa:not(.caixa-fechada) .mascote cat-snake { transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1) 1550ms; }
 }
