@@ -3,8 +3,16 @@
   command = "npm run build"
   publish = "dist"
 
+# Mesma versão principal do Node usada no computador, para o build não depender
+# do padrão do Netlify (o Astro exige uma versão recente).
+[build.environment]
+  NODE_VERSION = "24"
+
 # Provisório (302) até a home existir.
+# force: o Astro também gera um dist/index.html, e sem isto o Netlify serviria
+# esse arquivo em vez de aplicar a regra.
 [[redirects]]
   from = "/"
   to = "/tecnico"
   status = 302
+  force = true
