@@ -22,7 +22,6 @@ Site pessoal do Felipe Barbosa (dev back-end, Jundiaí, SP). Um domínio com tr�
 - **Astro** gera o site estático: cada página vira HTML puro no build, e o navegador só recebe JavaScript onde um componente pede.
 - **Tailwind CSS 4** pelo plugin do Vite. Os tokens da marca entram como `@theme` em `src/styles/global.css` (não existe mais `tailwind.config.js`).
 - **TypeScript** nos scripts e nos dados.
-- **Rive** (`@rive-app/canvas`) só no componente do mascote.
 - **Netlify** para publicar: cada push na `main` gera o site. O domínio ainda não foi escolhido: nunca escreva domínio no código.
 - Frameworks de interface (React etc.) são permitidos dentro de uma parte específica quando forem a melhor escolha. Antes de adicionar, explique aqui o porquê e peça ao Felipe.
 
@@ -36,7 +35,6 @@ public/                 # vai para o site sem mudança, com o mesmo caminho
   files/cv.pdf
   fonts/                # woff2 (o CSS aponta para /fonts/...)
   svg/tijolos.svg       # máscara do fundo (o CSS aponta para /svg/...)
-  rive/mascote.riv      # mascote (gerado no projeto Rive, não editar aqui)
 src/
   pages/                # cada arquivo = uma rota
     (/ redireciona para /tecnico: `redirects` no astro.config.mjs e no netlify.toml)
@@ -47,7 +45,7 @@ src/
   components/
     ui/                 # IconeSeta, IconeCurriculo, SetaVoltar
     layout/             # Navbar, VisorCV
-    mascote/            # Mascote.astro (canvas do Rive; o script é scripts/mascote.ts)
+    mascote/            # Mascote.astro (o <cat-snake>; os scripts são scripts/mascote.ts e cat-snake.js)
     tecnico/            # Inicio, Projetos, Cartaz, Tecnologias, PastaEstudos, PortalEstudos,
                         # Sobre, ListaComIcone, CaixaContato
       icones/           # desenhos da Trajetória e das Conquistas
@@ -65,7 +63,7 @@ src/
     secoes/             # CSS de cada seção: navbar, projetos, estudos, sobre, contato, visor-cv, ui
   scripts/              # JS do navegador, um arquivo por função
     comum.ts  tema.ts  navbar.ts  portal-estudos.ts
-    visor-cv.ts  copiar-email.ts  papel-onda.ts  mascote.ts
+    visor-cv.ts  copiar-email.ts  abrir-caixa.ts  papel-onda.ts  mascote.ts  cat-snake.js
 design/                 # fonte da marca (não vai para o site)
   tokens.json  referencia/  mascote/
 docs/briefing.md
@@ -96,23 +94,21 @@ Início (`#inicio`) → Projetos (`#projetos`) → Tecnologias (`#tecnologias`) 
 
 - **Ação principal: Currículo** (sempre com ícone de download). Abre o visor com `src/assets/img/cv.webp`, as áreas clicáveis de `src/content/cv-links.json` e o botão "Baixar PDF" (`public/files/cv.pdf`). Trocou o PDF? `python scripts/cv_para_site.py` refaz a imagem e os links.
 - **Início:** nome, frase atual, botões Currículo, Ver projetos e Falar comigo. Espaço do mascote em cima do nome.
-- **Projetos:** quatro lambe-lambes (Nippon, LOCTIS, CVVJ, Contractsys). A classe `revelar` fica no `.mural`, nunca nos cartazes. O status do LOCTIS só muda para "no ar" quando o Felipe disser.
+- **Projetos:** quatro lambe-lambes (Nippon, LOCTIS, CVVJ, Contractsys). Cada cartaz é colado no muro quando aparece, um por vez (`scripts/colar-lambes.ts`, Web Animations sem `fill: forwards` para o hover continuar livre). O status do LOCTIS só muda para "no ar" quando o Felipe disser.
 - **Tecnologias:** stacks à esquerda (principais e secundárias), pasta "Repositórios de estudo" à direita, que abre como portal.
 - **Sobre:** texto com capitular "S" em Fraunces, Trajetória e Conquistas com desenhos animados no hover. Sem foto. Nunca "primeiro ano": "conclusão prevista dez/2028".
-- **Contato:** caixa de papelão no fim da página, parada e aberta na v1. Ids para animar: `caixa-aba-esq`, `caixa-aba-dir`, `caixa-aba-tras`, `caixa-fundo`, `caixa-borda`, `caixa-fita`, `caixa-corpo`.
+- **Contato:** caixa de papelão no fim da página. Começa fechada, abre quando aparece e o gato sobe (`scripts/abrir-caixa.ts`). Ids animados: `caixa-aba-esq`, `caixa-aba-dir`, `caixa-aba-tras`, `caixa-aba-frente`, `caixa-fundo`, `caixa-borda`, `caixa-corpo`.
+- **Entrada ao rolar:** `data-revelar="subir"` ou `"titulo"` em qualquer elemento; `scripts/revelar.ts` (IntersectionObserver) e o CSS em `base.css`. Quem já está na tela ao abrir não anima; sem JS e com `prefers-reduced-motion`, tudo aparece parado.
 - **Navbar:** comportamento atual. Larga e transparente no topo; ao descer, coluna no canto superior esquerdo (≥1536px) ou pílula flutuante (telas menores); no celular, Currículo, tema e ☰.
 
 ## O mascote
 
-Gato laranja com rabo de cobra, no Rive. O desenho é do Felipe: `design/mascote/master.png` é o **MASTER**, e toda pose nova segue ele (cores do próprio desenho, contorno grosso, pelo serrilhado, cobra listrada). Decisão de 07/12/2026: o Felipe desenha, e a IA vetoriza e anima no Rive sempre a partir do desenho dele, sem inventar personagem nem pose que ele não pediu.
+Gato laranja com rabo de cobra, feito pelo Felipe como Web Component em JavaScript puro (`<cat-snake>`), no repositório `github.com/felipebsa/cat-snake`. `design/mascote/master.png` é o **MASTER**. Decisão do Felipe em 07/12/2026: esse mascote substitui o que era feito no Rive.
 
-- Fonte: projeto Rive CLI `cat-snake` no computador do Felipe (`scene.rml`). O build gera o `.riv`, que vai para `public/rive/mascote.riv`. No plano grátis do Rive o arquivo sai com a tela de abertura do Rive; sem ela, só no plano pago.
-- No Rive: artboard `Mascote`, state machine `Mascote` (padrão) e View Model `Mascote` com os booleanos `escuro` e `parado` e os números `olharX` e `olharY` (-1 a 1, a pupila da cobra segue o mouse) (no Rive novo, inputs da state machine estão obsoletos; o controle é por View Model).
-- No site: `Mascote.astro` desenha o `<canvas>` e `scripts/mascote.ts` carrega o Rive só depois que a página aparece, com `stateMachine: "Mascote"` e `autoBind: true`, liga `escuro` ao evento `tema-mudou` e `parado` ao `prefers-reduced-motion`. O `.wasm` do Rive é servido pelo próprio site, não por CDN.
-- Poses: só `nome` (deitado em cima do nome) tem arquivo. `caixa` continua espaço vazio.
-- Cores: as do **master**, não os tokens (decisão do Felipe em 07/12/2026: o mascote é uma ilustração e é exceção à regra dos tokens). O contorno fica preto (o do desenho) nos dois temas (decisão do Felipe em 07/12/2026).
-- Movimento: forte, com a energia do mascote antigo (`cat-snake.js`), mas organizado no Rive. A cobra é um corpo de ossos que avança, recua e ondula; a cabeça do gato e as orelhas mexem; a cobra e o gato seguem o mouse.
-- Arte em partes: `design/mascote/vetorizar.py` gera o SVG em partes (corpo, cabeça, orelhas, pata, cabeça e corpo da cobra) a partir do master.
+- `src/scripts/cat-snake.js` é uma **cópia** do repositório dele. Desenho e movimento se mudam lá e se copiam para cá; não editar aqui.
+- `Mascote.astro` coloca o elemento sem o atributo `decorativo`, para o clique dar o susto; `scripts/mascote.ts` passa o tema (`theme`) e liga o `static` com `prefers-reduced-motion`.
+- Poses usadas: `lie-top` (deitado em cima do nome) e `peek` (espiando da caixa do Contato). As outras não entram sem o Felipe pedir.
+- Cores: as do próprio desenho, não os tokens (o mascote é uma ilustração e é exceção à regra). No tema escuro vale o `theme="dark"` do componente: cobra mais clara e borda clara em volta (decisão do Felipe em 07/12/2026).
 
 ## Marca (regra, não sugestão)
 

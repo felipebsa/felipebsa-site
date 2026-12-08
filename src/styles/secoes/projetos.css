@@ -19,7 +19,7 @@
     --ink: #22241a; --ink-muted: #55584a; --primary: #4f5b2a; --on-primary: #fff; --primary-soft: #e3e4cc; --border: #d6cfbb; --border-strong: #8a8571;
     position: relative; color: var(--ink); transform: rotate(var(--giro));
     transition: transform .35s cubic-bezier(.23,1,.32,1); }
-  .lambe-papel { position: relative; padding: 1.1rem 1.1rem 1.35rem; background-color: #f1ead8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.35'/%3E%3C/svg%3E"); }
+  .lambe-papel { transform-origin: 50% 0; position: relative; padding: 1.1rem 1.1rem 1.35rem; background-color: #f1ead8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.35'/%3E%3C/svg%3E"); }
   /* cola e vincos por cima do papel (não pega clique) */
   .lambe-papel::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply;
     background:
@@ -55,6 +55,9 @@
   .lambe--contractsys { --giro: 1.6deg; --carimbo: #0f3a63; }
   .lambe--contractsys .lambe-papel { clip-path: polygon(0.0% 1.1px, 12.5% 1.3px, 25.0% 1.6px, 37.5% 0.6px, 50.0% 1.3px, 62.5% 1.8px, 75.0% 1.8px, 87.5% 0.4px, 100.0% 1.3px, 100% 0, 100% 100%, 62% calc(100% - 1px), 58% calc(100% - 14px), 55% calc(100% - 6px), 51% calc(100% - 22px), 48% calc(100% - 3px), 0 100%, 6.8px 94.4%, 5.5px 88.9%, 10.6px 83.3%, 5.8px 77.8%, 4.9px 72.2%, 10.4px 66.7%, 7.0px 61.1%, 3.3px 55.6%, 3.4px 50.0%, 5.5px 44.4%, 0.6px 38.9%, 6.7px 33.3%, 8.1px 27.8%, 4.7px 22.2%, 9.3px 16.7%, 10.2px 11.1%, 6.1px 5.6%); }
   .lambe--contractsys.ondulando .lambe-papel { filter: url(#papel-onda); }
+
+  /* Colagem ao aparecer (src/scripts/colar-lambes.ts). Até a vez dele, o cartaz fica escondido. */
+  html.com-movimento .lambe:not(.colado) { opacity: 0; }
 
   @media (prefers-reduced-motion: reduce) { .lambe { transition: none; } .lambe:hover { transform: rotate(var(--giro)); } }
 

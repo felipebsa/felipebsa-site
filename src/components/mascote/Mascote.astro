@@ -1,27 +1,22 @@
 ---
 /**
- * Mascote: gato âmbar com rabo de cobra, animado no Rive.
+ * Mascote: o gato com rabo de cobra do Felipe (<cat-snake>, um Web Component sem biblioteca).
+ * O desenho e a animação estão em src/scripts/cat-snake.js.
  *
- * O arquivo é public/rive/mascote.riv (gerado no projeto Rive cat-snake, a partir do desenho
- * MASTER do Felipe em design/mascote/). Este componente só desenha o <canvas>; quem carrega
- * o Rive e liga a animação é src/scripts/mascote.ts.
- *
- * Por enquanto só a pose "nome" tem arquivo. A pose "caixa" (espiando da caixa do Contato)
- * continua como espaço vazio até existir a animação dela.
- *
- * Uso:  <Mascote pose="nome" />   (em cima do nome, no Início)
+ * Uso:  <Mascote pose="nome" />   (deitado em cima do nome, no Início)
  *       <Mascote pose="caixa" />  (espiando da caixa do Contato)
  */
 interface Props {
   pose: "nome" | "caixa";
 }
 const { pose } = Astro.props;
-// Pose que já tem arquivo .riv. As outras ficam só com o espaço reservado.
-const temArquivo = pose === "nome";
+// Nome do lugar no site -> nome da pose dentro do cat-snake.
+const poses = { nome: "lie-top", caixa: "peek" };
 ---
 
 <div class="mascote" data-pose={pose} aria-hidden="true">
-  {temArquivo && <canvas class="mascote-canvas" data-mascote-riv="/rive/mascote.riv"></canvas>}
+  <!-- sem o atributo `decorativo`: assim o clique dá o susto -->
+  <cat-snake pose={poses[pose]}></cat-snake>
 </div>
 
 <script>
@@ -29,33 +24,31 @@ const temArquivo = pose === "nome";
 </script>
 
 <style>
+  /* O cat-snake nasce com 320px; aqui ele segue a largura do lugar. */
+  .mascote cat-snake {
+    display: block;
+    width: 100%;
+  }
   /* Tamanho e posição vêm das variáveis --mascote-* em src/styles/base.css. */
   .mascote[data-pose="nome"] {
     position: absolute;
-    pointer-events: none;
     width: var(--mascote-largura);
     left: calc(100% - var(--mascote-largura) + var(--mascote-x));
     bottom: calc(100% - var(--mascote-y));
-    /* O desenho no Rive tem uma folga transparente embaixo das patas (~5% da largura).
+    /* O desenho tem uma folga transparente embaixo das patas (~3% da largura).
        A margem negativa faz as patas, e não a folga, encostarem no nome. */
-    margin-bottom: calc(var(--mascote-largura) * -0.05);
-  }
-  /* O artboard do Rive tem 1774 x 887, ou seja, 2 por 1. O canvas segue essa proporção
-     para o gato não esticar; o tamanho real em pixels o script ajusta. */
-  .mascote-canvas {
-    display: block;
-    width: 100%;
-    aspect-ratio: 2 / 1;
+    margin-bottom: calc(var(--mascote-largura) * -0.03);
   }
   /* Espiando da caixa do Contato: a base encosta na boca da caixa,
-     que fica 78/440 da altura do topo da caixa acima da frente. */
+     que fica 78/440 da altura do topo da caixa acima da frente
+     (menos os 3px que a frente sobe por cima do topo, em contato.css). */
   .mascote[data-pose="caixa"] {
     position: absolute;
     z-index: 1;
     left: 56%;
     width: clamp(150px, 17vw, 240px);
     bottom: 100%;
-    margin-bottom: calc(max(100vw * 440 / 1440, 7rem) * 78 / 440 + 3px);
+    margin-bottom: calc(max(100vw * 440 / 1440, 7rem) * 78 / 440 - 3px);
   }
   @media (max-width: 639px) {
     .mascote[data-pose="caixa"] { left: auto; right: 6%; }

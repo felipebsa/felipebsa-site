@@ -62,7 +62,7 @@ Cada projeto é um **lambe-lambe** colado no muro (decisão do Felipe em 07/12/2
 - **Abertura da seção:** só a etiqueta "projetos" (pequena, mono, oliva), que é o título da seção. Sem título grande nem subtítulo, porque o "cliente real" já aparece no Início e no selo do Nippon.
 - **Composição: quatro lambe-lambes** no mesmo papel creme, cada um rasgado num lugar diferente e com o seu hover: Nippon (rasgado em cima e embaixo; o vento levanta a parte de baixo), LOCTIS (lado direito rasgado e um canto faltando; descola de lado), CVVJ (falta um pedaço no canto de cima; desgruda e vem pra frente), Contractsys (borda esquerda rasgada; o papel ondula). Nada de quadros pendurados nem física.
 - **Cada cartaz:** imagem do projeto, nome, status como carimbo na cor do projeto, descrição, as **stacks reais** e os links ("Ver site ↗", "Repositório ↗").
-- A animação de entrada (`revelar`) fica no mural, nunca nos cartazes (ela trava o transform do hover).
+- Cada cartaz é colado no muro quando aparece (ao abrir o site ou ao rolar), **um por vez**, e o efeito tem que ser bem visível (pedido do Felipe em 07/12/2026): o papel chega na mão, torto e com a parte de baixo solta, o topo encosta, a parte de baixo bate no muro e o papel é alisado e ajeitado. Cada cartaz tem o próprio gesto e o próprio tempo. Sem efeito de cola escurecendo o papel (o Felipe achou artificial).
 - **Stacks como no site antigo:** etiquetas em mono, texto oliva sobre fundo oliva claro, legíveis. Cada uma é **link para o site oficial** da tecnologia. No hover, a etiqueta enche de oliva, sobe 2px e brilha. As stacks foram tiradas do README e do requirements de cada repositório.
 - **Nippon Detail & Custom**, selo "Em produção, cliente real". Gestão completa para uma empresa de estética automotiva, em uso real com cliente pagante: autenticação, clientes e veículos, serviços, estoque, financeiro e agenda de entregas. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, JavaScript, Chart.js, Railway, Netlify. Links: site https://nippon-detail.netlify.app e repositório https://github.com/felipebsa/Nippon-System.
 - **LOCTIS**, selo "MVP pronto, deploy em andamento". SaaS multi-tenant para locadores: imóveis, contratos, clientes e controle financeiro, em espaços isolados por locador. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, Pytest, Docker, Next.js, React, TypeScript, Tailwind CSS. Repositório: https://github.com/felipebsa/LocTis. Só o Felipe muda o status para "no ar".
@@ -146,12 +146,12 @@ Os dois temas existem na primeira versão. O padrão é **escuro** (decisão do 
 
 ## 8. O mascote
 
-- Um **gato laranja com rabo de cobra** oliva listrada, animado no **Rive** (decisão de 07/12/2026). O gato-serpente antigo (`cat-snake.js`) saiu do site.
-- O desenho **MASTER** é do Felipe (`design/mascote/master.png`): gato deitado, um olho em círculo e outro em X com cicatriz, patas claras, rabo de cobra listrado com olho e sorriso. Toda pose nova segue ele. O mascote usa **as cores do próprio desenho**, não os tokens: é a exceção à regra das cores (decisão do Felipe em 07/12/2026).
-- Lugares previstos: **em cima do nome**, no Início, e **espiando de dentro da caixa** do Contato. Poses, reações e o tema escuro viram estados da animação no Rive, não código.
-- Movimento **forte**, com a energia do mascote antigo, mas organizado: a cobra avança e recua com o corpo todo, ondula e dá o bote; a cabeça do gato e as orelhas mexem; os dois seguem o mouse; a cobra pisca e mostra a língua. O contorno fica preto (o do desenho) também no tema escuro (decisão do Felipe em 07/12/2026). Tamanho e deslocamento em variáveis CSS.
-- A IA vetoriza e anima no Rive a partir do desenho do Felipe (decisão dele em 07/12/2026). Nunca inventa personagem, pose ou desenho fora disso, nem emoji, nem imagem de banco.
-- É decorativo: não é botão, não tem texto, fica escondido de leitor de tela.
+- Um **gato laranja com rabo de cobra** oliva listrada: o `<cat-snake>`, feito pelo Felipe em `github.com/felipebsa/cat-snake` (decisão de 07/12/2026; substitui a versão em Rive).
+- O desenho **MASTER** é do Felipe (`design/mascote/master.png`): gato deitado, um olho em círculo e outro fechado com cicatriz, patas claras, rabo de cobra listrado com olho e sorriso. Toda pose nova segue ele. O mascote usa **as cores do próprio desenho**, não os tokens: é a exceção à regra das cores (decisão do Felipe em 07/12/2026).
+- Lugares: deitado **em cima do nome**, no Início (pose `lie-top`), e **espiando de dentro da caixa** do Contato (pose `peek`).
+- O movimento é o do próprio componente: a cobra muda de forma sozinha, ondula, mostra a língua e vira para o mouse; o gato respira, pisca e mexe as orelhas. No tema escuro ganha a borda clara e a cobra mais clara do componente. Clicar nele dá um susto. Tamanho e deslocamento em variáveis CSS.
+- Desenho e movimento são do repositório do Felipe. A IA nunca inventa personagem, pose ou desenho fora disso, nem emoji, nem imagem de banco.
+- É enfeite: não é botão (o clique só dá o susto), não tem texto, fica escondido de leitor de tela.
 - Com `prefers-reduced-motion`, fica parado.
 
 ## 8.1 Cor e movimento
@@ -161,7 +161,7 @@ A página não pode ficar sem vida, mas a cor vem de poucos pontos, todos com to
 - As imagens dos projetos (arquivos dele).
 - Caixa do Contato em `brown`, com o texto na face da frente.
 
-Movimento: o mascote; a pasta de estudos abrindo como portal; entrada suave das seções ao rolar; hover dos lambe-lambes e das stacks; e os desenhos da Trajetória e das Conquistas que animam no hover (mantidos em 07/12/2026; o Felipe vai revisá-los depois). Nada além disso sem o Felipe pedir. A caixa do Contato só abre e fecha depois da v1 (ela substituiu a onda). O botão de CV nunca espera animação. `prefers-reduced-motion` desliga tudo.
+Movimento: o mascote; a pasta de estudos abrindo como portal; entrada ao rolar (decisão do Felipe em 07/12/2026: títulos sobem de dentro de uma fenda, listas e textos sobem em cascata e os lambe-lambes são colados um por vez; toca uma vez, quem já está na tela não anima); hover dos lambe-lambes e das stacks; e os desenhos da Trajetória e das Conquistas que animam no hover (mantidos em 07/12/2026; o Felipe vai revisá-los depois). Nada além disso sem o Felipe pedir. A caixa do Contato só abre e fecha depois da v1 (ela substituiu a onda). O botão de CV nunca espera animação. `prefers-reduced-motion` desliga tudo.
 
 ## 8.2 Fundo de tijolos
 
@@ -178,7 +178,7 @@ Decidido pelo Felipe em 05/12/2026: **estilo grafite, desenhado à mão**, no **
 Decisão do Felipe em 07/12/2026: o site vai crescer (principalmente o `/aprendizado`), então a prioridade é ser **escalável e fácil de manter**, mesmo que fique um pouco mais complexo agora. Substitui a decisão de 05/12 (HTML puro no Live Server).
 
 - **Astro** (gera site estático), **Tailwind CSS 4**, **TypeScript** nos scripts. Frameworks de interface (React etc.) são permitidos quando forem a melhor escolha, só dentro de uma parte específica e explicada no `CLAUDE.md`.
-- **Rive** para o mascote (runtime web carregado só onde o mascote aparece).
+- Mascote em **Web Component** sem biblioteca (`cat-snake.js`).
 - **Onde ficam os textos:** projetos, stacks, repositórios de estudo, contatos, trajetória e conquistas em arquivos de dados em `src/content/` (JSON ou Markdown, com tipos); os componentes só montam o layout. Textos corridos de uma seção só (frase do Início, parágrafos do Sobre) podem ficar no componente. Decidido em 07/12/2026.
 - Hospedagem: **Netlify** (deploy a cada push, redirecionamento `/` → `/tecnico`). O domínio ainda não foi escolhido; nunca escrever domínio no código.
 - Rodar: `npm install` e `npm run dev`. Publicar: `npm run build` (o Netlify faz sozinho).
@@ -191,7 +191,7 @@ A estrutura de pastas e as regras técnicas ficam no `CLAUDE.md`.
 
 ## 10. Fora da primeira versão
 
-- A pose da caixa do Contato, a animação dos tijolos e a da caixa do Contato abrindo e fechando (a caixa entra parada e aberta)
+- A animação dos tijolos e a da caixa do Contato fechando (a abertura entrou em 07/12/2026)
 - Qualquer 3D
 - `/aprendizado`, `/clientes` e a tela de escolha da home
 - Inglês e botão de idioma
@@ -245,10 +245,9 @@ Fechadas em 07/12/2026: navbar como está; lambe-lambes; ordem Início → Proje
 - `files/cv.pdf` (o CV atual serve)
 - Textos do site atual de felipebsa.github.io (Sobre, trajetória, descrições das conquistas), se ele quiser trocar os que estão
 - Os textos do site, escritos pelo Felipe (a IA não reescreve). Enquanto isso, vale o texto do site atual e as frases propostas
-- As outras poses do mascote (como a da caixa do Contato), desenhadas por ele
 - Escolher e comprar o domínio
 - Atualizar bio e README do perfil do GitHub (ainda dizem "estágio") junto com o CV novo
 
 ## 15. Resumo visual (para gerar uma imagem de referência)
 
-Página no tema escuro, fundo verde-oliva quase preto com uma textura de tijolos desenhados a grafite, encostados, de contorno fino e irregular, bem suave. No topo, uma navbar transparente sem logo: links Início, Projetos, Tecnologias, Sobre e Contato à esquerda (o ativo numa pílula oliva clara) e, à direita, o botão âmbar "Currículo" com ícone de download e o botão de tema. No Início, o nome "Felipe Barbosa" bem grande em Space Grotesk e, em cima dele, o espaço do mascote (gato laranja com rabo de cobra oliva, em Rive). Abaixo, uma frase curta em Inter e três botões ("Currículo" em âmbar, os outros com contorno). Depois, a etiqueta "projetos" e quatro lambe-lambes creme colados no muro, cada um rasgado de um jeito, com status em carimbo e stacks em etiquetas oliva. Depois, Tecnologias: à esquerda, Python, FastAPI, SQL e PostgreSQL grandes em oliva e quatro colunas pequenas com títulos em mono; à direita, uma pasta de papel oliva com aba em cima, "Repositórios de estudo" e uma seta. Depois, o Sobre sem cards e sem foto, com um "S" capitular serifado em oliva, e Trajetória e Conquistas em duas colunas espaçadas. O Contato fecha a página com uma caixa de papelão gigante aberta em marrom, no traço de grafite, com o texto na face da frente. Cores: oliva, creme, marrom, âmbar só no botão e o laranja do gato. Sem roxo, azul, gradiente, emoji, pêssego em bloco grande, foto de pessoa nem logos de tecnologia.
+Página no tema escuro, fundo verde-oliva quase preto com uma textura de tijolos desenhados a grafite, encostados, de contorno fino e irregular, bem suave. No topo, uma navbar transparente sem logo: links Início, Projetos, Tecnologias, Sobre e Contato à esquerda (o ativo numa pílula oliva clara) e, à direita, o botão âmbar "Currículo" com ícone de download e o botão de tema. No Início, o nome "Felipe Barbosa" bem grande em Space Grotesk e, em cima dele, o espaço do mascote (gato laranja com rabo de cobra oliva). Abaixo, uma frase curta em Inter e três botões ("Currículo" em âmbar, os outros com contorno). Depois, a etiqueta "projetos" e quatro lambe-lambes creme colados no muro, cada um rasgado de um jeito, com status em carimbo e stacks em etiquetas oliva. Depois, Tecnologias: à esquerda, Python, FastAPI, SQL e PostgreSQL grandes em oliva e quatro colunas pequenas com títulos em mono; à direita, uma pasta de papel oliva com aba em cima, "Repositórios de estudo" e uma seta. Depois, o Sobre sem cards e sem foto, com um "S" capitular serifado em oliva, e Trajetória e Conquistas em duas colunas espaçadas. O Contato fecha a página com uma caixa de papelão gigante aberta em marrom, no traço de grafite, com o texto na face da frente. Cores: oliva, creme, marrom, âmbar só no botão e o laranja do gato. Sem roxo, azul, gradiente, emoji, pêssego em bloco grande, foto de pessoa nem logos de tecnologia.
