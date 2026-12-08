@@ -31,7 +31,7 @@ Comandos: `npm install`, `npm run dev` (servidor local com recarga), `npm run bu
 
 ```
 public/                 # vai para o site sem mudança, com o mesmo caminho
-  favicon.png           # gato espiando (original em design/mascote/icone.png)
+  favicon.png           # logo do Felipe (original em design/logo.png)
   apple-touch-icon.png
   previa.png            # imagem do link no WhatsApp e redes
   files/cv.pdf
@@ -67,7 +67,7 @@ src/
     comum.ts  tema.ts  navbar.ts  portal-estudos.ts
     visor-cv.ts  copiar-email.ts  abrir-caixa.ts  papel-onda.ts  mascote.ts  cat-snake.js
 design/                 # fonte da marca (não vai para o site)
-  tokens.json  referencia/  mascote/
+  tokens.json  logo.png  referencia/  mascote/
 docs/briefing.md
 scripts/cv_para_site.py # ferramenta local para gerar img/cv.webp
 legado/                 # site antigo, só para comparar durante a migração. Apagar no fim.
