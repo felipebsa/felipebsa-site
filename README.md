@@ -1,6 +1,6 @@
 # Site de Felipe Barbosa
 
-Site pessoal feito com [Astro](https://docs.astro.build/) + Tailwind CSS 4. Regras e decisões: [`CLAUDE.md`](CLAUDE.md) e [`docs/briefing.md`](docs/briefing.md).
+Site pessoal feito com [Astro](https://docs.astro.build/) + Tailwind CSS 4. Decisões de conteúdo e visual: [`docs/briefing.md`](docs/briefing.md).
 
 ## Rodar no seu computador
 
