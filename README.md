@@ -1,4 +1,4 @@
-# Site de Felipe Barbosa
+# Site de Felipe Barbosa [site](https://felipebsa.com.br/tecnico/)
 
 Site pessoal feito com [Astro](https://docs.astro.build/) + Tailwind CSS 4. Decisões de conteúdo e visual: [`docs/briefing.md`](docs/briefing.md).
 
