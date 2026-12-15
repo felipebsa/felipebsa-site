@@ -106,5 +106,18 @@
       "GitHub Actions"
     ],
     "descricao": "SEO, pagamentos, CI/CD e venda de sites para negócios locais."
+  },
+  {
+    "id": "3d-web-study",
+    "ordem": 10,
+    "nome": "3d-web-study",
+    "url": "https://github.com/felipebsa/3d-web-study",
+    "tags": [
+      "Three.js",
+      "GSAP",
+      "Blender",
+      "WebGL"
+    ],
+    "descricao": "Sites 3D com animação por scroll: Three.js, GSAP e Blender, com projetos para negócios locais."
   }
 ]
