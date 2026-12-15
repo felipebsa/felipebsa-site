@@ -4,34 +4,54 @@
     "ordem": 1,
     "icone": "carro",
     "data": "dez/2023 a hoje",
-    "texto": "Serviços operacionais e de manutenção, Eficaz Sociedade de Empreendimentos (autônomo)"
+    "texto": "Serviços operacionais e de manutenção, Eficaz Sociedade de Empreendimentos (autônomo)",
+    "en": {
+      "data": "Dec 2023 to present",
+      "texto": "Operational and maintenance services, Eficaz Sociedade de Empreendimentos (self-employed)"
+    }
   },
   {
     "id": "livro",
     "ordem": 2,
     "icone": "livro",
     "data": "dez/2024 a hoje",
-    "texto": "Estudo autodidata de programação"
+    "texto": "Estudo autodidata de programação",
+    "en": {
+      "data": "Dec 2024 to present",
+      "texto": "Self-taught programming"
+    }
   },
   {
     "id": "capelo",
     "ordem": 3,
     "icone": "capelo",
     "data": "2026 a 2028 (previsto)",
-    "texto": "Técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti"
+    "texto": "Técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti",
+    "en": {
+      "data": "2026 to 2028 (expected)",
+      "texto": "Technical course in Systems Development, ETEC Vasco Antônio Venchiarutti"
+    }
   },
   {
     "id": "site",
     "ordem": 4,
     "icone": "site",
     "data": "jun/2026 a hoje",
-    "texto": "Freelancer, criação e venda de sites"
+    "texto": "Freelancer, criação e venda de sites",
+    "en": {
+      "data": "Jun 2026 to present",
+      "texto": "Freelancer, building and selling websites"
+    }
   },
   {
     "id": "rede",
     "ordem": 5,
     "icone": "rede",
     "data": "nov/2026 a hoje",
-    "texto": "Estudo para AI engineer"
+    "texto": "Estudo para AI engineer",
+    "en": {
+      "data": "Nov 2026 to present",
+      "texto": "Studying to become an AI engineer"
+    }
   }
 ]

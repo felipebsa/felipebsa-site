@@ -15,7 +15,8 @@ function menu(abrir: boolean) {
   if (!navbar || !menuBotao) return;
   navbar.classList.toggle("menu-aberto", abrir);
   menuBotao.setAttribute("aria-expanded", String(abrir));
-  menuBotao.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+  // Os textos vêm prontos no botão (data-rotulo-*), no idioma da página.
+  menuBotao.setAttribute("aria-label", (abrir ? menuBotao.dataset.rotuloFechar : menuBotao.dataset.rotuloAbrir) ?? "");
 }
 if (navbar && menuBotao) {
   menuBotao.addEventListener("click", () => menu(!navbar.classList.contains("menu-aberto")));

@@ -9,19 +9,27 @@
  *    porque, quando abrem, #pagina e o cabeçalho ficam `inert` (sem foco nem clique).
  */
 import "../styles/global.css";
+import { caminho, ui, type Lang } from "../i18n/ui";
 
 interface Props {
   titulo: string;
   descricao: string;
+  lang: Lang;
 }
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, lang } = Astro.props;
+const t = ui[lang];
 // Imagem que aparece quando o link é enviado (WhatsApp etc.). Precisa ser endereço completo:
 // o domínio vem de `site` no astro.config.mjs, para não ficar escrito no código.
 const previa = new URL("/previa.png", Astro.site ?? Astro.url).href;
+// Avisa o Google que a mesma página existe nos dois idiomas (hreflang). Precisa de endereço
+// completo, então só entra quando o domínio está definido no build (`site`).
+const alternativas = Astro.site
+  ? (Object.keys(caminho) as Lang[]).map((l) => ({ lang: l, href: new URL(caminho[l], Astro.site).href }))
+  : [];
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang={t.htmlLang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +38,8 @@ const previa = new URL("/previa.png", Astro.site ?? Astro.url).href;
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.ogLocale} />
+    {alternativas.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     <meta property="og:image" content={previa} />
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
@@ -59,7 +69,7 @@ const previa = new URL("/previa.png", Astro.site ?? Astro.url).href;
     </script>
   </head>
   <body class="min-h-screen">
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">Pular para o conteúdo</a>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">{t.pular}</a>
     <slot name="cabecalho" />
     <div class="relative isolate" id="pagina">
       <div class="tijolos" aria-hidden="true"></div>

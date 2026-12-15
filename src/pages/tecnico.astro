@@ -1,44 +1,6 @@
 ---
-/**
- * /tecnico: o portfólio técnico. Esta página só monta as peças, na ordem do briefing.
- * Para mexer numa seção, abra o componente dela em src/components/tecnico/.
- */
-import Base from "../layouts/Base.astro";
-import Navbar from "../components/layout/Navbar.astro";
-import VisorCV from "../components/layout/VisorCV.astro";
-import Inicio from "../components/tecnico/Inicio.astro";
-import Projetos from "../components/tecnico/Projetos.astro";
-import Tecnologias from "../components/tecnico/Tecnologias.astro";
-import Sobre from "../components/tecnico/Sobre.astro";
-import CaixaContato from "../components/tecnico/CaixaContato.astro";
-import PortalEstudos from "../components/tecnico/PortalEstudos.astro";
-
-// Ordem da página = ordem do menu.
-const secoes = [
-  { id: "inicio", rotulo: "Início" },
-  { id: "projetos", rotulo: "Projetos" },
-  { id: "tecnologias", rotulo: "Tecnologias" },
-  { id: "sobre", rotulo: "Sobre" },
-  { id: "contato", rotulo: "Contato" },
-];
+/** /tecnico: o portfólio técnico em português. A montagem está em PaginaTecnico.astro. */
+import PaginaTecnico from "../components/tecnico/PaginaTecnico.astro";
 ---
 
-<Base
-  titulo="Felipe Barbosa | Dev back-end em Python"
-  descricao="Portfólio de Felipe Barbosa, dev back-end em Python (FastAPI, SQLAlchemy, PostgreSQL), de Jundiaí, SP."
->
-  <Navbar slot="cabecalho" itens={secoes} />
-
-  <main id="conteudo">
-    <Inicio />
-    <Projetos />
-    <Tecnologias />
-    <Sobre />
-    <CaixaContato />
-  </main>
-
-  <Fragment slot="fora">
-    <VisorCV />
-    <PortalEstudos />
-  </Fragment>
-</Base>
+<PaginaTecnico lang="pt" />

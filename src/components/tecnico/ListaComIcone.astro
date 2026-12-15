@@ -15,6 +15,7 @@ import moedas from "./icones/moedas.astro";
 import rede from "./icones/rede.astro";
 import roseta from "./icones/roseta.astro";
 import site from "./icones/site.astro";
+import { traduz, type Lang } from "../../i18n/ui";
 
 const icones: Record<string, typeof carro> = {
   baloes, capelo, carro, livro, moedas, rede, roseta, site,
@@ -24,12 +25,16 @@ const icones: Record<string, typeof carro> = {
 
 interface Props {
   itens: CollectionEntry<"trajetoria" | "conquistas">[];
+  lang: Lang;
 }
-const itens = [...Astro.props.itens].sort((a, b) => a.data.ordem - b.data.ordem);
+const { lang } = Astro.props;
+const itens = [...Astro.props.itens]
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .map((i) => traduz(i.data, lang));
 ---
 
 <ul class="trajetoria mt-6 text-sm md:text-base">
-  {itens.map(({ data: item }) => {
+  {itens.map((item) => {
     const Icone = icones[item.icone];
     return (
       <li class="traj-item" data-revelar="subir">

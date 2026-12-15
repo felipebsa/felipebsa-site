@@ -5,7 +5,12 @@
     "icone": "medalha-prata",
     "data": "mai/2025",
     "texto": "Medalha de Prata, OBMASP (SEDUC-SP)",
-    "detalhe": "Olimpíada Paulista de Matemática das Escolas, nível 3"
+    "detalhe": "Olimpíada Paulista de Matemática das Escolas, nível 3",
+    "en": {
+      "data": "May 2025",
+      "texto": "Silver Medal, OBMASP (SEDUC-SP)",
+      "detalhe": "São Paulo School Mathematics Olympiad, level 3"
+    }
   },
   {
     "id": "medalha-bronze",
@@ -13,7 +18,12 @@
     "icone": "medalha-bronze",
     "data": "jun/2025",
     "texto": "Medalha de Bronze, OLISP (SEDUC-SP)",
-    "detalhe": "Olimpíada Paulista de Interpretação de Texto, nível 3"
+    "detalhe": "Olimpíada Paulista de Interpretação de Texto, nível 3",
+    "en": {
+      "data": "Jun 2025",
+      "texto": "Bronze Medal, OLISP (SEDUC-SP)",
+      "detalhe": "São Paulo Text Interpretation Olympiad, level 3"
+    }
   },
   {
     "id": "moedas",
@@ -21,7 +31,12 @@
     "icone": "moedas",
     "data": "set/2025",
     "texto": "Destaque, OLITEF 68/74 (B3 e STN)",
-    "detalhe": "Olimpíada de Educação Financeira, nível 3"
+    "detalhe": "Olimpíada de Educação Financeira, nível 3",
+    "en": {
+      "data": "Sep 2025",
+      "texto": "Highlight, OLITEF 68/74 (B3 and STN)",
+      "detalhe": "Financial Education Olympiad, level 3"
+    }
   },
   {
     "id": "roseta",
@@ -29,13 +44,22 @@
     "icone": "roseta",
     "data": "out/2025",
     "texto": "Menção Honrosa, OBMEP (IMPA)",
-    "detalhe": "Olimpíada Brasileira de Matemática das Escolas Públicas, nível 3, fase 2"
+    "detalhe": "Olimpíada Brasileira de Matemática das Escolas Públicas, nível 3, fase 2",
+    "en": {
+      "data": "Oct 2025",
+      "texto": "Honorable Mention, OBMEP (IMPA)",
+      "detalhe": "Brazilian Public Schools Mathematics Olympiad, level 3, phase 2"
+    }
   },
   {
     "id": "baloes",
     "ordem": 5,
     "icone": "baloes",
     "texto": "Certificado de inglês, nível B2",
-    "detalhe": "Proficiência intermediária-avançada"
+    "detalhe": "Proficiência intermediária-avançada",
+    "en": {
+      "texto": "English certificate, B2 level",
+      "detalhe": "Upper-intermediate proficiency"
+    }
   }
 ]

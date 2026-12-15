@@ -1,0 +1,42 @@
+---
+/**
+ * A página do portfólio técnico, nos dois idiomas. As rotas (pages/tecnico.astro e
+ * pages/en/tecnico.astro) só dizem qual idioma usar: a montagem das seções fica aqui,
+ * num lugar só, para as duas versões nunca ficarem diferentes.
+ * Para mexer numa seção, abra o componente dela nesta pasta.
+ */
+import Base from "../../layouts/Base.astro";
+import Navbar from "../layout/Navbar.astro";
+import VisorCV from "../layout/VisorCV.astro";
+import Inicio from "./Inicio.astro";
+import Projetos from "./Projetos.astro";
+import Tecnologias from "./Tecnologias.astro";
+import Sobre from "./Sobre.astro";
+import CaixaContato from "./CaixaContato.astro";
+import PortalEstudos from "./PortalEstudos.astro";
+import { ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// Ordem da página = ordem do menu. Os ids ficam iguais nos dois idiomas (o CSS e os scripts usam eles).
+const secoes = (Object.keys(t.secoes) as (keyof typeof t.secoes)[]).map((id) => ({ id, rotulo: t.secoes[id] }));
+---
+
+<Base titulo={t.titulo} descricao={t.descricao} lang={lang}>
+  <Navbar slot="cabecalho" itens={secoes} lang={lang} />
+
+  <main id="conteudo">
+    <Inicio lang={lang} />
+    <Projetos lang={lang} />
+    <Tecnologias lang={lang} />
+    <Sobre lang={lang} />
+    <CaixaContato lang={lang} />
+  </main>
+
+  <Fragment slot="fora">
+    <VisorCV lang={lang} />
+    <PortalEstudos lang={lang} />
+  </Fragment>
+</Base>

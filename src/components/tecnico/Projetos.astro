@@ -5,12 +5,16 @@
  */
 import { getCollection } from "astro:content";
 import Cartaz from "./Cartaz.astro";
+import { ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 
 const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
 <section id="projetos" class="mx-auto max-w-[1200px] px-5 pb-24 pt-10 md:px-8" aria-labelledby="projetos-titulo">
-  <h2 id="projetos-titulo" class="sr-only">Projetos</h2>
+  <h2 id="projetos-titulo" class="sr-only">{ui[lang].projetos}</h2>
   <!-- Filtro do papel ondulando (hover do Contractsys, src/scripts/papel-onda.ts) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <filter id="papel-onda" x="-5%" y="-5%" width="110%" height="110%">
@@ -19,7 +23,7 @@ const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem -
     </filter>
   </svg>
   <div class="mural">
-    {projetos.map((projeto) => <Cartaz projeto={projeto} />)}
+    {projetos.map((projeto) => <Cartaz projeto={projeto} lang={lang} />)}
   </div>
 </section>
 

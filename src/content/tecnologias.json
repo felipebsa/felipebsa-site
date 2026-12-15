@@ -8,7 +8,16 @@
       "FastAPI",
       "SQL",
       "PostgreSQL"
-    ]
+    ],
+    "en": {
+      "titulo": "Main",
+      "itens": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "PostgreSQL"
+      ]
+    }
   },
   {
     "id": "linguagens",
@@ -19,7 +28,16 @@
       "JavaScript",
       "HTML5",
       "CSS3"
-    ]
+    ],
+    "en": {
+      "titulo": "Languages",
+      "itens": [
+        "C++",
+        "JavaScript",
+        "HTML5",
+        "CSS3"
+      ]
+    }
   },
   {
     "id": "frameworks-e-bibliotecas",
@@ -32,7 +50,18 @@
       "JWT",
       "Pydantic",
       "Pytest"
-    ]
+    ],
+    "en": {
+      "titulo": "Frameworks and libraries",
+      "itens": [
+        "Flask",
+        "SQLAlchemy",
+        "Alembic",
+        "JWT",
+        "Pydantic",
+        "Pytest"
+      ]
+    }
   },
   {
     "id": "bancos-de-dados",
@@ -41,7 +70,14 @@
     "itens": [
       "MySQL",
       "SQLite"
-    ]
+    ],
+    "en": {
+      "titulo": "Databases",
+      "itens": [
+        "MySQL",
+        "SQLite"
+      ]
+    }
   },
   {
     "id": "ferramentas-e-infraestrutura",
@@ -54,6 +90,17 @@
       "Railway",
       "Netlify",
       "Claude Code"
-    ]
+    ],
+    "en": {
+      "titulo": "Tools and infrastructure",
+      "itens": [
+        "Git and GitHub",
+        "Docker",
+        "Linux",
+        "Railway",
+        "Netlify",
+        "Claude Code"
+      ]
+    }
   }
 ]

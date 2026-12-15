@@ -4,6 +4,10 @@
  * Cada coleção lê um arquivo JSON de src/content/ e confere o formato com um "schema" (zod).
  * Se um campo obrigatório faltar ou vier com o tipo errado, o `npm run build` para e diz onde.
  * Nos componentes, os dados chegam com:  const projetos = await getCollection("projetos");
+ *
+ * Idiomas: o texto em português fica no próprio registro e o inglês no bloco `en` ao lado.
+ * O bloco `en` é obrigatório (sem ele o build para), assim nenhum texto fica sem tradução.
+ * Nos componentes, `traduz(registro.data, lang)` (src/i18n/ui.ts) devolve o registro no idioma certo.
  * Docs: https://docs.astro.build/en/guides/content-collections/
  */
 import { defineCollection } from "astro:content";
@@ -19,6 +23,7 @@ const projetos = defineCollection({
       nome: z.string(),
       carimbo: z.string().optional(), // status, ex.: "Em produção, cliente real"
       descricao: z.string(),
+      en: z.object({ carimbo: z.string().optional(), descricao: z.string() }),
       stacks: z.array(z.string()).max(3), // as 3 que aparecem no cartaz
       site: z.url().optional(),
       repositorio: z.url(),
@@ -34,6 +39,7 @@ const estudos = defineCollection({
     url: z.url(),
     tags: z.array(z.string()),
     descricao: z.string(),
+    en: z.object({ tags: z.array(z.string()), descricao: z.string() }),
   }),
 });
 
@@ -43,6 +49,7 @@ const tecnologias = defineCollection({
     ordem: z.number(), // 0 = principais (linha grande em cima)
     titulo: z.string(),
     itens: z.array(z.string()),
+    en: z.object({ titulo: z.string(), itens: z.array(z.string()) }),
   }),
 });
 
@@ -53,6 +60,7 @@ const itemComIcone = z.object({
   data: z.string().optional(),
   texto: z.string(),
   detalhe: z.string().optional(),
+  en: z.object({ data: z.string().optional(), texto: z.string(), detalhe: z.string().optional() }),
 });
 const trajetoria = defineCollection({ loader: file("src/content/trajetoria.json"), schema: itemComIcone });
 const conquistas = defineCollection({ loader: file("src/content/conquistas.json"), schema: itemComIcone });

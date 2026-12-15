@@ -3,6 +3,11 @@
 import Mascote from "../mascote/Mascote.astro";
 import IconeCurriculo from "../ui/IconeCurriculo.astro";
 import perfil from "../../content/perfil.json";
+import { arquivoCV, ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
 
 <section id="inicio" class="mx-auto max-w-[1200px] px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-44" aria-labelledby="nome">
@@ -10,10 +15,10 @@ import perfil from "../../content/perfil.json";
     {perfil.nome}
     <Mascote pose="nome" />
   </h1>
-  <p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink md:text-xl">Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade.</p>
+  <p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink md:text-xl">{t.inicioFrase}</p>
   <div class="mt-8 flex flex-wrap gap-3">
-    <a href={perfil.cv} data-abrir-cv class="btn btn-cv"><IconeCurriculo />Currículo</a>
-    <a href="#projetos" class="btn btn-contorno">Ver projetos</a>
-    <a href="#contato" class="btn btn-contorno">Falar comigo</a>
+    <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
+    <a href="#projetos" class="btn btn-contorno">{t.verProjetos}</a>
+    <a href="#contato" class="btn btn-contorno">{t.falarComigo}</a>
   </div>
 </section>

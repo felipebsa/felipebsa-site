@@ -7,7 +7,8 @@ function mostrarIcone() {
   const escuro = raiz.getAttribute("data-theme") === "dark";
   botao.querySelector(".icone-sol")?.classList.toggle("hidden", !escuro);
   botao.querySelector(".icone-lua")?.classList.toggle("hidden", escuro);
-  botao.setAttribute("aria-label", escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro");
+  // Os dois textos vêm prontos no botão (data-rotulo-*), no idioma da página.
+  botao.setAttribute("aria-label", (escuro ? botao.dataset.rotuloClaro : botao.dataset.rotuloEscuro) ?? "");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", escuro ? "#232a14" : "#f2eee3");}
 
 if (botao) {

@@ -12,7 +12,11 @@
     ],
     "site": "https://nippon-detail.netlify.app",
     "repositorio": "https://github.com/felipebsa/Nippon-System",
-    "imagem": "../assets/img/projetos/nippon.webp"
+    "imagem": "../assets/img/projetos/nippon.webp",
+    "en": {
+      "carimbo": "In production, real client",
+      "descricao": "Full management system for a car detailing company, in real use with a paying client. Authentication, clients and vehicles, services, inventory, finances and a delivery schedule."
+    }
   },
   {
     "id": "loctis",
@@ -26,7 +30,11 @@
       "Docker"
     ],
     "repositorio": "https://github.com/felipebsa/LocTis",
-    "imagem": "../assets/img/projetos/loctis.webp"
+    "imagem": "../assets/img/projetos/loctis.webp",
+    "en": {
+      "carimbo": "MVP ready, deployment in progress",
+      "descricao": "Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord."
+    }
   },
   {
     "id": "cvvj",
@@ -39,7 +47,10 @@
       "SQLite"
     ],
     "repositorio": "https://github.com/felipebsa/cvvj",
-    "imagem": "../assets/img/projetos/cvvj.webp"
+    "imagem": "../assets/img/projetos/cvvj.webp",
+    "en": {
+      "descricao": "Organizes a collection of vintage vehicles: registration, service history, image upload and status control."
+    }
   },
   {
     "id": "contractsys",
@@ -52,6 +63,9 @@
       "Jinja2"
     ],
     "repositorio": "https://github.com/felipebsa/Contractsys",
-    "imagem": "../assets/img/projetos/contractsys.webp"
+    "imagem": "../assets/img/projetos/contractsys.webp",
+    "en": {
+      "descricao": "Rental contract management, with login and document upload."
+    }
   }
 ]

@@ -10,7 +10,8 @@
   /* No celular tem menu, que abre numa pílula. */
   @media (max-width: 767px) {
     .navbar { flex-wrap: wrap; justify-content: flex-end; }
-    .navbar.flutuando { max-width: 13rem; }
+    /* 15.5rem: cabem o Currículo, o idioma, o tema e o ☰ */
+    .navbar.flutuando { max-width: 15.5rem; }
     .navbar.menu-aberto { max-width: 15.5rem; padding: .35rem .4rem .35rem .6rem; background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 .8rem 2rem -1rem rgba(0,0,0,.55); }
   }
   /* Coluna lateral (PC largo, depois de descer um pouco): os itens voam em curva pro canto superior esquerdo (site.js).
@@ -29,6 +30,7 @@
     .navbar.lateral .btn-cv svg { width: 1rem; height: 1rem; }
     .navbar.lateral #tema-botao { width: 2.75rem; height: 2.75rem; border-radius: .7rem; }
     .navbar.lateral #tema-botao svg { width: 1.2rem; height: 1.2rem; }
+    .navbar.lateral [data-troca-idioma] { height: 2.75rem; min-width: 2.75rem; border-radius: .7rem; font-size: .85rem; }
   }
   .menu-botao { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .65rem; color: var(--ink); }
   .menu-botao span { position: absolute; left: 50%; width: 1.1rem; height: 2px; margin-left: -.55rem; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.65,0,.25,1), opacity .2s; }

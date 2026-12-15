@@ -3,8 +3,9 @@ const copiar = document.getElementById("copiar-email");
 const aviso = document.getElementById("copiar-aviso");
 
 function avisar(ok: boolean) {
-  if (!aviso) return;
-  aviso.textContent = ok ? "E-mail copiado." : "Não consegui copiar. Selecione o e-mail no botão ao lado.";
+  if (!aviso || !copiar) return;
+  // As mensagens vêm prontas no botão (data-ok, data-erro), no idioma da página.
+  aviso.textContent = (ok ? copiar.dataset.ok : copiar.dataset.erro) ?? "";
   setTimeout(() => (aviso.textContent = ""), 2500);
 }
 
