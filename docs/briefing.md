@@ -1,252 +1,250 @@
-# Briefing: site de Felipe Barbosa
+# Briefing: Felipe Barbosa's website
 
-Este documento descreve o site completo e diz o que entra na primeira versão. É a fonte das decisões de conteúdo e visual; o `CLAUDE.md` do repositório resume as regras e explica a parte técnica. Última revisão: 07/12/2026 (migração para Astro e respostas do Felipe). Regra geral para qualquer IA que ler isto: **não invente nada**. Texto, número, projeto, cliente, depoimento, imagem, logo e link só existem se estiverem escritos aqui ou nos arquivos de `src/content/` e `design/`. Se faltar algo, deixe o espaço vazio e avise, não preencha.
+This document describes the whole site and says what goes into the first version. It is the source of the content and design decisions. Last review: Dec 15, 2026. General rule: **do not make anything up**. Text, numbers, projects, clients, testimonials, images, logos and links only exist if they are written here or in the files in `src/content/` and `design/`. If something is missing, leave the space empty and say so. Do not fill it in.
+
+The site is in Portuguese and English. Text quoted from the site in this document is the Portuguese original; the English version of each line is in `src/i18n/ui.ts` and in the `en` blocks of `src/content/`.
 
 ---
 
-## 1. O que é
+## 1. What it is
 
-Um domínio só, com três áreas e uma home:
+One domain, with three areas and a home page:
 
-| Endereço | Área | Para quem | Estado |
+| Address | Area | For whom | Status |
 |---|---|---|---|
-| `/tecnico` | Portfólio técnico | Recrutadores e entrevistadores | **Primeira versão. Vai ao ar primeiro.** |
-| `/aprendizado` | Conteúdo dos vídeos, PDFs, cronogramas, linhas de estudo | Quem vê os vídeos | Depois. Pode nascer quase vazia. |
-| `/clientes` | Projetos e um estudo de caso para negócios locais | Donos de barbearia, estética, padaria etc. | Depois. |
-| `/` | Home com três caminhos: "Portfólio técnico", "Quero aprender", "Quero um site" | Link da bio do Instagram | Depois. |
+| `/tecnico` | Technical portfolio | Recruiters and interviewers | **First version. Goes live first.** |
+| `/aprendizado` | Content from the videos, PDFs, schedules, study tracks | People who watch the videos | Later. It can start almost empty. |
+| `/clientes` | Projects and a case study for local businesses | Owners of barbershops, car detailing shops, bakeries etc. | Later. |
+| `/` | Home with three paths: "Portfólio técnico", "Quero aprender", "Quero um site" | Instagram bio link | Later. |
 
-Cada área tem um link direto próprio: o CV e o LinkedIn apontam para `/tecnico`, os vídeos para `/aprendizado`, a divulgação para `/clientes`.
+Each area has its own direct link: the CV and LinkedIn point to `/tecnico`, the videos to `/aprendizado`, the marketing to `/clientes`.
 
-**Enquanto só o técnico existe:** `/` redireciona (302, provisório) para `/tecnico`. Não existe página "em breve" nem página vazia. O menu só mostra uma área quando ela estiver pronta.
+**While only the technical area exists:** `/` redirects (302, temporary) to `/tecnico`. There is no "coming soon" page and no empty page. The menu only shows an area once it is ready.
 
-O `felipebsa.github.io` continua no ar até o site novo estar publicado. Depois, redireciona para o endereço novo.
+`felipebsa.github.io` stays online until the new site is published. After that, it redirects to the new address.
 
-## 2. Quem é o Felipe
+## 2. Who Felipe is
 
-- Nome: **Felipe Barbosa** (igual ao CV, ao LinkedIn e ao GitHub). Não usar "Castro".
-- Estudante do técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti, Jundiaí, conclusão prevista dez/2028.
-- Dev back-end: Python, FastAPI, SQLAlchemy. Trabalha de segunda a sábado, em serviços operacionais e de manutenção, e estuda programação por conta própria desde dez/2024.
-- Planos: AI engineering, vender sites para negócios locais (setup mais mensalidade) e criar conteúdo em vídeo.
-- Cidade: Jundiaí, SP.
-- Inglês: B2.
+- Name: **Felipe Barbosa** (same as on the CV, LinkedIn and GitHub). Do not use "Castro".
+- Student in the Systems Development technical course, ETEC Vasco Antônio Venchiarutti, Jundiaí, expected to finish in Dec 2028.
+- Back-end developer: Python, FastAPI, SQLAlchemy. Works Monday to Saturday in operational and maintenance services, and has been teaching himself programming since Dec 2024.
+- Plans: AI engineering, selling websites to local businesses (setup fee plus a monthly fee) and making video content.
+- City: Jundiaí, SP.
+- English: B2.
 
-O rumo para IA não aparece no Início, porque o site ainda não tem projeto de IA que prove isso. A frase de rumo no Sobre ficou de fora por enquanto (07/12/2026: textos mantidos como estão).
+Goal: Felipe wants to move his studies toward AI engineering.
 
-## 3. Área técnica: objetivo e ação principal
+## 3. Technical area: goal and main action
 
-- Quem visita: recrutador ou entrevistador, com pouco tempo.
-- **Ação principal: baixar o CV.** Botão grande no Início, visível desde o primeiro segundo, e também na navbar. O botão se chama **Currículo**, sempre com o ícone de download (nunca "Baixar CV").
-- Ações secundárias: LinkedIn e e-mail.
-- Frase de contato (só no Contato, não repetir no Sobre): "Quer conversar sobre uma vaga, um projeto ou um site? Me escreve." A palavra "estágio" não aparece em lugar nenhum.
-- O CV tem um arquivo por idioma: `public/files/cv.pdf` (português) e `public/files/cv-en.pdf` (inglês). Trocar o CV é trocar o arquivo e rodar `python scripts/cv_para_site.py`. O texto do site não pode contradizer o CV.
+- Who visits: a recruiter or interviewer, with little time.
+- **Main action: download the CV.** A big button on the Início section, visible from the first second, and also in the navbar. The button is called **Currículo** ("Resume" on the English page), always with the download icon (never "Baixar CV").
+- Secondary actions: LinkedIn and email.
+- Contact line (only in Contato, do not repeat it in Sobre): "Quer conversar sobre uma vaga, um projeto ou um site? Me escreve." The word "estágio" (internship) does not appear anywhere.
+- There is one CV file per language: `public/files/cv.pdf` (Portuguese) and `public/files/cv-en.pdf` (English). Changing the CV means replacing the file and running `python scripts/cv_para_site.py`. The site's text must not contradict the CV.
 
-## 4. Seções de `/tecnico` (nesta ordem)
+## 4. Sections of `/tecnico` (in this order)
 
-Página única, que rola. Ordem na página hoje: Início, Projetos, Tecnologias, Sobre, Contato. Cada seção é uma âncora (`#inicio`, `#projetos`, `#tecnologias`, `#sobre`, `#contato`). Projetos vêm logo depois do Início (decisão do Felipe: são o principal). **Os projetos nunca ficam escondidos atrás de clique**: aparecem logo depois do Início. Texto curto em tudo, porque recrutador não lê texto comprido.
+A single page that scrolls. Current order on the page: Início, Projetos, Tecnologias, Sobre, Contato. Each section is an anchor (`#inicio`, `#projetos`, `#tecnologias`, `#sobre`, `#contato`), and the anchors are the same in both languages. Projects come right after Início (Felipe's decision: they are the main thing). **Projects are never hidden behind a click**: they show up right after Início. Short text everywhere, because recruiters don't read long text.
 
-Início e Sobre têm **fundo liso, sem cards** (a sensação de "piscina infinita"), com o fundo de tijolos estilo grafite da seção 8.2. O Contato fecha a página com uma caixa de papelão aberta (seção 4.5), também sem cards. Cards só existem em Projetos e na pasta de Repositórios de estudo.
+Início and Sobre have a **plain background, no cards** (the "infinity pool" feeling), with the graphite-style brick background from section 8.2. Contato closes the page with an open cardboard box (section 4.5), also without cards. Cards only exist in Projetos and in the study repositories folder.
 
 ### 4.1 Início
 
-- Nome: Felipe Barbosa.
-- Primeira frase (a que está no site, aprovada em 07/12/2026): "Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade." Fala só do que ele faz hoje. Nada de "AI engineer".
-- Botões: **Currículo** (principal, com ícone de download), Ver projetos (secundário), Falar comigo (secundário, leva a `#contato`). O Falar comigo voltou em 07/12/2026; o Felipe ainda quer conversar sobre ele depois.
-- **O mascote fica deitado em cima do nome** (ver seção 8).
-- Sem marca-texto em nenhuma frase.
-- Não repetir o selo `{ backend developer }` nem o "Olá, eu sou" do site atual.
+- Name: Felipe Barbosa.
+- First line (the one on the site, approved on Dec 7, 2026): "Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade." It only talks about what he does today.
+- Buttons: **Currículo** (main, with the download icon), Ver projetos (secondary), Falar comigo (secondary, goes to `#contato`). Falar comigo came back on Dec 7, 2026; Felipe still wants to talk about it later.
+- **The mascot lies on top of the name** (see section 8).
+- No highlighter effect on any line.
+- Do not repeat the `{ backend developer }` badge or the "Olá, eu sou" from the current site.
 
 ### 4.2 Projetos
 
-Cada projeto é um **lambe-lambe** colado no muro (decisão do Felipe em 07/12/2026: fica como está no código). Os dados de cada projeto (textos, stacks, links, status) ficam separados do layout, então adicionar um projeto novo (por exemplo, o de IA) é acrescentar um registro, sem copiar HTML.
+Each project is a **wheatpaste poster** stuck on the wall (Felipe's decision on Dec 7, 2026: it stays as it is in the code). The data for each project (text, stacks, links, status) is kept apart from the layout, so adding a new project means adding a record, without copying HTML.
 
-- **Abertura da seção:** só a etiqueta "projetos" (pequena, mono, oliva), que é o título da seção. Sem título grande nem subtítulo, porque o "cliente real" já aparece no Início e no selo do Nippon.
-- **Composição: quatro lambe-lambes** no mesmo papel creme, cada um rasgado num lugar diferente e com o seu hover: Nippon (rasgado em cima e embaixo; o vento levanta a parte de baixo), LOCTIS (lado direito rasgado e um canto faltando; descola de lado), CVVJ (falta um pedaço no canto de cima; desgruda e vem pra frente), Contractsys (borda esquerda rasgada; o papel ondula). Nada de quadros pendurados nem física.
-- **Cada cartaz:** imagem do projeto, nome, status como carimbo na cor do projeto, descrição, as **stacks reais** e os links ("Ver site ↗", "Repositório ↗").
-- Cada cartaz é colado no muro quando aparece (ao abrir o site ou ao rolar), **um por vez**, e o efeito tem que ser bem visível (pedido do Felipe em 07/12/2026): o papel chega na mão, torto e com a parte de baixo solta, o topo encosta, a parte de baixo bate no muro e o papel é alisado e ajeitado. Cada cartaz tem o próprio gesto e o próprio tempo. Sem efeito de cola escurecendo o papel (o Felipe achou artificial).
-- **Stacks como no site antigo:** etiquetas em mono, texto oliva sobre fundo oliva claro, legíveis. Cada uma é **link para o site oficial** da tecnologia. No hover, a etiqueta enche de oliva, sobe 2px e brilha. As stacks foram tiradas do README e do requirements de cada repositório.
-- **Nippon Detail & Custom**, selo "Em produção, cliente real". Gestão completa para uma empresa de estética automotiva, em uso real com cliente pagante: autenticação, clientes e veículos, serviços, estoque, financeiro e agenda de entregas. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, JavaScript, Chart.js, Railway, Netlify. Links: site https://nippon-detail.netlify.app e repositório https://github.com/felipebsa/Nippon-System.
-- **LOCTIS**, selo "MVP pronto, deploy em andamento". SaaS multi-tenant para locadores: imóveis, contratos, clientes e controle financeiro, em espaços isolados por locador. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, Pytest, Docker, Next.js, React, TypeScript, Tailwind CSS. Repositório: https://github.com/felipebsa/LocTis. Só o Felipe muda o status para "no ar".
-- **CVVJ:** organiza uma coleção de veículos antigos (cadastro, histórico de serviços, upload de imagens, controle de status). Stack: Python, FastAPI, SQLAlchemy 2.0, Pydantic, SQLite, JavaScript. https://github.com/felipebsa/cvvj
-- **Contractsys:** gestão de contratos de locação com login e upload de documentos. Stack: Python, Flask, Flask-Login, SQLite, Jinja2, HTML, CSS. https://github.com/felipebsa/Contractsys
-- Imagens em `src/assets/img/projetos/<slug>.webp`, tiradas do site antigo do Felipe. Nunca gerar captura de tela, mockup ou imagem de banco.
-- Repositórios de estudo **não** são projetos: ficam na pasta da seção 4.4 e, depois, em `/aprendizado`.
+- **Section opening:** only the "projetos" label (small, mono, olive), which is the section title. No big title or subtitle, because "cliente real" already shows up in Início and on the Nippon stamp.
+- **Layout: four wheatpaste posters** on the same cream paper, each one torn in a different place and with its own hover: Nippon (torn at the top and bottom; the wind lifts the bottom part), LOCTIS (right side torn and a corner missing; peels off sideways), CVVJ (a piece missing at the top corner; comes unstuck and moves forward), Contractsys (left edge torn; the paper ripples). No hanging frames and no physics.
+- **Each poster:** project image, name, status as a stamp in the project's color, description, the **real stacks** and the links ("Ver site ↗", "Repositório ↗").
+- Each poster is pasted on the wall when it appears (when the site opens or while scrolling), **one at a time**, and the effect has to be clearly visible (Felipe's request on Dec 7, 2026): the paper arrives in the hand, crooked and with the bottom loose, the top touches the wall, the bottom hits the wall and the paper is smoothed and straightened. Each poster has its own gesture and timing. No glue effect darkening the paper (Felipe found it artificial).
+- **Stacks like on the old site:** mono tags, olive text on a light olive background, readable. Each one **links to the technology's official site**. On hover, the tag fills with olive, rises 2px and glows. The stacks were taken from each repository's README and requirements.
+- **Nippon Detail & Custom**, stamp "Em produção, cliente real". Full management system for a car detailing company, in real use with a paying client: authentication, clients and vehicles, services, inventory, finances and a delivery schedule. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, JavaScript, Chart.js, Railway, Netlify. Links: site https://nippon-detail.netlify.app and repository https://github.com/felipebsa/Nippon-System.
+- **LOCTIS**, stamp "MVP pronto, deploy em andamento". Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord. Stack: Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, JWT, Pytest, Docker, Next.js, React, TypeScript, Tailwind CSS. Repository: https://github.com/felipebsa/LocTis. Only Felipe changes the status to "no ar" (live).
+- **CVVJ:** organizes a collection of vintage vehicles (registration, service history, image upload, status control). Stack: Python, FastAPI, SQLAlchemy 2.0, Pydantic, SQLite, JavaScript. https://github.com/felipebsa/cvvj
+- **Contractsys:** rental contract management with login and document upload. Stack: Python, Flask, Flask-Login, SQLite, Jinja2, HTML, CSS. https://github.com/felipebsa/Contractsys
+- Images in `src/assets/img/projetos/<slug>.webp`, taken from Felipe's old site. Never generate screenshots, mockups or stock images.
+- Study repositories are **not** projects: they live in the folder from section 4.4 and, later, in `/aprendizado`.
 
 ### 4.3 Sobre
 
-Mantém o conteúdo atual do site, com as descrições completas (decisão do Felipe para a v1, a revisar depois). Texto vindo do site atual, com estas correções obrigatórias:
+Keeps the content of the current site, with the full descriptions (Felipe's decision for v1, to be reviewed later). Text comes from the current site, with these required corrections:
 
-- Nunca escrever "primeiro ano" nem o ano do curso. Escrever: "Técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti, conclusão prevista dez/2028".
-- Sai o quadro "Buscando: Primeiro estágio em Backend". O Sobre termina no segundo parágrafo (a frase de contato fica só no Contato).
-- Frase de rumo para IA: fora por enquanto (07/12/2026).
+- Never write "primeiro ano" (first year) or the year of the course. Write: "Técnico em Desenvolvimento de Sistemas, ETEC Vasco Antônio Venchiarutti, conclusão prevista dez/2028".
+- The "Buscando: Primeiro estágio em Backend" box goes away. Sobre ends on the second paragraph (the contact line stays only in Contato).
 
-Conteúdo:
-- **Sem foto do Felipe.** Decisão dele em 06/12/2026: o site só tem imagens dos projetos.
-- **Letra capitular:** o primeiro parágrafo ("Sou estudante...") começa com um "S" grande em **Fraunces** (serifada, a mesma do site antigo), em oliva, com o mesmo tamanho e encaixe do site antigo.
-- Texto de apresentação, formação e foco atual (Backend com Python: FastAPI, SQLAlchemy, PostgreSQL).
-- **Trajetória**: Eficaz Sociedade de Empreendimentos, dez/2023 até hoje (autônomo, serviços operacionais e de manutenção); estudo autodidata de programação, dez/2024 até hoje; Técnico em Desenvolvimento de Sistemas, 2026 a 2028 (previsto).
-- **Trajetória e Conquistas** ficam num bloco separado do texto, com bastante espaço e **sem linha** entre eles. Trajetória alinhada à esquerda; Conquistas mais à direita, com coluna larga o bastante para nenhum item quebrar linha.
-- **Conquistas**: Medalha de Prata, OBMASP (mai/2025, SEDUC-SP); Medalha de Bronze, OLISP (jun/2025, SEDUC-SP); Menção Honrosa, OBMEP (out/2025, IMPA); Destaque, OLITEF 68/74 (set/2025, B3 e STN); Certificado de inglês nível B2.
+Content:
+- **No photo of Felipe.** His decision on Dec 6, 2026: the site only has project images.
+- **Drop cap:** the first paragraph ("Sou estudante...") starts with a big "S" in **Fraunces** (serif, the same as on the old site), in olive, with the same size and fit as on the old site. On the English page the drop cap is the first letter of the English text.
+- Intro text, education and current focus (back-end with Python: FastAPI, SQLAlchemy, PostgreSQL).
+- **Trajetória** (Background): Eficaz Sociedade de Empreendimentos, Dec 2023 to present (self-employed, operational and maintenance services); self-taught programming, Dec 2024 to present; Systems Development technical course, 2026 to 2028 (expected).
+- **Trajetória and Conquistas** sit in a block apart from the text, with plenty of space and **no line** between them. Trajetória aligned to the left; Conquistas further to the right, with a column wide enough that no item wraps.
+- **Conquistas** (Achievements): Silver Medal, OBMASP (May 2025, SEDUC-SP); Bronze Medal, OLISP (Jun 2025, SEDUC-SP); Honorable Mention, OBMEP (Oct 2025, IMPA); Highlight, OLITEF 68/74 (Sep 2025, B3 and STN); English certificate, B2 level.
 
-### 4.4 Tecnologias e estudos
+### 4.4 Tecnologias and study repositories
 
-Seção em duas colunas no desktop (no celular, uma embaixo da outra). **Sem parede de logos e sem ícones genéricos**: tecnologia é texto.
+Two columns on desktop (on mobile, one below the other). **No wall of logos and no generic icons**: technologies are text.
 
-**Esquerda (cerca de dois terços): as tecnologias do Felipe.** Entram **todas** as que ele usou de verdade, e só elas. A IA nunca acrescenta item. 
-- **Principais, em cima**, numa linha, maiores e em destaque: Python, FastAPI, SQL e PostgreSQL (igual à bio do GitHub).
-- **Secundárias, embaixo**, em quatro colunas no desktop (2 no tablet, 1 no celular), pequenas e separadas. Cada coluna tem um título pequeno em fonte mono, na cor `brown`. Linguagens: C++, JavaScript, HTML5, CSS3. Frameworks e bibliotecas: Flask, SQLAlchemy, Alembic, JWT, Pydantic, Pytest. Bancos de dados: MySQL, SQLite. Ferramentas e infraestrutura: Git e GitHub, Docker, Linux, Railway, Netlify, Claude Code (VS Code ficou de fora de propósito). Claude Code fica só aqui, nunca nos principais.
-- Sem rótulo "estudando" ou "já usei". É uma lista única, com hierarquia só entre principais e secundárias.
+**Left (about two thirds): Felipe's technologies.** **All** the ones he has really used go in, and only those. Never add an item he hasn't listed.
+- **Main ones, on top**, in one line, bigger and highlighted: Python, FastAPI, SQL and PostgreSQL (same as the GitHub bio).
+- **Secondary ones, below**, in four columns on desktop (2 on tablet, 1 on mobile), small and separate. Each column has a small mono title in `brown`. Languages: C++, JavaScript, HTML5, CSS3. Frameworks and libraries: Flask, SQLAlchemy, Alembic, JWT, Pydantic, Pytest. Databases: MySQL, SQLite. Tools and infrastructure: Git and GitHub, Docker, Linux, Railway, Netlify, Claude Code (VS Code was left out on purpose). Claude Code only goes here, never in the main ones.
+- No "estudando" (studying) or "já usei" (used before) labels. It is a single list, with hierarchy only between main and secondary.
 
-**Direita (cerca de um terço): "Repositórios de estudo" em forma de pasta de papel**, alta, na altura do bloco da esquerda. Cor `primary` com texto `on-primary`, **aba em cima à esquerda** ligada à pasta por uma curvinha, e **textura de papel** (granulado fino em SVG, sem emenda). Fechada, mostra título, a frase "Onde pratico o que estou aprendendo antes de aplicar nos projetos." e uma seta ↗. No hover sobe um pouco.
+**Right (about one third): "Repositórios de estudo" as a paper folder**, tall, matching the height of the left block. `primary` color with `on-primary` text, **tab on the top left** joined to the folder by a small curve, and **paper texture** (fine seamless grain in SVG). Closed, it shows the title, the line "Onde pratico o que estou aprendendo antes de aplicar nos projetos." and a ↗ arrow. On hover it rises a little.
 
-**Portal (inspirado no nick.computer):** ao clicar, a pasta cresce até cobrir a tela inteira com efeito de mola. O título da pasta voa até o topo e cresce, a seta ↗ gira e vira o botão **←**, as tecnologias ao lado descem e somem, e a lista entra em cascata. O portal tem a mesma textura de papel. Mostra os **9 repositórios de estudo**, **um por linha**, cada um com nome, stacks e uma linha de descrição, com link para o GitHub. Fecha pelo ←, por Esc ou pelo voltar do navegador, fazendo tudo ao contrário e voltando para a pasta. Com `prefers-reduced-motion`, abre e fecha sem animação.
+**Portal (inspired by nick.computer):** on click, the folder grows until it covers the whole screen with a spring effect. The folder title flies to the top and grows, the ↗ arrow turns into the **←** button, the technologies next to it slide down and fade out, and the list comes in as a cascade. The portal has the same paper texture. It shows the **10 study repositories**, **one per line**, each with name, stacks and one line of description, linking to GitHub. It closes with ←, Esc or the browser's back button, doing everything in reverse and going back to the folder. With `prefers-reduced-motion`, it opens and closes without animation.
 
-Repositórios (ordem da lista): Backend-Learning, architecture-studies, sql-study, hackerrank_studies, JS-Studies, Language-C, frontend-study (link `felipebsa/frotend-study`), ai-study, web-business-study. As descrições de Backend-Learning, sql-study, JS-Studies e Language-C vêm do site antigo; as outras foram traduzidas da tabela do Felipe.
+Repositories (list order): Backend-Learning, architecture-studies, sql-study, hackerrank_studies, JS-Studies, Language-C, frontend-study (link `felipebsa/frotend-study`), ai-study, web-business-study, 3d-web-study. The descriptions of Backend-Learning, sql-study, JS-Studies and Language-C come from the old site; the others were translated from Felipe's table.
 
 ### 4.5 Contato
 
-- E-mail: felipessantosbsa@gmail.com (link `mailto:` e botão "Copiar e-mail").
+- Email: felipessantosbsa@gmail.com (`mailto:` link and a "Copiar e-mail" button).
 - GitHub: https://github.com/felipebsa
 - LinkedIn: https://www.linkedin.com/in/felipebsa
 - Instagram: https://www.instagram.com/felipe__bsa/
-- CV (mesmo arquivo da seção 3)
+- CV (same files as section 3)
 - Jundiaí, SP
-- A frase de contato da seção 3.
-- **Caixa de papelão gigante** fechando a página, de ponta a ponta, aberta, no traço de grafite, em tons do `brown`. O texto do Contato (título, frase, e-mail, botões e o rodapé) fica **na face da frente da caixa**, em `on-brown` sobre o `brown` liso. Decidido pelo Felipe em 05/12/2026; **substitui a faixa oliva com borda ondulada**. Detalhes decorativos: fita, etiqueta com código de barras, alças e ícones de embalagem.
-- Na v1 fica **parada e aberta**. O Felipe faz depois a animação de abrir ao chegar embaixo (talvez soltando as stacks). Ids para animar: `caixa-aba-esq`, `caixa-aba-dir`, `caixa-aba-tras`, `caixa-fundo`, `caixa-borda`, `caixa-fita` e `caixa-corpo`.
-- Sem formulário com envio.
+- The contact line from section 3.
+- **Giant cardboard box** closing the page, edge to edge, open, in the graphite line style, in `brown` tones. The Contato text (title, line, email, buttons and footer) sits **on the front face of the box**, in `on-brown` over plain `brown`. Decided by Felipe on Dec 5, 2026; **it replaces the olive strip with a wavy edge**. Decorative details: tape, a label with a barcode, handles and packaging icons.
+- In v1 it stays **still and open**. Felipe will later make the animation that opens it when you reach the bottom (maybe releasing the stacks). Ids to animate: `caixa-aba-esq`, `caixa-aba-dir`, `caixa-aba-tras`, `caixa-fundo`, `caixa-borda`, `caixa-fita` and `caixa-corpo`.
+- No form that sends anything.
 
-## 5. Navegação
+## 5. Navigation
 
-- Navbar: Início, Projetos, Tecnologias, Sobre, Contato (mesma ordem da página), botão **Currículo** e botão de tema. **Sem logo "FB".**
-- **Comportamento atual mantido** (decisão do Felipe em 07/12/2026): no topo fica larga e com **fundo transparente**. Ao descer, em telas de 1536px ou mais os itens voam em curva pra uma coluna no canto superior esquerdo (Currículo e tema lado a lado embaixo); em telas menores vira uma pílula flutuante com fundo desfocado. **Sem linha ou borda embaixo.**
-- Item ativo marcado numa pílula oliva clara. A marcação segue a posição real das seções na página.
-- **Celular:** Currículo, tema e botão **☰**. O menu abre os links numa pílula com fundo desfocado (o ☰ vira X) e fecha ao tocar num link, tocar fora ou apertar Esc.
-- Cada área tem o seu menu.
+- Navbar: Início, Projetos, Tecnologias, Sobre, Contato (same order as the page), the **Currículo** button, the language button (PT/EN) and the theme button. **No "FB" logo.**
+- **Current behavior kept** (Felipe's decision on Dec 7, 2026): at the top it is wide with a **transparent background**. When you scroll down, on screens 1536px or wider the items fly along a curve into a column in the top left corner (Currículo and theme side by side below); on smaller screens it turns into a floating pill with a blurred background. **No line or border underneath.**
+- The active item is marked with a light olive pill. The marking follows the real position of the sections on the page.
+- **Mobile:** Currículo, language, theme and the **☰** button. The menu opens the links in a pill with a blurred background (☰ turns into X) and closes when you tap a link, tap outside or press Esc.
+- The language button is a plain link to the same page in the other language, and it keeps the section you were in.
+- Each area has its own menu.
 
-## 6. Marca: regra, não sugestão
+## 6. Brand: a rule, not a suggestion
 
-A marca se chama Design Olivia e mora em `design/` (README, `tokens.json`, componentes, logo, mascote). **A fonte da verdade é `design/tokens.json`.** Não copiar hexadecimais para outro lugar sem necessidade: leia dos tokens. Telas de referência no design: Início claro, Início escuro, Sobre.
+The brand is called Design Olivia and lives in `design/` (README, `tokens.json`, components, logo, mascot). **The source of truth is `design/tokens.json`.** Do not copy hex values somewhere else without a reason: read them from the tokens. Reference screens in the design: Início light, Início dark, Sobre.
 
-Regras que a IA mais erra:
-- Tema claro: creme com oliva. Tema escuro: verde-oliva quase preto.
-- **Uso das cores:** a maior parte da página em `bg` e `ink`. `primary` (oliva) é a cor de força. `amber` só no botão de Currículo. `peach` só em detalhes pequenos, nunca em bloco grande. `brown` em títulos pequenos. A cor da página vem do conteúdo real (imagens dos projetos, mascote), não de blocos chapados.
-- Fontes: Space Grotesk (títulos), Inter (texto), JetBrains Mono (tags, código, stack) e Fraunces só na letra capitular do Sobre. Todas salvas dentro do site, sem Google Fonts.
-- **Cursor:** ponteiro oliva no tema claro e creme no escuro, com mãozinha em links e botões.
-- Sálvia é só decorativa, **nunca texto**, em nenhum tema.
-- Âmbar e pêssego, no tema claro, só como preenchimento, com o texto `on-amber`/`on-peach` por cima. Nunca como cor de texto.
-- Marrom, no tema escuro, não serve de texto.
-- Roxo só em realce de código, no máximo uns 5% da tela. Não é cor de marca.
-- Anel de foco: linha sólida de 2px com 2px de folga, cor `focus`.
-- **Sem marca-texto** na v1.
-- O roxo escuro do site atual **não existe mais**. Nada do visual antigo se reaproveita.
+Rules that are easy to get wrong:
+- Light theme: cream with olive. Dark theme: near-black olive green.
+- **Color use:** most of the page in `bg` and `ink`. `primary` (olive) is the strong color. `amber` only on the Currículo button. `peach` only in small details, never in a large block. `brown` in small titles. The page's color comes from the real content (project images, mascot), not from flat blocks.
+- Fonts: Space Grotesk (headings), Inter (text), JetBrains Mono (tags, code, stack) and Fraunces only in the Sobre drop cap. All stored in the site, no Google Fonts.
+- **Cursor:** olive pointer in the light theme and cream in the dark one, with the hand on links and buttons.
+- Sage is decorative only, **never text**, in either theme.
+- Amber and peach, in the light theme, only as fill, with `on-amber`/`on-peach` text on top. Never as a text color.
+- Brown is not used for text in the dark theme.
+- Violet only in code highlighting, at most about 5% of the screen. It is not a brand color.
+- Focus ring: 2px solid line with a 2px gap, `focus` color.
+- **No highlighter effect** in v1.
+- The dark purple from the current site **no longer exists**. Nothing from the old look is reused.
 
-## 7. Tema claro e escuro
+## 7. Light and dark theme
 
-Os dois temas existem na primeira versão. O padrão é **escuro** (decisão do Felipe em 06/12/2026): quem entra pela primeira vez vê o escuro. Botão de trocar de tema na navbar, escolha guardada no navegador (com `try/catch`, porque pode falhar). Todo componente precisa funcionar nos dois temas, usando só tokens.
+Both themes exist in the first version. The default is **dark** (Felipe's decision on Dec 6, 2026): first-time visitors see the dark one. Theme button in the navbar, choice saved in the browser (with `try/catch`, because it can fail). Every component has to work in both themes, using only tokens.
 
-## 8. O mascote
+## 8. The mascot
 
-- Um **gato laranja com rabo de cobra** oliva listrada: o `<cat-snake>`, feito pelo Felipe em `github.com/felipebsa/cat-snake` (decisão de 07/12/2026; substitui a versão em Rive).
-- O desenho **MASTER** é do Felipe (`design/mascote/master.png`): gato deitado, um olho em círculo e outro fechado com cicatriz, patas claras, rabo de cobra listrado com olho e sorriso. Toda pose nova segue ele. O mascote usa **as cores do próprio desenho**, não os tokens: é a exceção à regra das cores (decisão do Felipe em 07/12/2026).
-- Lugares: deitado **em cima do nome**, no Início (pose `lie-top`), e **espiando de dentro da caixa** do Contato (pose `peek`).
-- O movimento é o do próprio componente: a cobra muda de forma sozinha, ondula, mostra a língua e vira para o mouse; o gato respira, pisca e mexe as orelhas. No tema escuro ganha a borda clara e a cobra mais clara do componente. Clicar nele dá um susto. Tamanho e deslocamento em variáveis CSS.
-- Desenho e movimento são do repositório do Felipe. A IA nunca inventa personagem, pose ou desenho fora disso, nem emoji, nem imagem de banco.
-- É enfeite: não é botão (o clique só dá o susto), não tem texto, fica escondido de leitor de tela.
-- Com `prefers-reduced-motion`, fica parado.
+- An **orange cat with a snake tail**, olive and striped: the `<cat-snake>`, made by Felipe in `github.com/felipebsa/cat-snake` (decision of Dec 7, 2026; it replaces the Rive version).
+- The **MASTER** drawing is Felipe's (`design/mascote/master.png`): a lying cat, one eye as a circle and the other closed with a scar, light paws, a striped snake tail with an eye and a smile. Every new pose follows it. The mascot uses **the colors of its own drawing**, not the tokens: it is the exception to the color rule (Felipe's decision on Dec 7, 2026).
+- Places: lying **on top of the name** in Início (`lie-top` pose), and **peeking out of the box** in Contato (`peek` pose).
+- The movement is the component's own: the snake changes shape by itself, ripples, sticks its tongue out and turns toward the mouse; the cat breathes, blinks and moves its ears. In the dark theme it gets the component's light outline and lighter snake. Clicking it startles it. Size and offset in CSS variables.
+- Drawing and movement come from Felipe's repository. No character, pose or drawing outside of that, no emoji and no stock images.
+- It is decoration: it is not a button (the click only startles it), it has no text, and it is hidden from screen readers.
+- With `prefers-reduced-motion`, it stays still.
 
-## 8.1 Cor e movimento
+## 8.1 Color and motion
 
-A página não pode ficar sem vida, mas a cor vem de poucos pontos, todos com tokens:
-- O mascote âmbar, o botão de Currículo âmbar e a pasta de estudos em oliva.
-- As imagens dos projetos (arquivos dele).
-- Caixa do Contato em `brown`, com o texto na face da frente.
+The page can't feel lifeless, but color comes from a few spots, all using tokens:
+- The amber mascot, the amber Currículo button and the olive study folder.
+- The project images (his files).
+- The Contato box in `brown`, with the text on the front face.
 
-Movimento: o mascote; a pasta de estudos abrindo como portal; entrada ao rolar (decisão do Felipe em 07/12/2026: títulos sobem de dentro de uma fenda, listas e textos sobem em cascata e os lambe-lambes são colados um por vez; toca uma vez, quem já está na tela não anima); hover dos lambe-lambes e das stacks; e os desenhos da Trajetória e das Conquistas que animam no hover (mantidos em 07/12/2026; o Felipe vai revisá-los depois). Nada além disso sem o Felipe pedir. A caixa do Contato só abre e fecha depois da v1 (ela substituiu a onda). O botão de CV nunca espera animação. `prefers-reduced-motion` desliga tudo.
+Motion: the mascot; the study folder opening as a portal; entrance on scroll (Felipe's decision on Dec 7, 2026: headings rise out of a slit, lists and text rise in a cascade and the posters are pasted one at a time; it plays once, and what is already on screen doesn't animate); hover on the posters and stacks; and the Trajetória and Conquistas drawings that animate on hover (kept on Dec 7, 2026; Felipe will review them later). Nothing beyond that unless Felipe asks. The Contato box only opens and closes after v1 (it replaced the wave). The CV button never waits for an animation. `prefers-reduced-motion` turns everything off.
 
-## 8.2 Fundo de tijolos
+## 8.2 Brick background
 
-Decidido pelo Felipe em 05/12/2026: **estilo grafite, desenhado à mão**, no **site inteiro, uniforme**, fundo neutro (não amarelado).
-- Tijolos retangulares **encostados** (sem junta), só contorno de lápis fino e irregular, com hachuras leves e algumas rachaduras, opacidade baixa.
-- No PC, os textos sobem um tamanho a partir de 768px (Sobre, cards, stacks, tecnologias, trajetória e conquistas).
-- **Não** usar tijolo gordinho de desenho animado, retângulo perfeito, tijolo preenchido ou forte, nem apagar a textura atrás do texto.
-- Referências (direção, não pixel-perfect): `design/referencia/mockup-claro.jpg` e `mockup-escuro.jpg`.
-- SVG (`img/tijolos.svg`) usado como máscara CSS. Intensidade na variável `--tijolo-opacidade`. Nunca imagem de banco.
-- O texto por cima mantém o contraste dos tokens. Sem animação na v1.
+Decided by Felipe on Dec 5, 2026: **graphite style, hand drawn**, across **the whole site, uniform**, neutral background (not yellowish).
+- Rectangular bricks **touching** (no mortar joints), only a thin, uneven pencil outline, with light hatching and a few cracks, low opacity.
+- On desktop, text goes up one size from 768px (Sobre, cards, stacks, technologies, background and achievements).
+- **Do not** use chubby cartoon bricks, perfect rectangles, filled or strong bricks, or fade the texture behind the text.
+- References (direction, not pixel-perfect): `design/referencia/mockup-claro.jpg` and `mockup-escuro.jpg`.
+- SVG (`img/tijolos.svg`) used as a CSS mask. Intensity in the `--tijolo-opacidade` variable. Never a stock image.
+- Text on top keeps the tokens' contrast. No animation in v1.
 
-## 9. Stack e estrutura
+## 9. Stack and structure
 
-Decisão do Felipe em 07/12/2026: o site vai crescer (principalmente o `/aprendizado`), então a prioridade é ser **escalável e fácil de manter**, mesmo que fique um pouco mais complexo agora. Substitui a decisão de 05/12 (HTML puro no Live Server).
+Felipe's decision on Dec 7, 2026: the site will grow (mostly `/aprendizado`), so the priority is to be **scalable and easy to maintain**, even if it is a bit more complex now. This replaces the Dec 5 decision (plain HTML on Live Server).
 
-- **Astro** (gera site estático), **Tailwind CSS 4**, **TypeScript** nos scripts. Frameworks de interface (React etc.) são permitidos quando forem a melhor escolha, só dentro de uma parte específica e explicada no `CLAUDE.md`.
-- Mascote em **Web Component** sem biblioteca (`cat-snake.js`).
-- **Onde ficam os textos:** projetos, stacks, repositórios de estudo, contatos, trajetória e conquistas em arquivos de dados em `src/content/` (JSON ou Markdown, com tipos); os componentes só montam o layout. Textos corridos de uma seção só (frase do Início, parágrafos do Sobre) podem ficar no componente. Decidido em 07/12/2026.
-- Hospedagem: **Netlify** (deploy a cada push, redirecionamento `/` → `/tecnico`). O domínio ainda não foi escolhido; nunca escrever domínio no código.
-- Rodar: `npm install` e `npm run dev`. Publicar: `npm run build` (o Netlify faz sozinho).
-- Dois idiomas (decidido em 15/12/2026): português em `/tecnico` (o padrão) e inglês em `/en/tecnico`, com botão PT/EN na navbar. Cada página tem o `lang` certo (`pt-BR` ou `en`).
-- SEO básico: título e descrição, favicon.
-- Acessibilidade: HTML semântico, `alt` nas imagens com conteúdo, contraste conforme os tokens, foco visível, navegação por teclado, `aria-hidden` no que é decorativo.
-- Responsivo: testar em 390px e em 1440px, nos dois temas.
+- **Astro** (generates a static site), **Tailwind CSS 4**, **TypeScript** in the scripts. UI frameworks (React etc.) are allowed when they are the best choice, only inside a specific part, with the reason written down and Felipe's approval.
+- Mascot as a **Web Component** with no library (`cat-snake.js`).
+- **Where the text lives:** projects, stacks, study repositories, contacts, background and achievements in data files in `src/content/` (JSON or Markdown, typed); components only build the layout. Fixed interface text (menu, buttons, headings, the Início line, the Sobre paragraphs) lives in `src/i18n/ui.ts`, in both languages. Decided on Dec 7, 2026 and extended on Dec 15, 2026.
+- Hosting: **Netlify** (deploy on every push, redirect `/` → `/tecnico`). The domain is felipebsa.com.br (bought). It is still never written in the code: Netlify passes it in at build time.
+- Run: `npm install` and `npm run dev`. Publish: `npm run build` (Netlify does it on its own).
+- Two languages (decided on Dec 15, 2026): Portuguese at `/tecnico` (the default) and English at `/en/tecnico`, with a PT/EN button in the navbar. Each page has the right `lang` (`pt-BR` or `en`).
+- Basic SEO: title and description, favicon.
+- Accessibility: semantic HTML, `alt` on images with content, contrast according to the tokens, visible focus, keyboard navigation, `aria-hidden` on what is decorative.
+- Responsive: test at 390px and at 1440px, in both themes.
 
-A estrutura de pastas e as regras técnicas ficam no `CLAUDE.md`.
+## 10. Out of the first version
 
-## 10. Fora da primeira versão
+- The brick animation and the Contato box closing (the opening went in on Dec 7, 2026)
+- Any 3D
+- `/aprendizado`, `/clientes` and the home choice screen
+- A separate page per project
+- Blog, login, admin panel, a form that sends anything, a database
 
-- A animação dos tijolos e a da caixa do Contato fechando (a abertura entrou em 07/12/2026)
-- Qualquer 3D
-- `/aprendizado`, `/clientes` e a tela de escolha da home
-- Página própria por projeto
-- Blog, login, painel de administração, formulário com envio, banco de dados
+If time gets tight, **animation and 3D go first**.
 
-Se o prazo apertar, **animação e 3D saem primeiro**. O Felipe pretende usar agentes do Claude para acelerar, então o limite real é ter os arquivos pendentes da seção 14.
+## 11. Future areas: rules that already apply
 
-## 11. Áreas futuras: regras que já valem
+- **`/clientes`**: the main action is **messaging Felipe on WhatsApp**, with a pre-filled message. Projects clearly visible right below the top. Layout with images in a zigzag (reference: devonstank.com, only the structure). Demo projects get a visible **"Conceito"** (concept) stamp. The only real client today is Nippon, and it gets the **"Cliente real"** stamp. Never invent a testimonial, client name, number or company logo. At most **one 3D effect per demo**, always with a static fallback for weak phones.
+- **`/aprendizado`**: study repositories, PDFs, schedules. It can start almost empty.
+- The technical area and the clients area have different page styles (plain and quiet versus zigzag images), but they share the same brand colors, fonts and components.
 
-- **`/clientes`**: ação principal é **chamar o Felipe no WhatsApp**, com mensagem pré-preenchida. Projetos bem visíveis logo abaixo do topo. Layout com imagens em zigue-zague (referência: devonstank.com, só a estrutura). Os projetos de demonstração levam selo visível **"Conceito"**. O único cliente real hoje é o Nippon e leva o selo **"Cliente real"**. Nunca inventar depoimento, nome de cliente, número ou logo de empresa. No máximo **um efeito 3D por demo**, sempre com versão estática de reserva para celular fraco.
-- **`/aprendizado`**: repositórios de estudo, PDFs, cronogramas. Pode nascer quase vazio.
-- O técnico e a área de clientes têm estilos de página diferentes (liso e quieto contra imagens em zigue-zague), mas compartilham as mesmas cores, fontes e componentes da marca.
+## 12. Never do
 
-## 12. O que a IA nunca faz
+1. Make up text, numbers, projects, clients, testimonials, images, logos or links.
+2. Make up the mascot outside Felipe's drawing.
+3. Bring in a UI framework (React, Vue etc.) or a new library without a written reason and Felipe's approval.
+4. Use cards in Início, Sobre or Contato.
+4b. Put a photo of Felipe on the site.
+5. Put a line or border under the navbar.
+6. Make a wall of logos or technology icons.
+7. Hide projects behind a click.
+8. Write "estágio", "primeiro ano", "em breve" or "lorem ipsum" (or their English equivalents: "internship", "first year", "coming soon").
+9. Use violet as a brand color, sage as text, or amber and peach as text in the light theme.
+10. Use emoji, background gradients or stock illustrations.
+11. Write the domain directly in the code.
+12. Write page text inside Python files.
+13. Change a project's status to "no ar" (live) without Felipe saying so.
+14. Commit passwords, keys or `.env` files.
+15. Mark a demo as a real client.
+16. Write "estudando" or "já usei" in the technology list, or add a technology Felipe didn't list.
+17. Use blue or any color outside the tokens.
+18. Use a highlighter effect.
+19. Rewrite or "improve" Felipe's text.
+20. Use `peach` in a large block, or a stock brick image.
 
-1. Inventar texto, número, projeto, cliente, depoimento, imagem, logo ou link.
-2. Inventar o mascote fora do desenho do Felipe.
-3. Trazer framework de interface (React, Vue etc.) ou biblioteca nova sem explicar o porquê no `CLAUDE.md` e sem o Felipe aprovar.
-4. Usar card no Início, no Sobre ou no Contato.
-4b. Colocar foto do Felipe no site.
-5. Colocar linha ou borda embaixo da navbar.
-6. Fazer parede de logos ou ícones de tecnologia.
-7. Esconder projetos atrás de clique.
-8. Escrever "estágio", "primeiro ano", "em breve" ou "lorem ipsum".
-9. Usar roxo como cor de marca, sálvia como texto, ou âmbar e pêssego como texto no tema claro.
-10. Usar emoji, gradiente de fundo ou ilustração de banco de imagens.
-11. Escrever o domínio direto no código.
-12. Escrever texto das páginas dentro de arquivos Python.
-13. Mudar o status de um projeto para "no ar" sem o Felipe dizer.
-14. Fazer commit de senha, chave ou arquivo `.env`.
-15. Marcar demonstração como cliente real.
-16. Escrever "estudando" ou "já usei" na lista de tecnologias, ou acrescentar tecnologia que o Felipe não listou.
-17. Usar azul ou qualquer cor fora dos tokens.
-18. Usar marca-texto.
-19. Reescrever ou "melhorar" texto do Felipe.
-20. Usar `peach` em bloco grande, ou imagem de tijolo de banco.
+## 13. Open decisions
 
-## 13. Decisões em aberto
+- **Falar comigo button**: it came back, but Felipe wants to talk about it.
+- **Trajetória and Conquistas animations**: they stay; Felipe will review them.
+- WhatsApp number for `/clientes`: decide before that area.
 
-- **Domínio**: ainda não escolhido nem comprado. Deve combinar com o nome Felipe Barbosa.
-- **Botão Falar comigo**: voltou, mas o Felipe quer conversar sobre ele.
-- **Animações da Trajetória e Conquistas**: ficam; o Felipe vai revisar.
-- Número de WhatsApp para `/clientes`: decidir antes dessa área.
+Closed on Dec 7, 2026: navbar as it is; wheatpaste posters; order Início → Projetos → Tecnologias → Sobre → Contato (the menu follows the page); text in `src/content/`; current text kept (the Início line, split between main and secondary stacks); Netlify. Closed on Dec 15, 2026: domain felipebsa.com.br; Portuguese and English versions.
 
-Fechadas em 07/12/2026: navbar como está; lambe-lambes; ordem Início → Projetos → Tecnologias → Sobre → Contato (o menu segue a página); textos em `src/content/`; textos atuais mantidos (frase do Início, sem frase de IA no Sobre, divisão principais/secundárias das stacks); Netlify.
+## 14. Felipe's pending items
 
-## 14. Pendências do Felipe (arquivos que a IA não pode criar)
+- `design/`: brand README, `tokens.json` (already in the design), components, **logo and mascot** (files)
+- `files/cv.pdf` (the current CV works)
+- Text from the current site at felipebsa.github.io (Sobre, background, achievement descriptions), if he wants to replace what is there
+- The site's text, written by Felipe (nobody else rewrites it). Until then, the current site's text and the proposed lines stay
+- Update the GitHub profile bio and README (they still say "estágio") along with the new CV
 
-- `design/`: README da marca, `tokens.json` (já existe no design), componentes, **logo e mascote** (arquivos)
-- `files/cv.pdf` (o CV atual serve)
-- Textos do site atual de felipebsa.github.io (Sobre, trajetória, descrições das conquistas), se ele quiser trocar os que estão
-- Os textos do site, escritos pelo Felipe (a IA não reescreve). Enquanto isso, vale o texto do site atual e as frases propostas
-- Escolher e comprar o domínio
-- Atualizar bio e README do perfil do GitHub (ainda dizem "estágio") junto com o CV novo
+## 15. Visual summary (to generate a reference image)
 
-## 15. Resumo visual (para gerar uma imagem de referência)
-
-Página no tema escuro, fundo verde-oliva quase preto com uma textura de tijolos desenhados a grafite, encostados, de contorno fino e irregular, bem suave. No topo, uma navbar transparente sem logo: links Início, Projetos, Tecnologias, Sobre e Contato à esquerda (o ativo numa pílula oliva clara) e, à direita, o botão âmbar "Currículo" com ícone de download e o botão de tema. No Início, o nome "Felipe Barbosa" bem grande em Space Grotesk e, em cima dele, o espaço do mascote (gato laranja com rabo de cobra oliva). Abaixo, uma frase curta em Inter e três botões ("Currículo" em âmbar, os outros com contorno). Depois, a etiqueta "projetos" e quatro lambe-lambes creme colados no muro, cada um rasgado de um jeito, com status em carimbo e stacks em etiquetas oliva. Depois, Tecnologias: à esquerda, Python, FastAPI, SQL e PostgreSQL grandes em oliva e quatro colunas pequenas com títulos em mono; à direita, uma pasta de papel oliva com aba em cima, "Repositórios de estudo" e uma seta. Depois, o Sobre sem cards e sem foto, com um "S" capitular serifado em oliva, e Trajetória e Conquistas em duas colunas espaçadas. O Contato fecha a página com uma caixa de papelão gigante aberta em marrom, no traço de grafite, com o texto na face da frente. Cores: oliva, creme, marrom, âmbar só no botão e o laranja do gato. Sem roxo, azul, gradiente, emoji, pêssego em bloco grande, foto de pessoa nem logos de tecnologia.
+A page in the dark theme, near-black olive green background with a texture of graphite-drawn bricks, touching, with thin, uneven outlines, very soft. At the top, a transparent navbar with no logo: links Início, Projetos, Tecnologias, Sobre and Contato on the left (the active one in a light olive pill) and, on the right, the amber "Currículo" button with a download icon, the PT/EN button and the theme button. In Início, the name "Felipe Barbosa" very large in Space Grotesk and, on top of it, the mascot's spot (an orange cat with an olive snake tail). Below, a short line in Inter and three buttons ("Currículo" in amber, the others outlined). Then the "projetos" label and four cream wheatpaste posters stuck on the wall, each torn in its own way, with the status as a stamp and stacks as olive tags. Then Tecnologias: on the left, Python, FastAPI, SQL and PostgreSQL large in olive and four small columns with mono titles; on the right, an olive paper folder with a tab on top, "Repositórios de estudo" and an arrow. Then Sobre, without cards or a photo, with a serif drop cap "S" in olive, and Trajetória and Conquistas in two spaced-out columns. Contato closes the page with a giant open cardboard box in brown, in the graphite line style, with the text on the front face. Colors: olive, cream, brown, amber only on the button and the cat's orange. No violet, blue, gradients, emoji, peach in large blocks, photos of people or technology logos.
