@@ -38,7 +38,7 @@ O rumo para IA não aparece no Início, porque o site ainda não tem projeto de 
 - **Ação principal: baixar o CV.** Botão grande no Início, visível desde o primeiro segundo, e também na navbar. O botão se chama **Currículo**, sempre com o ícone de download (nunca "Baixar CV").
 - Ações secundárias: LinkedIn e e-mail.
 - Frase de contato (só no Contato, não repetir no Sobre): "Quer conversar sobre uma vaga, um projeto ou um site? Me escreve." A palavra "estágio" não aparece em lugar nenhum.
-- O CV é um único arquivo fixo em `public/files/cv.pdf`. Trocar o CV é trocar esse arquivo. Por enquanto vale o PDF antigo. O texto do site não pode contradizer o CV.
+- O CV tem um arquivo por idioma: `public/files/cv.pdf` (português) e `public/files/cv-en.pdf` (inglês). Trocar o CV é trocar o arquivo e rodar `python scripts/cv_para_site.py`. O texto do site não pode contradizer o CV.
 
 ## 4. Seções de `/tecnico` (nesta ordem)
 
@@ -182,7 +182,7 @@ Decisão do Felipe em 07/12/2026: o site vai crescer (principalmente o `/aprendi
 - **Onde ficam os textos:** projetos, stacks, repositórios de estudo, contatos, trajetória e conquistas em arquivos de dados em `src/content/` (JSON ou Markdown, com tipos); os componentes só montam o layout. Textos corridos de uma seção só (frase do Início, parágrafos do Sobre) podem ficar no componente. Decidido em 07/12/2026.
 - Hospedagem: **Netlify** (deploy a cada push, redirecionamento `/` → `/tecnico`). O domínio ainda não foi escolhido; nunca escrever domínio no código.
 - Rodar: `npm install` e `npm run dev`. Publicar: `npm run build` (o Netlify faz sozinho).
-- Página em `lang="pt-BR"`. Só português na v1.
+- Dois idiomas (decidido em 15/12/2026): português em `/tecnico` (o padrão) e inglês em `/en/tecnico`, com botão PT/EN na navbar. Cada página tem o `lang` certo (`pt-BR` ou `en`).
 - SEO básico: título e descrição, favicon.
 - Acessibilidade: HTML semântico, `alt` nas imagens com conteúdo, contraste conforme os tokens, foco visível, navegação por teclado, `aria-hidden` no que é decorativo.
 - Responsivo: testar em 390px e em 1440px, nos dois temas.
@@ -194,7 +194,6 @@ A estrutura de pastas e as regras técnicas ficam no `CLAUDE.md`.
 - A animação dos tijolos e a da caixa do Contato fechando (a abertura entrou em 07/12/2026)
 - Qualquer 3D
 - `/aprendizado`, `/clientes` e a tela de escolha da home
-- Inglês e botão de idioma
 - Página própria por projeto
 - Blog, login, painel de administração, formulário com envio, banco de dados
 
