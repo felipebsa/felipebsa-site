@@ -22,7 +22,3 @@ npm run dev      # abre em http://localhost:4321 e recarrega quando você salva
 ## Publicar
 
 O Netlify publica sozinho a cada push na `main` (configuração em `netlify.toml`).
-
-## Migração em andamento
-
-O site antigo (HTML puro) está em `legado/`, só para comparar. Cada seção é migrada para um componente em `src/components/tecnico/`. Quando todas estiverem prontas, a pasta `legado/` sai.
