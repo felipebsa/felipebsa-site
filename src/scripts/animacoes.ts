@@ -32,9 +32,6 @@ if (!reduzMovimento) {
 
   gsap.utils.toArray<HTMLElement>(".foto-proj").forEach((f) => {
     gsap.fromTo(f, { clipPath: "inset(8% 6% 8% 6% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "top 30%", scrub: true } });
-    if (f.dataset.paralaxe !== undefined) {
-      gsap.fromTo(f.querySelector("img"), { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true } });
-    }
   });
 
   ScrollTrigger.create({ trigger: ".bancada", start: "top 70%", once: true, onEnter: () => rodar(0) });

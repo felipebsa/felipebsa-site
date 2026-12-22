@@ -25,7 +25,7 @@ const outros = projetos.filter((p) => !p.decisoes);
   {destaques.map((p) => (
     <article class="projeto">
       {p.imagem && (
-        <figure class:list={["foto-proj", `foto-${p.id}`]} data-paralaxe={p.id === "nippon" ? "" : undefined}>
+        <figure class:list={["foto-proj", `foto-${p.id}`]}>
           <Image src={p.imagem} alt={t.imagemDoProjeto(p.nome)} widths={[640, 1200, 2000]} sizes="100vw" loading="lazy" />
         </figure>
       )}

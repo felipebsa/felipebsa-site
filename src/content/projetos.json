@@ -1,7 +1,7 @@
 [
   {
     "id": "nippon",
-    "ordem": 1,
+    "ordem": 2,
     "nome": "Nippon Detail & Custom",
     "carimbo": "Em produção, cliente real",
     "descricao": "Gestão completa para uma empresa de estética automotiva, em uso real com cliente pagante. Autenticação, clientes e veículos, serviços, estoque, financeiro e agenda de entregas.",
@@ -49,9 +49,9 @@
     "nota": "Backend escrito por mim. Front-end feito com ajuda de IA a partir das minhas referências."
   },
   {
-    "id": "loctis",
-    "ordem": 2,
-    "nome": "LOCTIS",
+    "id": "nidaris",
+    "ordem": 1,
+    "nome": "Nidaris",
     "carimbo": "MVP pronto, deploy em andamento",
     "descricao": "SaaS multi-tenant para locadores: imóveis, contratos, clientes e controle financeiro, em espaços isolados por locador.",
     "stacks": [
@@ -60,7 +60,7 @@
       "Docker"
     ],
     "repositorio": "https://github.com/felipebsa/LocTis",
-    "imagem": "../assets/img/projetos/loctis.webp",
+    "imagem": "../assets/img/projetos/nidaris.webp",
     "en": {
       "carimbo": "MVP ready, deployment in progress",
       "descricao": "Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord.",
@@ -126,22 +126,6 @@
     "imagem": "../assets/img/projetos/contractsys.webp",
     "en": {
       "descricao": "Rental contract management, with login and document upload."
-    }
-  },
-  {
-    "id": "aurea-den",
-    "ordem": 5,
-    "nome": "Áurea Den",
-    "descricao": "Catálogo de filmes feito em equipe na ETEC (seis pessoas). Fiquei com o back-end, o JavaScript e a liderança do projeto.",
-    "stacks": [
-      "FastAPI",
-      "SQLAlchemy",
-      "PostgreSQL"
-    ],
-    "site": "https://aurea-den.netlify.app",
-    "repositorio": "https://github.com/felipebsa/aurea-den",
-    "en": {
-      "descricao": "Movie catalog built by a six-person team at school. I did the back end and the JavaScript, and led the project."
     }
   }
 ]

@@ -1,5 +1,5 @@
 ---
-/** Tecnologias (src/content/tecnologias.json) e repositórios de estudo (estudos.json), 5 à mostra. */
+/** Repositórios de estudo (src/content/estudos.json), 5 à mostra. As stacks ficam no Sobre, ao lado da foto. */
 import { getCollection } from "astro:content";
 import IconeSeta from "../ui/IconeSeta.astro";
 import { traduz, ui, type Lang } from "../../i18n/ui";
@@ -9,19 +9,11 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const A_MOSTRA = 5;
 
-const grupos = (await getCollection("tecnologias")).sort((a, b) => a.data.ordem - b.data.ordem).map((g) => traduz(g.data, lang));
-const [principais, ...demais] = grupos;
 const estudos = (await getCollection("estudos")).sort((a, b) => a.data.ordem - b.data.ordem).map((e) => traduz(e.data, lang));
 ---
 
 <section id="tecnologias" class="secao">
-  <h2 class="titulo" data-revelar="titulo">{t.tecnologias}</h2>
-  <ul class="principais" data-revelar="subir">{principais.itens.map((i) => <li>{i}</li>)}</ul>
-  <dl class="grupos">
-    {demais.map((g) => <div data-revelar="subir"><dt>{g.titulo}</dt><dd>{g.itens.join(", ")}</dd></div>)}
-  </dl>
-
-  <h3 class="subtitulo">{t.estudosTitulo}</h3>
+  <h2 class="titulo" data-revelar="titulo">{t.estudosTitulo}</h2>
   <p class="intro">{t.estudosFrase}</p>
   <ul class="linhas estudos">
     {estudos.map((e, i) => (

@@ -12,9 +12,10 @@
   .hero > :not(canvas) { position: relative; }
   #nome { font-size: clamp(4.2rem, 17.4vw, 19rem); line-height: 0.84; letter-spacing: -0.055em; font-weight: 800; }
   .palavra { display: block; white-space: nowrap; overflow: clip; padding: 0.04em 0.05em 0.02em 0; }
-  .palavra:last-child { color: var(--primary); text-align: right; }
+  .linha-nome:last-child .palavra { color: var(--primary); text-align: right; }
   .letra { display: inline-block; }
   .hero-pe { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+  .disponivel { max-width: 32ch; font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: 650; line-height: 1.3; color: var(--primary); margin-bottom: 0.6rem; }
   .frase { max-width: 36ch; font-size: clamp(1.15rem, 1.7vw, 1.55rem); line-height: 1.35; }
 
   .secao { padding: clamp(5rem, 10vw, 9rem) var(--m) 0; }
@@ -86,6 +87,8 @@
   .mais { margin-top: 1.6rem; }
   .par { font-size: clamp(1.15rem, 1.8vw, 1.6rem); line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 1.2rem; max-width: 46ch; }
   .stack { margin-top: 2.4rem; }
+  .stack dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); padding-top: 0.2rem; }
+  .stack > div { grid-template-columns: 9rem 1fr; }
   .historia { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 7rem); }
   .historia li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; border-top: 1px solid var(--border); padding: 1rem 0; }
   .historia time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); padding-top: 0.2rem; }
@@ -105,7 +108,7 @@
     .trilho { border-left: 0; }
     .linhas a { grid-template-columns: 1fr; gap: 0.4rem; }
     .linhas em { justify-self: start; }
-    dl > div { grid-template-columns: 1fr; gap: 0.2rem; }
+    dl > div, .stack > div { grid-template-columns: 1fr; gap: 0.2rem; }
   }
 
   .linha-nome { position: relative; display: block; width: max-content; max-width: 100%; }
@@ -113,10 +116,6 @@
   .pilha { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0 1.5rem; }
   .pilha li { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); background: var(--primary-soft); border-radius: 6px; padding: 0.2rem 0.6rem; }
   .linhas svg { display: inline-block; margin-left: 0.6rem; width: 0.7em; height: 0.7em; }
-  .principais { display: flex; flex-wrap: wrap; gap: 0.2rem 2.4rem; font-family: var(--font-grotesk); font-size: clamp(1.8rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: -0.03em; color: var(--primary); margin-bottom: 2rem; }
-  .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2.5rem; }
-  .grupos > div { display: block; border-top: 1px solid var(--border); padding: 1rem 0; }
-  .grupos dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.4rem; }
   .capitular::first-letter { float: left; font-family: "Fraunces Variable", Georgia, serif; font-size: 3.4em; line-height: 0.85; padding: 0.04em 0.12em 0 0; color: var(--primary); }
   .contato { margin-top: clamp(5rem, 10vw, 9rem); background: var(--primary); color: var(--on-primary); padding: clamp(4rem, 9vw, 8rem) var(--m) 1.4rem; }
   .contato h2 { font-size: clamp(3rem, 10vw, 11rem); line-height: 0.9; letter-spacing: -0.045em; font-weight: 700; }
@@ -128,9 +127,9 @@
   .contato > .rodape { max-width: none; margin-top: 3rem; border-top: 1px solid color-mix(in srgb, var(--on-primary) 30%, transparent); padding-top: 1rem; font-size: 0.9rem; }
   .mais { margin-top: 1.6rem; }
 }
-/* O LocTis é uma faixa com a logo: aparece inteira, na proporção dela. */
+/* Nidaris e Nippon têm a logo na imagem: aparecem inteiras, na proporção delas. */
 @layer components {
-  .foto-loctis { height: auto; }
-  .foto-loctis > img:first-child { height: auto; }
-  @media (max-width: 860px) { .foto-proj:not(.foto-loctis) { height: 24rem; } .linhas em { text-align: left; } }
+  .foto-nidaris, .foto-nippon { height: auto; }
+  .foto-nidaris > img:first-child, .foto-nippon > img:first-child { height: auto; }
+  @media (max-width: 860px) { .foto-proj:not(.foto-nidaris, .foto-nippon) { height: 24rem; } .linhas em { text-align: left; } }
 }

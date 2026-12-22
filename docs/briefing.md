@@ -11,12 +11,15 @@ The site is in Portuguese and English. Text quoted from the site in this documen
 Felipe asked to rebuild the technical area with a new, animated look. Until he says otherwise:
 
 - Posters, cardboard box, brick background (on `/tecnico`; the CV viewer keeps it) and the study folder portal are gone.
-- His photo is in Sobre.
+- His photo is in Sobre, with the technology list beside it. Sobre comes before the study repositories, which now have their own section.
 - Study repositories: 5 visible, plus a "see more" button that shows all of them.
 - New section after Projetos: an interactive walk through a LocTis route (`src/content/rota.ts`).
-- The Nippon image is a photo of the shop's car, enlarged with AI from his own photo.
+- The Nippon image is the one Felipe composed with the shop's logo; show it whole, with nothing on top.
 - GSAP was added for the animations.
-- Áurea Den (team project) is listed under other systems.
+- The mascot is off the page (files kept).
+- LocTis is now called Nidaris (repository name unchanged). It comes before Nippon; its cover is the full emblem (ovenbird on the house) with the name; the small symbol is only for tiny sizes.
+- The first section says he is available for remote or on-demand projects, or an internship. This replaces the ban on the word "estágio" / "internship".
+- Áurea Den is not mentioned on the page.
 
 ---
 
@@ -115,7 +118,7 @@ Two columns on desktop (on mobile, one below the other). **No wall of logos and 
 
 **Portal (inspired by nick.computer):** on click, the folder grows until it covers the whole screen with a spring effect. The folder title flies to the top and grows, the ↗ arrow turns into the **←** button, the technologies next to it slide down and fade out, and the list comes in as a cascade. The portal has the same paper texture. It shows the **10 study repositories**, **one per line**, each with name, stacks and one line of description, linking to GitHub. It closes with ←, Esc or the browser's back button, doing everything in reverse and going back to the folder. With `prefers-reduced-motion`, it opens and closes without animation.
 
-Repositories (list order): Backend-Learning, architecture-studies, sql-study, hackerrank_studies, JS-Studies, Language-C, frontend-study (link `felipebsa/frotend-study`), ai-study, web-business-study, 3d-web-study. The descriptions of Backend-Learning, sql-study, JS-Studies and Language-C come from the old site; the others were translated from Felipe's table.
+Repositories (list order): Backend-Learning, architecture-studies, sql-study, logic-studies, JS-Studies, Language-C, frontend-study (link `felipebsa/frotend-study`), ai-study, web-business-study, 3d-web-study. The descriptions of Backend-Learning, sql-study, JS-Studies and Language-C come from the old site; the others were translated from Felipe's table.
 
 ### 4.5 Contato
 

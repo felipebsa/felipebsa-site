@@ -1,6 +1,5 @@
 ---
-/** Início: nome, frase e botões. O mascote fica deitado em cima do primeiro nome. */
-import Mascote from "../mascote/Mascote.astro";
+/** Início: nome, disponibilidade, frase e botões. */
 import IconeCurriculo from "../ui/IconeCurriculo.astro";
 import perfil from "../../content/perfil.json";
 import { arquivoCV, ui, type Lang } from "../../i18n/ui";
@@ -14,15 +13,17 @@ const palavras = perfil.nome.split(" ");
 <section id="inicio" class="hero" aria-labelledby="nome">
   <canvas id="campo" aria-hidden="true"></canvas>
   <h1 id="nome" aria-label={perfil.nome}>
-    {palavras.map((p, i) => (
+    {palavras.map((p) => (
       <span class="linha-nome">
         <span class="palavra" aria-hidden="true">{[...p].map((l) => <span class="letra">{l}</span>)}</span>
-        {i === 0 && <Mascote pose="nome" />}
       </span>
     ))}
   </h1>
   <div class="hero-pe">
-    <p class="frase">{t.inicioFrase}</p>
+    <div>
+      <p class="disponivel">{t.disponivel}</p>
+      <p class="frase">{t.inicioFrase}</p>
+    </div>
     <div class="botoes">
       <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
       <a href="#projetos" class="btn btn-contorno">{t.verProjetos}</a>
