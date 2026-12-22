@@ -1,0 +1,135 @@
+/* Portfólio técnico: seções da página. Cores só pelos tokens (tokens.css), então valem nos dois temas. */
+/* Este visual usa fundo liso: os tijolos continuam só no visor do currículo. */
+#pagina > .tijolos { display: none; }
+
+@layer components {
+  :root { --m: clamp(1.1rem, 4vw, 4rem); --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  #pagina { overflow-x: clip; }
+  #pagina h1, #pagina h2, #pagina h3 { font-family: var(--font-grotesk); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 6rem var(--m) 1.6rem; overflow: clip; }
+  #campo { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 35%, transparent 92%); }
+  .hero > :not(canvas) { position: relative; }
+  #nome { font-size: clamp(4.2rem, 17.4vw, 19rem); line-height: 0.84; letter-spacing: -0.055em; font-weight: 800; }
+  .palavra { display: block; white-space: nowrap; overflow: clip; padding: 0.04em 0.05em 0.02em 0; }
+  .linha-nome:last-child .palavra { color: var(--primary); text-align: right; }
+  .letra { display: inline-block; }
+  .hero-pe { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+  .disponivel { max-width: 32ch; font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: 650; line-height: 1.3; color: var(--primary); margin-bottom: 0.6rem; }
+  .frase { max-width: 36ch; font-size: clamp(1.15rem, 1.7vw, 1.55rem); line-height: 1.35; }
+
+  .secao { padding: clamp(5rem, 10vw, 9rem) var(--m) 0; }
+  .titulo { font-size: clamp(2.6rem, 6.5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 700; max-width: 16ch; margin-bottom: 2.4rem; }
+  .subtitulo { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 4rem 0 1rem; }
+
+  .projeto + .projeto { margin-top: clamp(4rem, 8vw, 7rem); }
+  .foto-proj { position: relative; height: clamp(17rem, 72vh, 46rem); overflow: hidden; border-radius: 20px; background: var(--surface-sunken); }
+  .foto-proj > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+  .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 7rem); padding-top: 2rem; }
+  .ficha h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.035em; line-height: 1; font-weight: 700; margin-bottom: 0.9rem; }
+  .ficha p { font-size: 1.1rem; line-height: 1.55; color: var(--ink); }
+  .ficha .selo { font-family: var(--font-mono); font-size: 0.82rem; color: var(--primary); margin-bottom: 0.8rem; }
+  .selo.vivo::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 9px; background: var(--primary); margin-right: 0.6rem; box-shadow: 0 0 0 4px var(--primary-soft); }
+  .ficha .pilha { font-family: var(--font-mono); font-size: 0.82rem; color: var(--primary); margin: 1.2rem 0 1.5rem; }
+  dl > div { border-top: 1px solid var(--border); padding: 1rem 0; display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
+  dt { font-weight: 600; }
+  dd { color: var(--ink-muted); line-height: 1.5; }
+  .ficha .nota { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
+
+  .linhas a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr 9rem; gap: 1.5rem; align-items: center; border-top: 1px solid var(--border); padding: 1.5rem 0.8rem; transition: background-color 0.3s, color 0.3s, padding 0.45s var(--ease); }
+  .linhas li:last-child a { border-bottom: 1px solid var(--border); }
+  .linhas b { font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: -0.03em; font-weight: 650; }
+  .linhas b i { font-style: normal; font-weight: 400; font-size: 0.8em; margin-left: 0.6rem; color: var(--primary); }
+  .linhas a:hover i { color: inherit; }
+  .linhas span { color: var(--ink-muted); line-height: 1.45; }
+  .linhas em { justify-self: end; font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; text-align: right; }
+  .linhas a:hover { background: var(--primary); color: var(--on-primary); padding-inline: 1.6rem; }
+  .linhas a:hover span { color: var(--on-primary); }
+
+  .intro { max-width: 52ch; font-size: 1.2rem; line-height: 1.5; color: var(--ink); margin-top: -1rem; }
+  .req .titulo { font-size: clamp(2rem, 3.8vw, 3.6rem); max-width: 26ch; margin-bottom: 1.6rem; }
+  .cenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.4rem 0 0.8rem; }
+  .cenarios button { border: 1px solid var(--border); border-radius: 99px; padding: 0.6rem 1.1rem; font-size: 0.95rem; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+  .cenarios button:hover { border-color: var(--primary); }
+  .cenarios button:active { transform: scale(0.97); }
+  .cenarios button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .bancada { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; background: var(--surface-sunken); }
+  .codigo { display: flex; flex-direction: column; min-height: 0; contain: size; background: var(--surface-sunken); }
+  .arquivo { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.4rem; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); }
+  .codigo pre { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 1rem 0; font-family: var(--font-mono); font-size: clamp(0.72rem, 1vw, 0.88rem); line-height: 1.85; }
+  .ln { display: block; padding: 0 1.4rem; white-space: pre; width: max-content; min-width: 100%; color: var(--ink-muted); border-left: 3px solid transparent; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+  .ln.on { color: var(--ink); background: var(--primary-soft); border-left-color: var(--primary); }
+  .trilho { padding: 1.4rem; border-left: 1px solid var(--border); }
+  .pedido { font-family: var(--font-mono); font-size: 0.9rem; }
+  .pedido b { color: var(--primary); }
+  .corpo { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.6; color: var(--ink-muted); white-space: pre-wrap; min-height: 2.4rem; margin: 0.4rem 0; }
+  .etapa { position: relative; display: flex; gap: 0.9rem; padding: 0.55rem 0; opacity: 0.45; transition: opacity 0.3s; }
+  .etapa i { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; border-radius: 99px; border: 2px solid var(--primary); transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  .etapa:not(:last-child)::after { content: ''; position: absolute; left: calc(0.55rem - 1px); top: 1.95rem; bottom: -0.55rem; width: 2px; background: var(--border); }
+  .etapa b { display: block; font-weight: 600; line-height: 1.3; }
+  .etapa span { font-size: 0.88rem; color: var(--ink-muted); }
+  .etapa.agora, .etapa.passou, .etapa.parou { opacity: 1; }
+  .etapa.agora i { box-shadow: 0 0 0 6px var(--primary-soft); }
+  .etapa.passou i { background: var(--primary); }
+  .etapa.passou::after { background: var(--primary); }
+  .etapa.parou i { background: var(--peach); border-color: var(--peach); }
+  .resposta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; margin-bottom: 0.8rem; border-radius: 12px; padding: 0.8rem 1.2rem; min-height: 4.4rem; background: var(--surface); transition: background-color 0.3s, color 0.3s; }
+  .resposta b { font-family: var(--font-mono); }
+  .resposta span { font-size: 0.92rem; line-height: 1.45; }
+  .resposta:not(.ok, .erro) > * { visibility: hidden; }
+  .resposta.ok { background: var(--primary); color: var(--on-primary); }
+  .resposta.erro { background: var(--peach); color: var(--on-peach); }
+
+  .sobre { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  .retrato { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; }
+  .linhas li[hidden] { display: none; }
+  .estudos li:has(+ li[hidden]) a { border-bottom: 1px solid var(--border); }
+  .mais { margin-top: 1.6rem; }
+  .par { font-size: clamp(1.15rem, 1.8vw, 1.6rem); line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 1.2rem; max-width: 46ch; }
+  .stack { margin-top: 2.4rem; }
+  .stack dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); padding-top: 0.2rem; }
+  .stack > div { grid-template-columns: 9rem 1fr; }
+  .historia { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 7rem); }
+  .historia li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; border-top: 1px solid var(--border); padding: 1rem 0; }
+  .historia time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); padding-top: 0.2rem; }
+  .historia b { display: block; font-weight: 600; }
+  .historia span { color: var(--ink-muted); font-size: 0.95rem; }
+
+  .email { display: inline-block; margin: 2.4rem 0 1.6rem; font-size: clamp(1.15rem, 4.2vw, 3.6rem); font-weight: 650; letter-spacing: -0.03em; border-bottom: 3px solid currentColor; overflow-wrap: anywhere; }
+
+  @media (max-width: 860px) {
+        .hero { padding-top: 7rem; }
+    .ficha, .sobre, .historia { grid-template-columns: 1fr; }
+    .historia { gap: 0; }
+    .retrato { max-width: 22rem; }
+    .resposta { min-height: 7rem; align-content: center; }
+    .bancada { grid-template-columns: minmax(0, 1fr); }
+    .codigo { contain: none; height: 17rem; order: 2; }
+    .trilho { border-left: 0; }
+    .linhas a { grid-template-columns: 1fr; gap: 0.4rem; }
+    .linhas em { justify-self: start; }
+    dl > div, .stack > div { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  .linha-nome { position: relative; display: block; width: max-content; max-width: 100%; }
+  .linha-nome:last-child { margin-left: auto; }
+  .pilha { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0 1.5rem; }
+  .pilha li { font-family: var(--font-mono); font-size: 0.8rem; color: var(--primary); background: var(--primary-soft); border-radius: 6px; padding: 0.2rem 0.6rem; }
+  .linhas svg { display: inline-block; margin-left: 0.6rem; width: 0.7em; height: 0.7em; }
+  .capitular::first-letter { float: left; font-family: "Fraunces Variable", Georgia, serif; font-size: 3.4em; line-height: 0.85; padding: 0.04em 0.12em 0 0; color: var(--primary); }
+  .contato { margin-top: clamp(5rem, 10vw, 9rem); background: var(--primary); color: var(--on-primary); padding: clamp(4rem, 9vw, 8rem) var(--m) 1.4rem; }
+  .contato h2 { font-size: clamp(3rem, 10vw, 11rem); line-height: 0.9; letter-spacing: -0.045em; font-weight: 700; }
+  .contato > p { font-size: 1.2rem; max-width: 40ch; margin-top: 1.4rem; }
+  .contato .btn-contorno { color: var(--on-primary); border-color: color-mix(in srgb, var(--on-primary) 45%, transparent); }
+  .contato .btn-contorno:hover { background: color-mix(in srgb, var(--on-primary) 12%, transparent); }
+  .contato :focus-visible { outline-color: var(--on-primary); }
+  .contato #copiar-aviso { font-size: 0.95rem; min-height: 1.5rem; margin-top: 0.6rem; }
+  .contato > .rodape { max-width: none; margin-top: 3rem; border-top: 1px solid color-mix(in srgb, var(--on-primary) 30%, transparent); padding-top: 1rem; font-size: 0.9rem; }
+  .mais { margin-top: 1.6rem; }
+}
+/* Nidaris e Nippon têm a logo na imagem: aparecem inteiras, na proporção delas. */
+@layer components {
+  .foto-nidaris, .foto-nippon { height: auto; }
+  .foto-nidaris > img:first-child, .foto-nippon > img:first-child { height: auto; }
+  @media (max-width: 860px) { .foto-proj:not(.foto-nidaris, .foto-nippon) { height: 24rem; } .linhas em { text-align: left; } }
+}

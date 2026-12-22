@@ -1,0 +1,39 @@
+---
+/**
+ * Demonstração de uma rota do Nidaris (repositório LocTis): a pessoa escolhe um pedido e vê onde a API o barra.
+ * Trecho e cenários em src/content/rota.ts; animação em src/scripts/requisicao.ts.
+ */
+import { linhas, cenarios } from "../../content/rota";
+import { ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].requisicao;
+const respostas = ["201 Created", "401 Unauthorized", "422 Unprocessable Entity", "404 Not Found", "400 Bad Request"];
+const corpo = (c: unknown) => JSON.stringify(c, null, 1).replace(/\n\s*/g, " ");
+---
+
+<section id="requisicao" class="secao req">
+  <h2 class="titulo" data-revelar="titulo">{t.titulo}</h2>
+  <p class="intro">{t.texto}</p>
+  <div class="cenarios" role="group" aria-label={t.titulo}>
+    {t.cenarios.map((c, i) => <button type="button" data-cenario={i} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+  </div>
+  <div class="resposta ok" aria-live="polite">
+    <b>{respostas[0]}</b>
+    <span>{t.explica[0]}</span>
+  </div>
+  <div class="bancada" data-dados={JSON.stringify({ cenarios, respostas, explica: t.explica })}>
+    <div class="codigo">
+      <p class="arquivo"><span>app/routes/contract.py</span><span>{t.codigo}</span></p>
+      <pre><code>{linhas.map(([e, l]) => <span class="ln" data-etapa={e}>{l || " "}</span>)}</code></pre>
+    </div>
+    <div class="trilho">
+      <p class="pedido"><b>POST</b> /contract/register</p>
+      <pre class="corpo">{corpo(cenarios[0].corpo)}</pre>
+      <ol>
+        {t.etapas.map(([nome, det]) => <li class="etapa passou"><i></i><div><b>{nome}</b><span>{det}</span></div></li>)}
+      </ol>
+    </div>
+  </div>
+</section>

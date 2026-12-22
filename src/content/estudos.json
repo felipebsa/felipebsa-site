@@ -35,7 +35,7 @@
       "SRP",
       "DIP"
     ],
-    "descricao": "Teoria de arquitetura de software (estilos arquiteturais, padrões, SOLID, inversão de dependência), ligada aos meus projetos como LocTis e Nippon-System.",
+    "descricao": "Teoria de arquitetura de software (estilos arquiteturais, padrões, SOLID, inversão de dependência), ligada aos meus projetos como Nidaris e Nippon-System.",
     "en": {
       "tags": [
         "Architecture",
@@ -44,7 +44,7 @@
         "SRP",
         "DIP"
       ],
-      "descricao": "Software architecture theory (architectural styles, patterns, SOLID, dependency inversion), tied to my projects like LocTis and Nippon-System."
+      "descricao": "Software architecture theory (architectural styles, patterns, SOLID, dependency inversion), tied to my projects like Nidaris and Nippon-System."
     }
   },
   {
@@ -64,19 +64,19 @@
     }
   },
   {
-    "id": "hackerrank_studies",
+    "id": "logic-studies",
     "ordem": 4,
-    "nome": "hackerrank_studies",
-    "url": "https://github.com/felipebsa/hackerrank_studies",
+    "nome": "logic-studies",
+    "url": "https://github.com/felipebsa/logic-studies",
     "tags": [
       "Python"
     ],
-    "descricao": "Prática diária de lógica de programação e Python no HackerRank, com todos os desafios e notas em inglês, para manter os fundamentos afiados para entrevistas técnicas.",
+    "descricao": "Lógica de programação e algoritmos em Python, com foco na OBI 2027 e em entrevistas técnicas. Desafios e anotações em inglês, para praticar o inglês técnico.",
     "en": {
       "tags": [
         "Python"
       ],
-      "descricao": "Daily practice of programming logic and Python on HackerRank, with all challenges and notes in English, to keep the fundamentals sharp for technical interviews."
+      "descricao": "Programming logic and algorithms in Python, aimed at OBI 2027 (the Brazilian Olympiad in Informatics) and technical interviews. Challenges and notes in English."
     }
   },
   {
