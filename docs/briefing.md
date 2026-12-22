@@ -14,10 +14,11 @@ Felipe asked to rebuild the technical area with a new, animated look. Until he s
 - His photo is in Sobre, with the technology list beside it. Sobre comes before the study repositories, which now have their own section.
 - Study repositories: 5 visible, plus a "see more" button that shows all of them.
 - New section after Projetos: an interactive walk through a LocTis route (`src/content/rota.ts`).
-- The Nippon image is the one Felipe composed with the shop's logo; show it whole, with nothing on top.
+- The Nippon image is the one Felipe composed with the shop's logo; show it whole, with nothing on top except the passing dust.
 - GSAP was added for the animations.
 - The mascot is off the page (files kept).
 - LocTis is now called Nidaris (repository name unchanged). It comes before Nippon; its cover is the full emblem (ovenbird on the house) with the name; the small symbol is only for tiny sizes.
+- The two main covers have small looping details (`src/scripts/capas-vivas.ts`): the Nidaris bird hops sideways and turns, and the Nippon logo gets dusty and is wiped clean. They stop off screen and with reduced motion.
 - The first section says he is available for remote or on-demand projects, or an internship. This replaces the ban on the word "estágio" / "internship".
 - Áurea Den is not mentioned on the page.
 

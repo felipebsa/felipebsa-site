@@ -6,6 +6,8 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import IconeSeta from "../ui/IconeSeta.astro";
+import Passaro from "./Passaro.astro";
+import Sujeira from "./Sujeira.astro";
 import { traduz, ui, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
@@ -27,6 +29,8 @@ const outros = projetos.filter((p) => !p.decisoes);
       {p.imagem && (
         <figure class:list={["foto-proj", `foto-${p.id}`]}>
           <Image src={p.imagem} alt={t.imagemDoProjeto(p.nome)} widths={[640, 1200, 2000]} sizes="100vw" loading="lazy" />
+          {p.id === "nidaris" && <Passaro />}
+          {p.id === "nippon" && <Sujeira />}
         </figure>
       )}
       <div class="ficha" data-revelar="subir">
