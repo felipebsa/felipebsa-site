@@ -1,0 +1,28 @@
+---
+/** Contato. Botão "Copiar e-mail": src/scripts/copiar-email.ts. */
+import IconeCurriculo from "../ui/IconeCurriculo.astro";
+import IconeSeta from "../ui/IconeSeta.astro";
+import perfil from "../../content/perfil.json";
+import { arquivoCV, ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="contato" class="contato">
+  <h2 data-revelar="titulo">{t.contatoTitulo}</h2>
+  <p>{t.contatoFrase}</p>
+  <a class="email" href={`mailto:${perfil.email}`}>{perfil.email}</a>
+  <div class="botoes">
+    <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
+    <button type="button" id="copiar-email" class="btn btn-contorno" data-email={perfil.email} data-ok={t.emailCopiado} data-erro={t.emailErro}>{t.copiarEmail}</button>
+    {perfil.links.map((l) => <a class="btn btn-contorno" href={l.url} target="_blank" rel="noopener">{l.rotulo} <IconeSeta /></a>)}
+  </div>
+  <p id="copiar-aviso" role="status"></p>
+  <p class="rodape">{perfil.nome} · {perfil.cidade}</p>
+</section>
+
+<script>
+  import "../../scripts/copiar-email";
+</script>

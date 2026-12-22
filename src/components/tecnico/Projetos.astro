@@ -1,34 +1,57 @@
 ---
 /**
- * Projetos: os lambe-lambes no muro, na ordem de src/content/projetos.json.
- * Cada cartaz é colado no muro quando aparece, um por vez: src/scripts/colar-lambes.ts.
+ * Projetos, de src/content/projetos.json. Quem tem imagem vira destaque
+ * (imagem grande + decisões técnicas); quem não tem entra em "Outros sistemas".
  */
 import { getCollection } from "astro:content";
-import Cartaz from "./Cartaz.astro";
-import { ui, type Lang } from "../../i18n/ui";
+import { Image } from "astro:assets";
+import IconeSeta from "../ui/IconeSeta.astro";
+import { traduz, ui, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const t = ui[lang];
 
-const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem - b.data.ordem);
+const projetos = (await getCollection("projetos"))
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .map((p) => ({ id: p.id, ...traduz(p.data, lang) }));
+const destaques = projetos.filter((p) => p.decisoes);
+const outros = projetos.filter((p) => !p.decisoes);
 ---
 
-<section id="projetos" class="mx-auto max-w-[1200px] px-5 pb-24 pt-10 md:px-8" aria-labelledby="projetos-titulo">
-  <h2 id="projetos-titulo" class="sr-only">{ui[lang].projetos}</h2>
-  <!-- Filtro do papel ondulando (hover do Contractsys, src/scripts/papel-onda.ts) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="papel-onda" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="ruido"/>
-      <feDisplacementMap id="papel-onda-forca" in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-  <div class="mural">
-    {projetos.map((projeto) => <Cartaz projeto={projeto} lang={lang} />)}
-  </div>
-</section>
+<section id="projetos" class="secao">
+  <h2 class="titulo" data-revelar="titulo">{t.projetos}</h2>
 
-<script>
-  // O Astro junta e otimiza este script; ele roda uma vez quando a página carrega.
-  import "../../scripts/papel-onda";
-  import "../../scripts/colar-lambes";
-</script>
+  {destaques.map((p) => (
+    <article class="projeto">
+      {p.imagem && (
+        <figure class:list={["foto-proj", `foto-${p.id}`]} data-paralaxe={p.id === "nippon" ? "" : undefined}>
+          <Image src={p.imagem} alt={t.imagemDoProjeto(p.nome)} widths={[640, 1200, 2000]} sizes="100vw" loading="lazy" />
+        </figure>
+      )}
+      <div class="ficha" data-revelar="subir">
+        <div>
+          {p.carimbo && <p class="selo">{p.carimbo}</p>}
+          <h3>{p.nome}</h3>
+          <p>{p.descricao}</p>
+          <ul class="pilha" aria-label={t.stacksAria}>{p.stacks.map((s) => <li>{s}</li>)}</ul>
+          <div class="botoes">
+            {p.site && <a href={p.site} target="_blank" rel="noopener" class="btn btn-primario">{t.verSite} <IconeSeta /></a>}
+            <a href={p.repositorio} target="_blank" rel="noopener" class="btn btn-contorno">{t.repositorio} <IconeSeta /></a>
+          </div>
+        </div>
+        <div>
+          <dl>{p.decisoes!.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+          <p class="nota">{p.nota}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <h3 class="subtitulo">{t.outrosSistemas}</h3>
+  <ul class="linhas">
+    {outros.map((p) => (
+      <li data-revelar="subir"><a href={p.repositorio} target="_blank" rel="noopener"><b>{p.nome}<IconeSeta /></b><span>{p.descricao}</span><em>{p.stacks.join(" · ")}</em></a></li>
+    ))}
+  </ul>
+</section>

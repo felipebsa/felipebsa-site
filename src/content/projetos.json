@@ -15,8 +15,38 @@
     "imagem": "../assets/img/projetos/nippon.webp",
     "en": {
       "carimbo": "In production, real client",
-      "descricao": "Full management system for a car detailing company, in real use with a paying client. Authentication, clients and vehicles, services, inventory, finances and a delivery schedule."
-    }
+      "descricao": "Full management system for a car detailing company, in real use with a paying client. Authentication, clients and vehicles, services, inventory, finances and a delivery schedule.",
+      "decisoes": [
+        [
+          "Rules on the server",
+          "A service is only created if the vehicle belongs to the given client."
+        ],
+        [
+          "Versioned database",
+          "The schema evolves through Alembic migrations, without recreating tables."
+        ],
+        [
+          "Split deploy",
+          "API and PostgreSQL on Railway, static front end on Netlify, CORS limited to that domain."
+        ]
+      ],
+      "nota": "I wrote the backend. The front end was built with AI help from my own references."
+    },
+    "decisoes": [
+      [
+        "Regra no servidor",
+        "Um serviço só é criado se o veículo pertencer ao cliente informado."
+      ],
+      [
+        "Banco versionado",
+        "O schema evolui por migrations do Alembic, sem recriar tabelas."
+      ],
+      [
+        "Deploy separado",
+        "API e PostgreSQL no Railway, front estático na Netlify, CORS restrito ao domínio."
+      ]
+    ],
+    "nota": "Backend escrito por mim. Front-end feito com ajuda de IA a partir das minhas referências."
   },
   {
     "id": "loctis",
@@ -33,8 +63,38 @@
     "imagem": "../assets/img/projetos/loctis.webp",
     "en": {
       "carimbo": "MVP ready, deployment in progress",
-      "descricao": "Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord."
-    }
+      "descricao": "Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord.",
+      "decisoes": [
+        [
+          "Tenant isolation",
+          "Every query is filtered by the authenticated owner, including references between records."
+        ],
+        [
+          "94 tests",
+          "Automated tests cover authentication, CRUD, pagination and cross-account access."
+        ],
+        [
+          "Flexible fields",
+          "JSONB for attributes that differ from one property to another."
+        ]
+      ],
+      "nota": "I wrote the backend. The Next.js dashboard started in v0 and was wired up with AI help."
+    },
+    "decisoes": [
+      [
+        "Isolamento por locador",
+        "Toda consulta é filtrada pelo dono autenticado, inclusive nas referências entre registros."
+      ],
+      [
+        "94 testes",
+        "Testes automatizados cobrem autenticação, CRUD, paginação e acesso entre contas."
+      ],
+      [
+        "Campos flexíveis",
+        "JSONB para atributos que mudam de um imóvel para outro."
+      ]
+    ],
+    "nota": "Backend escrito por mim. O painel em Next.js começou no v0 e foi integrado com ajuda de IA."
   },
   {
     "id": "cvvj",
@@ -66,6 +126,22 @@
     "imagem": "../assets/img/projetos/contractsys.webp",
     "en": {
       "descricao": "Rental contract management, with login and document upload."
+    }
+  },
+  {
+    "id": "aurea-den",
+    "ordem": 5,
+    "nome": "Áurea Den",
+    "descricao": "Catálogo de filmes feito em equipe na ETEC (seis pessoas). Fiquei com o back-end, o JavaScript e a liderança do projeto.",
+    "stacks": [
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL"
+    ],
+    "site": "https://aurea-den.netlify.app",
+    "repositorio": "https://github.com/felipebsa/aurea-den",
+    "en": {
+      "descricao": "Movie catalog built by a six-person team at school. I did the back end and the JavaScript, and led the project."
     }
   }
 ]

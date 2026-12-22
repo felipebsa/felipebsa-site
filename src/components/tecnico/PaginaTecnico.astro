@@ -12,8 +12,9 @@ import Inicio from "./Inicio.astro";
 import Projetos from "./Projetos.astro";
 import Tecnologias from "./Tecnologias.astro";
 import Sobre from "./Sobre.astro";
-import CaixaContato from "./CaixaContato.astro";
-import PortalEstudos from "./PortalEstudos.astro";
+import Requisicao from "./Requisicao.astro";
+import Contato from "./Contato.astro";
+import "../../styles/secoes/tecnico.css";
 import { ui, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
@@ -30,13 +31,17 @@ const secoes = (Object.keys(t.secoes) as (keyof typeof t.secoes)[]).map((id) => 
   <main id="conteudo">
     <Inicio lang={lang} />
     <Projetos lang={lang} />
+    <Requisicao lang={lang} />
     <Tecnologias lang={lang} />
     <Sobre lang={lang} />
-    <CaixaContato lang={lang} />
+    <Contato lang={lang} />
   </main>
 
   <Fragment slot="fora">
     <VisorCV lang={lang} />
-    <PortalEstudos lang={lang} />
   </Fragment>
 </Base>
+
+<script>
+  import "../../scripts/animacoes";
+</script>

@@ -6,6 +6,20 @@ The site is in Portuguese and English. Text quoted from the site in this documen
 
 ---
 
+## 0. Changes asked on Dec 22, 2026 (they win over what follows)
+
+Felipe asked to rebuild the technical area with a new, animated look. Until he says otherwise:
+
+- Posters, cardboard box, brick background (on `/tecnico`; the CV viewer keeps it) and the study folder portal are gone.
+- His photo is in Sobre.
+- Study repositories: 5 visible, plus a "see more" button that shows all of them.
+- New section after Projetos: an interactive walk through a LocTis route (`src/content/rota.ts`).
+- The Nippon image is a photo of the shop's car, enlarged with AI from his own photo.
+- GSAP was added for the animations.
+- Áurea Den (team project) is listed under other systems.
+
+---
+
 ## 1. What it is
 
 One domain, with three areas and a home page:

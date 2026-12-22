@@ -1,5 +1,5 @@
 ---
-/** Início: nome, frase, botões. O mascote fica em cima do nome. */
+/** Início: nome, frase e botões. O mascote fica deitado em cima do primeiro nome. */
 import Mascote from "../mascote/Mascote.astro";
 import IconeCurriculo from "../ui/IconeCurriculo.astro";
 import perfil from "../../content/perfil.json";
@@ -8,17 +8,25 @@ import { arquivoCV, ui, type Lang } from "../../i18n/ui";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+const palavras = perfil.nome.split(" ");
 ---
 
-<section id="inicio" class="mx-auto max-w-[1200px] px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-44" aria-labelledby="nome">
-  <h1 id="nome" class="relative inline-block max-w-full font-bold leading-[.95] text-ink text-[clamp(3rem,10.2vw,9rem)]">
-    {perfil.nome}
-    <Mascote pose="nome" />
+<section id="inicio" class="hero" aria-labelledby="nome">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <h1 id="nome" aria-label={perfil.nome}>
+    {palavras.map((p, i) => (
+      <span class="linha-nome">
+        <span class="palavra" aria-hidden="true">{[...p].map((l) => <span class="letra">{l}</span>)}</span>
+        {i === 0 && <Mascote pose="nome" />}
+      </span>
+    ))}
   </h1>
-  <p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink md:text-xl">{t.inicioFrase}</p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
-    <a href="#projetos" class="btn btn-contorno">{t.verProjetos}</a>
-    <a href="#contato" class="btn btn-contorno">{t.falarComigo}</a>
+  <div class="hero-pe">
+    <p class="frase">{t.inicioFrase}</p>
+    <div class="botoes">
+      <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
+      <a href="#projetos" class="btn btn-contorno">{t.verProjetos}</a>
+      <a href="#contato" class="btn btn-contorno">{t.falarComigo}</a>
+    </div>
   </div>
 </section>

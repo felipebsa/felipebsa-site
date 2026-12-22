@@ -23,11 +23,19 @@ const projetos = defineCollection({
       nome: z.string(),
       carimbo: z.string().optional(), // status, ex.: "Em produção, cliente real"
       descricao: z.string(),
-      en: z.object({ carimbo: z.string().optional(), descricao: z.string() }),
+      // Só os projetos com destaque (os que têm imagem grande) trazem decisões técnicas e nota.
+      decisoes: z.array(z.tuple([z.string(), z.string()])).optional(),
+      nota: z.string().optional(),
+      en: z.object({
+        carimbo: z.string().optional(),
+        descricao: z.string(),
+        decisoes: z.array(z.tuple([z.string(), z.string()])).optional(),
+        nota: z.string().optional(),
+      }),
       stacks: z.array(z.string()).max(3), // as 3 que aparecem no cartaz
       site: z.url().optional(),
       repositorio: z.url(),
-      imagem: image(),
+      imagem: image().optional(), // sem imagem = entra na lista "Outros sistemas"
     }),
 });
 
