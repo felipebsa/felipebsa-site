@@ -8,7 +8,7 @@ export const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Só com mouse: no toque a rolagem é a do próprio aparelho. */
 export function suavizar() {
-  if (reduzido || !matchMedia('(hover: hover)').matches) return;
+  if (reduzido || matchMedia('(pointer: coarse)').matches) return;
   const lenis = new Lenis({ lerp: 0.13, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((s) => lenis.raf(s * 1000));

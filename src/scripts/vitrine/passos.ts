@@ -1,10 +1,9 @@
-// Rolagem em passos: um gesto pequeno basta e a cena termina sozinha, sempre uma por vez.
-// O dedo e a roda do mouse só escolhem a direção; quem leva a página até a próxima parada é o `ir`.
-// Barra de rolagem, leitor de tela e afins continuam nativos: quando param no meio, a página assenta.
+// Rolagem em passos, só para aparelhos de toque: um gesto pequeno basta e a cena termina sozinha, sempre uma por vez.
+// O dedo só escolhe a direção; quem leva a página até a próxima parada é o `ir`.
+// Leitor de tela, teclado e afins continuam nativos: quando param no meio, a página assenta.
 import gsap from 'gsap';
 
 const GATILHO = 0.18; // parte do trecho que, arrastada, já dispara o resto
-const RODA = 30; // pixels de roda que contam como um gesto (um dente do mouse vale uns 100)
 
 /** `paradas` devolve a posição de cada parada em pixels; é chamada de novo a cada uso porque a tela pode mudar.
  *  `dedo`: quanto a página anda para cada pixel do dedo. */
@@ -63,29 +62,6 @@ export function criarPassos(paradas: () => number[], duracao: (de: number, para:
   };
   addEventListener('touchend', soltar, { passive: true });
   addEventListener('touchcancel', soltar, { passive: true });
-
-  // Roda e trackpad. O trackpad segue mandando eventos depois do gesto: só vale de novo após uma pausa, uma virada ou um impulso novo.
-  let soma = 0, quando = 0, forca = 0, sentido = 0, gasto = false;
-  addEventListener('wheel', (ev) => {
-    if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || !ev.deltaY) return;
-    const v = ev.deltaY * (ev.deltaMode === 1 ? 33 : ev.deltaMode === 2 ? innerHeight : 1), d = Math.sign(v), pausa = ev.timeStamp - quando > 140;
-    if (pausa || d !== sentido || (gasto && !andando() && Math.abs(v) > forca * 1.6 + 8)) { soma = 0; gasto = false; }
-    quando = ev.timeStamp; sentido = d; forca = Math.abs(v);
-    if (nativo(d)) { if (gasto) ev.preventDefault(); return; }
-    ev.preventDefault();
-    if (gasto) return;
-    soma += v;
-    if (Math.abs(soma) >= RODA) { gasto = true; passo(d); }
-  }, { passive: false });
-
-  // Teclado
-  addEventListener('keydown', (ev) => {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-    const espaco = ev.key === ' ' && !(ev.target as Element).closest('a, button');
-    const d = ev.key === 'ArrowDown' || ev.key === 'PageDown' || (espaco && !ev.shiftKey) ? 1 : ev.key === 'ArrowUp' || ev.key === 'PageUp' || espaco ? -1 : 0;
-    if (ev.key === 'Home') { ev.preventDefault(); ir(0); } else if (ev.key === 'End') { ev.preventDefault(); ir(ultima()); }
-    else if (d && !nativo(d)) { ev.preventDefault(); passo(d); }
-  });
 
   // Parou no meio por outro caminho: segue na direção em que vinha.
   let espera = 0;
