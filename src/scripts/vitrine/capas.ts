@@ -5,16 +5,52 @@
 // As cores de cada capa ficam no topo do bloco dela.
 import RUA from '../../assets/vitrine/nidaris-rua.svg?raw';
 
-/** Desenha a cena já terminada num canvas comum, para quem pede menos movimento. */
-export async function capaParada(nome: string, tela: HTMLCanvasElement) {
-  const capa = capas[nome](), c = tela.getContext('2d')!;
-  const pinta = () => { tela.width = tela.clientWidth * Math.min(2, devicePixelRatio); tela.height = tela.clientHeight * Math.min(2, devicePixelRatio); capa.pintar(c, tela.width, tela.height, capa.parada ?? 0.82); };
-  await Promise.all([document.fonts.ready, capa.pronta]); pinta();
-  addEventListener('resize', pinta);
+/** Conta os segundos em que o canvas esteve à vista e chama `pinta` uns 30 vezes por segundo, só enquanto ele aparece. */
+function aVista(tela: HTMLElement, pinta: (s: number) => void) {
+  let s = 0, antes = 0, laco = 0;
+  const passo = (agora: number) => {
+    laco = requestAnimationFrame(passo);
+    if (agora - antes < 30) return;
+    s += Math.min(0.1, (agora - antes) / 1000); antes = agora; pinta(s);
+  };
+  new IntersectionObserver(([x]) => { cancelAnimationFrame(laco); if (x.isIntersecting) { antes = performance.now(); laco = requestAnimationFrame(passo); } }, { threshold: 0.25 }).observe(tela);
 }
 
-/** parada: andamento mostrado para quem pede menos movimento. pronta: espera antes de desenhar. textos: 0 a 1, some com as letras atrás das ripas fechadas. */
-export interface Capa { parada?: number; pronta?: Promise<unknown>; pintar(c: CanvasRenderingContext2D, w: number, h: number, p: number, textos?: number): void }
+/** A cena num canvas comum, para quando o vidro não entra. `leve`: quem pediu menos movimento vê a versão calma, com a câmera parada. */
+export async function capaViva(nome: string, tela: HTMLCanvasElement, leve: boolean) {
+  const capa = capas[nome](), c = tela.getContext('2d', { alpha: false })!, d = Math.min(1.75, devicePixelRatio);
+  let s = 0;
+  const pinta = () => {
+    const w = Math.round(tela.clientWidth * d), h = Math.round(tela.clientHeight * d);
+    if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
+    capa.pintar(c, w, h, leve && capa.leve ? capa.leve(s) : continuas.has(nome) ? s : encher(s));
+  };
+  await Promise.all([document.fonts.ready, capa.pronta]); pinta();
+  addEventListener('resize', pinta);
+  aVista(tela, (t) => { if (!continuas.has(nome) && s > 6.5) return; s = t; pinta(); });
+}
+
+/** A sujeira da Nippon num canvas transparente por cima da foto. */
+export async function sujeiraViva(tela: HTMLCanvasElement) {
+  const c = tela.getContext('2d')!, rasc = document.createElement('canvas');
+  const [poeira, respingos] = await Promise.all(MANCHAS.map(carregar));
+  let antes = 0;
+  aVista(tela, (s) => {
+    const r = andamentoSujeira(s);
+    if (!r && !antes) return;
+    antes = r; c.clearRect(0, 0, tela.width, tela.height);
+    if (r) sujar(c, rasc, poeira, respingos, r, 0, 0, tela.width, tela.height);
+  });
+}
+
+export const MANCHAS = ['/clientes/img/nippon-poeira.webp', '/clientes/img/nippon-respingos.webp'];
+/** Espera pelo `onload`: o `decode()` pode recusar uma imagem que está boa, e aí a página inteira perdia as animações. */
+export const carregar = (src: string) => new Promise<HTMLImageElement>((ok, erro) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => erro(new Error(`Não carregou: ${src}`)); im.src = src; });
+/** Andamento, de 0 a 1, das capas que terminam. `s`: segundos desde que a capa apareceu. */
+export const encher = (s: number) => 1 - (1 - Math.min(1, Math.max(0, (s - 0.35) / 5.5))) ** 1.6;
+
+/** leve: troca os segundos por um andamento calmo, para quem pede menos movimento. pronta: espera antes de desenhar. textos: 0 a 1, some com as letras atrás das ripas fechadas. */
+export interface Capa { leve?: (s: number) => number; pronta?: Promise<unknown>; pintar(c: CanvasRenderingContext2D, w: number, h: number, p: number, textos?: number): void }
 
 const FONTE = '"Host Grotesk", sans-serif';
 const lim = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -83,7 +119,7 @@ function nidaris(): Capa {
   }
 
   return {
-    parada: 3.1 + ANTES,
+    leve: (s) => ANTES + IDA + VOLTA + (s % PARADO), // só o pássaro pousado, dando os pulinhos dele
     pronta: rua.decode().catch(() => {}),
     pintar(c, w, h, tempo, textos = 1) {
       const s = tempo - ANTES;

@@ -4,7 +4,8 @@ import { contato, linkWhats, linkEmail } from '../../content/vitrine/contato';
 import { projetos } from '../../content/vitrine/projetos';
 import EMBLEMA from '../../assets/vitrine/nidaris-emblema.svg?raw';
 // Rolagem, em alturas de tela: abertura, um trecho por projeto e a passagem para o rodapé.
-const total = 1.3 + projetos.length * 1.4 + 1;
+const ABRE = 1, CENA = 0.6, FIM = 0.9;
+const total = ABRE + projetos.length * CENA + FIM;
 const letras = [...'FELIPE BARBOSA'];
 ---
 <Base titulo="Felipe Barbosa: sites e sistemas" miniatura="/clientes/previa.png" cor="#14180c" classe="bg-noite font-texto text-creme selection:bg-salvia selection:text-noite"
@@ -12,12 +13,12 @@ const letras = [...'FELIPE BARBOSA'];
   <a href="#contato" class="sr-only z-50 bg-creme p-3 text-noite focus:not-sr-only focus:fixed">Pular para o contato</a>
 
   <header class="topo">
-    <a href="#inicio" class="font-semibold">Felipe Barbosa</a>
+    <a href="/" class="font-semibold" aria-label="Felipe Barbosa, página inicial">Felipe Barbosa</a>
     <nav aria-label="Principal"><a href="#projetos" data-ir="0">Projetos</a><a href="#contato">Contato</a></nav>
   </header>
 
   <main>
-    <section id="inicio" class="palco" style={`--total:${total}`} data-abre={1.3 / total} data-fim={1 - 1 / total}>
+    <section id="inicio" class="palco" style={`--total:${total}`} data-abre={ABRE / total} data-fim={1 - FIM / total}>
       <div class="fixo">
         <canvas id="vidro" aria-hidden="true"></canvas>
         <div class="capa" style={`--capa:url(${projetos[0].abertura?.img ?? projetos[0].img})`}>
@@ -31,6 +32,7 @@ const letras = [...'FELIPE BARBOSA'];
         {projetos.map((p, i) => (
           <article class:list={["cena", { longo: p.nome.length > 8, comlogo: p.marcaNaFoto, curta: p.sombraCurta }]} data-cena={i} style={`--foco:${p.foco * 100}%${p.celular ? `;--larg:${100 / (p.celular[1] - p.celular[0])}%;--esq:${-100 * p.celular[0] / (p.celular[1] - p.celular[0])}%` : ''}`}>
             {p.img ? <img class="reserva" src={p.img} alt={p.alt} loading="lazy" /> : <canvas class="reserva" data-capa={p.capa} role="img" aria-label={p.alt}></canvas>}
+            {p.sujeira && <canvas class="reserva" data-sujeira width="1200" height="675" aria-hidden="true"></canvas>}
             <div class="txt">
               <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.nome}</span></span></h2>
               <div class="det"><p class="tipo">{p.tipo}</p><p>{p.texto}</p>{p.links.length > 0 && <p>{p.links.map((l) => <a class="botao" href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.rotulo}</a>)}</p>}</div>
@@ -48,6 +50,7 @@ const letras = [...'FELIPE BARBOSA'];
         {linkWhats && <a class="zap" href={linkWhats}>Chamar no WhatsApp</a>}
         <a href={linkEmail}>{contato.email}</a>
         <a href={`https://www.instagram.com/${contato.instagram}/`}>Instagram</a>
+        <a href="/">Página inicial</a>
         <span>{contato.cidade}</span>
       </div>
     </div>
@@ -101,7 +104,6 @@ const letras = [...'FELIPE BARBOSA'];
   .meios { display: grid; align-content: start; justify-items: start; gap: 0.5rem; font-size: 1.15rem; }
 
   @media (max-width: 760px) {
-    .palco { height: calc((var(--total) * 0.85 + 1) * 100vh); }
     .fala { bottom: auto; top: 5.2rem; max-width: 26ch; font-size: 1.35rem; }
     .lista { left: var(--m); width: auto; bottom: calc(14.5vw + 2.6rem); }
     .lista button { padding-block: 0.6rem; }
@@ -124,23 +126,40 @@ const letras = [...'FELIPE BARBOSA'];
   :global(.simples) .cena::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.55) 32%, transparent 70%); }
   :global(.simples) .curta::before { background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 36%); }
   :global(.simples) .txt { z-index: 2; }
+  @media (max-width: 760px) { :global(.simples) .capa::before { inset: 11.4rem 0 calc(14.5vw + 14.4rem); } }
   @media (max-width: 760px) { :global(.simples) .comlogo .reserva { inset: 12% auto auto var(--esq); width: var(--larg); max-width: none; height: auto; -webkit-mask: linear-gradient(transparent, #000 20%, #000 75%, transparent); mask: linear-gradient(transparent, #000 20%, #000 75%, transparent); } }
 </style>
 
 <script>
   import { gsap, ScrollTrigger, reduzido } from '../../scripts/vitrine/rolagem';
-  import { capaParada, continua } from '../../scripts/vitrine/capas';
+  import { criarPassos } from '../../scripts/vitrine/passos';
+  import { capaViva, continua, encher, sujeiraViva } from '../../scripts/vitrine/capas';
   import { criarVidro, type Estado } from '../../scripts/vitrine/vidro';
   import { projetos } from '../../content/vitrine/projetos';
 
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const $$ = <T extends Element>(s: string) => [...document.querySelectorAll<T>(s)];
   const topo = $('.topo');
+  /** O menu, a lista da abertura e os atalhos para o contato levam à parada de cada um. */
+  const ligar = (passos: ReturnType<typeof criarPassos>) => {
+    const leva = (s: string, i: (el: HTMLElement) => number) => $$<HTMLElement>(s).forEach((b) => b.addEventListener('click', (ev) => { ev.preventDefault(); passos.ir(i(b)); }));
+    leva('[data-ir]', (b) => Number(b.dataset.ir) + 1);
+    leva('a[href="#contato"]', () => projetos.length + 1);
+  };
   const simples = () => {
     new IntersectionObserver(([x]) => topo.classList.toggle('claro', x.isIntersecting), { rootMargin: '0px 0px -95% 0px' }).observe($('#contato'));
     document.documentElement.classList.add('simples');
-    $$<HTMLCanvasElement>('[data-capa]').forEach((c) => capaParada(c.dataset.capa!, c));
-    $$<HTMLElement>('[data-ir]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); $(`[data-cena="${b.dataset.ir}"]`).scrollIntoView(); }));
+    $$<HTMLCanvasElement>('[data-capa]').forEach((c) => capaViva(c.dataset.capa!, c, reduzido));
+    $$<HTMLCanvasElement>('[data-sujeira]').forEach((c) => sujeiraViva(c).catch(() => c.remove()));
+    // Os textos entram quando a cena aparece. Com menos movimento eles só clareiam, sem deslizar.
+    const surge = new IntersectionObserver((v) => v.forEach((x) => {
+      if (!x.isIntersecting) return;
+      surge.unobserve(x.target);
+      gsap.to(x.target.children, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.12 });
+    }), { threshold: 0.2 });
+    $$('.cena .txt').forEach((t) => { gsap.set(t.children, { autoAlpha: 0, y: reduzido ? 0 : 24 }); surge.observe(t); });
+    const partes = $$('.capa, .cena, #contato');
+    ligar(criarPassos(() => partes.map((x) => x.getBoundingClientRect().top + scrollY), () => (reduzido ? 0.5 : 0.8), 1));
   };
 
   async function iniciar() {
@@ -151,17 +170,23 @@ const letras = [...'FELIPE BARBOSA'];
       const estreito = innerWidth <= 760, fala = $<HTMLElement>('.fala');
       return estreito ? [fala.offsetTop + fala.offsetHeight + 24, y('.lista') - 24] : [64, Math.min(y('.fala'), y('.lista')) - 28];
     };
-    const vidro = reduzido ? null : await criarVidro(tela, projetos, [185 / 255, 199 / 255, 138 / 255], livre).catch(() => null);
+    const criar = () => criarVidro(tela, projetos, [185 / 255, 199 / 255, 138 / 255], livre).catch((erro) => { console.warn('Vidro não abriu:', erro); return null; });
+    let vidro = reduzido ? null : await criar();
     if (!vidro) return simples();
+    // O celular pode tomar a memória de vídeo de volta (troca de aplicativo). Quando devolve, a cena é refeita.
+    tela.addEventListener('webglcontextlost', (ev) => ev.preventDefault());
+    tela.addEventListener('webglcontextrestored', async () => { vidro = (await criar()) ?? vidro; });
 
     const e: Estado = { troca: 0, abre: 0, entra: 0, vel: 0, fim: 0, forca: 0, mx: 0.5, q: projetos.map(() => 0) };
+    const toque = !matchMedia('(hover: hover)').matches;
     let de = 0, para = 0, fila = 0, cena = -1, dentro = false, alvoX = 0.5, alvoForca = 0.55, tween: gsap.core.Tween | null = null;
 
     // Troca de imagem: se o pedido muda no meio do caminho, termina a troca e segue para o último.
     let desde = 0; // quando a capa atual apareceu
     function mostrar(i: number) {
       fila = i;
-      if (tween?.isActive() || i === para) return;
+      if (tween?.isActive()) { if (i !== para) tween.timeScale(3); return; } // já pediram outra: termina logo esta
+      if (i === para) return;
       de = para; para = i; e.troca = 0; desde = gsap.ticker.time; e.q[i] = 0;
       tween = gsap.to(e, { troca: 1, duration: 0.95, ease: 'power2.inOut', onComplete: () => { de = para; e.troca = 0; tween = null; if (fila !== para) mostrar(fila); } });
       $$('[data-ver]').forEach((b, k) => b.classList.toggle('on', k === i));
@@ -186,12 +211,14 @@ const letras = [...'FELIPE BARBOSA'];
     // Rolagem: 0 a 0.2 abre as ripas; depois um trecho por projeto; no fim vira o rodapé.
     const ABRE = Number(palco.dataset.abre), FIM = Number(palco.dataset.fim), VERDE = FIM + (1 - FIM) * 0.55, n = projetos.length;
     const trecho = (FIM - ABRE) / n;
+    let passos: ReturnType<typeof criarPassos> | undefined;
     const st = ScrollTrigger.create({
       trigger: palco, start: 'top top', end: 'bottom bottom',
       onUpdate(s) {
         const p = s.progress;
         dentro = p > ABRE * 0.8;
-        const i = Math.min(n - 1, Math.max(0, Math.floor((p - ABRE) / trecho)));
+        // Indo sozinha para uma parada, a página já mostra só a cena de lá. As do caminho não disparam.
+        const vai = passos?.destino() ?? -1, i = Math.min(n - 1, Math.max(0, vai < 0 ? Math.floor((p - ABRE) / trecho) : vai - 1));
         if (p > 0.01) mostrar(i);
         entrarCena(dentro && p < FIM + (1 - FIM) * 0.08 ? i : -1);
         topo.classList.toggle('claro', p > VERDE);
@@ -212,16 +239,17 @@ const letras = [...'FELIPE BARBOSA'];
       const ver = () => st.progress < 0.02 && mostrar(Number(b.dataset.ver));
       b.addEventListener('pointerenter', ver); b.addEventListener('focus', ver);
     });
-    $$<HTMLElement>('[data-ir]').forEach((b) => b.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      scrollTo({ top: st.start + (st.end - st.start) * (ABRE + trecho * (Number(b.dataset.ir) + 0.35)), behavior: 'smooth' });
-    }));
+    // Paradas: a abertura, cada projeto e o rodapé.
+    passos = criarPassos(
+      () => [st.start, ...projetos.map((_, i) => st.start + (st.end - st.start) * (ABRE + trecho * (i + 0.5))), $<HTMLElement>('#contato').offsetTop],
+      (a, b) => (Math.min(a, b) === 0 || Math.max(a, b) > n ? 1.25 : 0.9),
+    );
+    ligar(passos);
 
     if (matchMedia('(hover: hover)').matches) {
       addEventListener('pointermove', (ev) => { alvoX = ev.clientX / innerWidth; alvoForca = 1; }, { passive: true });
       document.documentElement.addEventListener('pointerleave', () => (alvoForca = 0.3));
     }
-    const toque = !matchMedia('(hover: hover)').matches;
 
     // Entrada
     $$('[data-ver]')[0].classList.add('on');
@@ -238,11 +266,10 @@ const letras = [...'FELIPE BARBOSA'];
       if (toque || alvoForca < 1) alvoX = 0.5 + Math.sin(t * 0.55) * 0.42;
       e.mx += (alvoX - e.mx) * 0.07; e.forca += (alvoForca - e.forca) * 0.05;
       // A animação conta o tempo desde que a capa apareceu. A que está saindo fica como estava.
-      const k = Math.min(1, Math.max(0, (t - desde - 0.35) / 5.5));
-      e.q[para] = continua(projetos[para]) ? Math.max(0, t - desde - 0.2) : 1 - (1 - k) ** 1.6;
-      if (y < palco.offsetTop + palco.offsetHeight) vidro.desenhar(e, de, para, t);
+      e.q[para] = continua(projetos[para]) ? Math.max(0, t - desde - 0.2) : encher(t - desde);
+      if (y < palco.offsetTop + palco.offsetHeight) vidro!.desenhar(e, de, para, t);
     });
-    addEventListener('resize', vidro.medir);
+    addEventListener('resize', () => vidro!.medir());
   }
   iniciar();
 </script>
