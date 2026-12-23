@@ -21,6 +21,9 @@ Felipe asked to rebuild the technical area with a new, animated look. Until he s
 - The two main covers have small looping details (`src/scripts/capas-vivas.ts`): the Nidaris bird hops sideways and turns, and the Nippon logo gets dusty and is wiped clean. They stop off screen and with reduced motion.
 - The first section says he is available for remote or on-demand projects, or an internship. This replaces the ban on the word "estágio" / "internship".
 - Áurea Den is not mentioned on the page.
+- Both portfolios live on this domain. `/` is no longer a redirect: it is the link page, with three frames, Clientes (`/clientes`), Emprego (`/tecnico`) and Estudo (not clickable until `/aprendizado` exists). `/links` redirects to `/`.
+- `/clientes` is the showcase that used to be in the `showcase-site` repository. It keeps its own look, fonts and texts; the layout and stamp rules in section 11 do not apply to it.
+- Lenis was added for the smooth scroll in `/clientes`.
 
 ---
 
@@ -32,12 +35,12 @@ One domain, with three areas and a home page:
 |---|---|---|---|
 | `/tecnico` | Technical portfolio | Recruiters and interviewers | **First version. Goes live first.** |
 | `/aprendizado` | Content from the videos, PDFs, schedules, study tracks | People who watch the videos | Later. It can start almost empty. |
-| `/clientes` | Projects and a case study for local businesses | Owners of barbershops, car detailing shops, bakeries etc. | Later. |
-| `/` | Home with three paths: "Portfólio técnico", "Quero aprender", "Quero um site" | Instagram bio link | Later. |
+| `/clientes` | Projects and a case study for local businesses | Owners of barbershops, car detailing shops, bakeries etc. | Ready (Dec 22, 2026). |
+| `/` | Home with three paths: "Portfólio técnico", "Quero aprender", "Quero um site" | Instagram bio link | Ready (Dec 22, 2026), see section 0. |
 
 Each area has its own direct link: the CV and LinkedIn point to `/tecnico`, the videos to `/aprendizado`, the marketing to `/clientes`.
 
-**While only the technical area exists:** `/` redirects (302, temporary) to `/tecnico`. There is no "coming soon" page and no empty page. The menu only shows an area once it is ready.
+There is no empty page. The menu only shows an area once it is ready.
 
 `felipebsa.github.io` stays online until the new site is published. After that, it redirects to the new address.
 
