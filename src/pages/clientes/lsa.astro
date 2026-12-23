@@ -25,7 +25,11 @@ const passos = [
   ['Instalação', 'A equipe monta, nivela e regula porta por porta.'],
 ];
 const tipos = ['Cozinha', 'Quarto', 'Closet', 'Sala', 'Escritório', 'Banheiro'];
+const LARG: Record<string, number> = {'sala': 1070, 'quarto': 1440, 'closet': 960, 'escritorio': 961, 'entrada': 1440}; // largura de cada foto
 const RIPAS = 20;
+// Celular recebe a foto de 800 de largura; tela grande, a de 1440.
+// O 45vw nos `sizes` é de propósito: sem ele, celular de tela densa baixaria a foto grande.
+const menor = (img: string, w = 1440) => `/clientes/img/lsa-${img}-800.webp 800w, /clientes/img/lsa-${img}.webp ${w}w`;
 ---
 <Base titulo="LSA móveis sob medida" cor="#1d2b63" classe="bg-white font-lsa-texto text-anil-escuro text-[17px] leading-relaxed selection:bg-laranja selection:text-anil-escuro"
   descricao="LSA móveis sob medida: cozinhas, salas, quartos e closets feitos para o seu espaço. Peça um orçamento.">
@@ -41,7 +45,7 @@ const RIPAS = 20;
 
   <main id="topo">
     <section class="heroi">
-      <img src="/clientes/img/lsa-balcao.webp" width="1440" height="1438" fetchpriority="high" alt="Balcão ripado em madeira com tampo claro, à frente de uma cozinha verde-oliva feita pela LSA" />
+      <img src="/clientes/img/lsa-balcao.webp" srcset={menor('balcao')} sizes="(max-width: 767px) 45vw, 60vw" width="1440" height="1438" fetchpriority="high" alt="Balcão ripado em madeira com tampo claro, à frente de uma cozinha verde-oliva feita pela LSA" />
       <div class="ripas" aria-hidden="true">{Array.from({ length: RIPAS }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
       <div class="painel">
         <h1>Móveis sob medida para a casa inteira</h1>
@@ -59,7 +63,7 @@ const RIPAS = 20;
           <h2 class="titulo hidden md:block">A cozinha é onde a medida mais faz falta</h2>
           {cozinhas.map((c) => (
             <figure>
-              <img src={`/clientes/img/lsa-${c.img}.webp`} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
+              <img src={`/clientes/img/lsa-${c.img}.webp`} srcset={c.w > 800 ? menor(c.img, c.w) : undefined} sizes={`(max-width: 767px) 45vw, ${Math.round(74 * c.w / c.h)}svh`} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
               <figcaption>{c.texto}</figcaption>
             </figure>
           ))}
@@ -88,14 +92,14 @@ const RIPAS = 20;
       </div>
       <div id="foto" role="tabpanel" aria-labelledby="t-0">
         <div class="quadro-foto">
-          {ambientes.map((a, i) => <img class:list={['comodo', { on: i === 0 }]} src={`/clientes/img/lsa-${a.img}.webp`} alt={a.alt} data-texto={a.texto} style={`object-position:${a.pos}`} loading="lazy" />)}
+          {ambientes.map((a, i) => <img class:list={['comodo', { on: i === 0 }]} src={`/clientes/img/lsa-${a.img}.webp`} srcset={LARG[a.img] > 800 ? menor(a.img, LARG[a.img]) : undefined} sizes="(max-width: 767px) 45vw, 58vw" alt={a.alt} data-texto={a.texto} style={`object-position:${a.pos}`} loading="lazy" />)}
         </div>
         <p id="foto-texto">{ambientes[0].texto}</p>
       </div>
     </section>
 
     <section id="processo" class="bg-anil text-gelo lg:grid lg:grid-cols-[5fr_7fr]">
-      <img src="/clientes/img/lsa-instalacao.webp" width="1440" height="1920" loading="lazy" class="h-[70svh] w-full object-cover object-[50%_40%] lg:h-full" alt="Pessoa da equipe com a camisa laranja da LSA, de costas, em uma cozinha instalada" />
+      <img src="/clientes/img/lsa-instalacao.webp" srcset={menor('instalacao')} sizes="(max-width: 767px) 45vw, (max-width: 1023px) 100vw, 42vw" width="1440" height="1920" loading="lazy" class="h-[70svh] w-full object-cover object-[50%_40%] lg:h-full" alt="Pessoa da equipe com a camisa laranja da LSA, de costas, em uma cozinha instalada" />
       <div class="px-4 py-16 sm:px-8 lg:px-14 lg:py-24">
         <h2 class="titulo max-w-[15ch]">Da medida à instalação</h2>
         <ol class="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
@@ -134,7 +138,7 @@ const RIPAS = 20;
           <p class="mt-6 text-[#cdd4ea]">Quer ver o outro lado? <a href="/clientes/lsa-sistema/" class="underline">Este pedido também aparece no sistema da marcenaria</a>, só neste navegador.</p>
         </div>
       </div>
-      <img src="/clientes/img/lsa-ripado.webp" width="1440" height="1800" loading="lazy" class="hidden h-full w-full object-cover lg:block" alt="Painel de TV com ripas de madeira sobre rack branco" />
+      <img src="/clientes/img/lsa-ripado.webp" srcset={menor('ripado')} sizes="50vw" width="1440" height="1800" loading="lazy" class="hidden h-full w-full object-cover lg:block" alt="Painel de TV com ripas de madeira sobre rack branco" />
     </section>
   </main>
   <footer class="flex flex-wrap items-end justify-between gap-8 px-4 py-12 sm:px-8">
@@ -260,29 +264,33 @@ const RIPAS = 20;
   const TOTAL = 24;
   const parado = reduzido;
   const legendas = [...document.querySelectorAll<HTMLElement>('[data-legenda]')];
-  const quadros: HTMLImageElement[] = [];
-  let ultimo = -1;
+  type Quadro = ImageBitmap | HTMLImageElement;
+  const quadros: (Quadro | undefined)[] = [];
+  let ultimo = -1, pedido = 0;
 
+  /** O quadro pronto mais perto do pedido, para quem rola antes de tudo chegar. */
+  const perto = (i: number) => {
+    for (let d = 0; d < TOTAL; d++) { const q = quadros[i - d] ?? quadros[i + d]; if (q) return q; }
+  };
   function desenhar(i: number) {
-    let k = i;
-    while (k > 0 && !quadros[k]?.complete) k--;
-    const img = quadros[k];
-    if (!img?.naturalWidth) return;
+    const img = perto(i);
+    if (!img) return;
     const L = tela.width, A = tela.height;
     // No celular o móvel precisa caber na largura; o fundo completa o resto.
-    const e = Math.max(A / img.naturalHeight, L / img.naturalWidth);
-    const caber = (L * 1.12) / img.naturalWidth;
+    const e = Math.max(A / img.height, L / img.width);
+    const caber = (L * 1.12) / img.width;
     const s = L < A ? Math.min(e, caber) : e;
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    const w = img.width * s, h = img.height * s;
     const y = (A - h) / 2;
     ctx.drawImage(img, (L - w) / 2, y, w, h);
     if (y > 0) {
       // estica a primeira e a última linha da imagem até a borda
-      ctx.drawImage(img, 0, 0, img.naturalWidth, 2, (L - w) / 2, 0, w, y + 1);
-      ctx.drawImage(img, 0, img.naturalHeight - 2, img.naturalWidth, 2, (L - w) / 2, y + h - 1, w, A - y - h + 2);
+      ctx.drawImage(img, 0, 0, img.width, 2, (L - w) / 2, 0, w, y + 1);
+      ctx.drawImage(img, 0, img.height - 2, img.width, 2, (L - w) / 2, y + h - 1, w, A - y - h + 2);
     }
   }
   function rolar() {
+    pedido = 0;
     const r = secao.getBoundingClientRect();
     const p = parado ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     const i = Math.round(Math.min(1, p / 0.85) * (TOTAL - 1));
@@ -290,25 +298,46 @@ const RIPAS = 20;
     const n = p < 0.22 ? 0 : p < 0.6 ? 1 : 2;
     legendas.forEach((l, j) => l.classList.toggle('on', j === n));
   }
+  const agendar = () => { pedido ||= requestAnimationFrame(rolar); };
   function medir() {
-    const d = Math.min(devicePixelRatio, 2);
-    tela.width = tela.clientWidth * d;
-    tela.height = tela.clientHeight * d;
+    // Os quadros têm 1280 de largura: uma tela maior que 1600 só pesa, sem ganhar nitidez.
+    const d = Math.min(devicePixelRatio, 2, Math.max(1, 1600 / tela.clientWidth));
+    const w = Math.round(tela.clientWidth * d), h = Math.round(tela.clientHeight * d);
+    if (tela.width === w && tela.height === h) return;
+    tela.width = w; tela.height = h;
     ultimo = -1;
     rolar();
   }
-  const espera = new IntersectionObserver(([e]) => {
+  /** Abre a imagem fora da linha principal, para a rolagem não travar. No celular ela já fica no tamanho usado. */
+  async function abrirQuadro(i: number) {
+    const src = `/clientes/seq/a${String(i).padStart(2, '0')}.webp`;
+    let q: Quadro;
+    try {
+      const arquivo = await (await fetch(src)).blob(), largura = Math.round(tela.width * 1.12);
+      q = await createImageBitmap(arquivo, tela.width < tela.height && largura < 1280 ? { resizeWidth: largura, resizeQuality: 'high' } : undefined);
+    } catch { // navegador sem esse recurso
+      const im = new Image(); im.src = src;
+      if (!(await im.decode().then(() => true, () => false))) return;
+      q = im;
+    }
+    quadros[i] = q;
+    ultimo = -1; agendar();
+  }
+  const espera = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return;
     espera.disconnect();
-    for (let i = 0; i < TOTAL; i++) {
-      const im = new Image();
-      im.onload = () => { ultimo = -1; rolar(); };
-      im.src = `/clientes/seq/a${String(i).padStart(2, '0')}.webp`;
-      quadros.push(im);
-    }
+    if (parado) { abrirQuadro(TOTAL - 1); return; }
+    // Primeiro um quadro a cada quatro, depois os do meio.
+    const ordem = [...Array(TOTAL).keys()].sort((a, b) => Number(a % 4 > 0) - Number(b % 4 > 0) || a - b);
+    const fila = async () => { for (let i = ordem.shift(); i !== undefined; i = ordem.shift()) await abrirQuadro(i); };
+    for (let k = 0; k < 4; k++) fila();
   }, { rootMargin: '120% 0px' });
   espera.observe(secao);
-  addEventListener('scroll', () => requestAnimationFrame(rolar), { passive: true });
+  // Só acompanha a rolagem enquanto a cena está na tela.
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) addEventListener('scroll', agendar, { passive: true }); else removeEventListener('scroll', agendar);
+    agendar();
+  }).observe(secao);
   addEventListener('resize', medir);
   medir();
 

@@ -35,7 +35,7 @@ const letras = [...'FELIPE BARBOSA'];
             {p.img ? <img class="reserva" src={p.img} alt={p.alt} loading="lazy" /> : <canvas class="reserva" data-capa={p.capa} role="img" aria-label={p.alt}></canvas>}
             {p.sujeira && <canvas class="reserva" data-sujeira width="1200" height="675" aria-hidden="true"></canvas>}
             <div class="txt">
-              <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.nome}</span></span></h2>
+              <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.logo ? <img class="logo" src={p.logo} width="1150" height="412" alt={p.nome} /> : p.nome}</span></span></h2>
               <div class="det"><p class="tipo">{p.tipo}</p><p>{p.texto}</p>{p.links.length > 0 && <p>{p.links.map((l) => <a class="botao" href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.rotulo}</a>)}</p>}</div>
             </div>
           </article>
@@ -90,6 +90,8 @@ const letras = [...'FELIPE BARBOSA'];
   .assina { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(5.5rem, 10.5vw, 11rem); line-height: 1; text-transform: none; color: #fbf1de; }
   .assina .l { display: flex; align-items: flex-end; gap: 0.16em; }
   .assina :global(svg) { width: 1.05em; height: auto; flex: none; }
+  /* logo do cliente no lugar do nome */
+  .logo { display: block; width: clamp(18rem, 38vw, 40rem); max-width: 100%; height: auto; }
   h2 .m { padding: 0.2em 0 0.14em; margin: -0.2em 0 -0.14em; }
   .det { margin-left: auto; width: min(24rem, 100%); flex: none; font-size: 1.1rem; line-height: 1.4; }
   .tipo { color: var(--color-ambar); margin-bottom: 0.5rem; }

@@ -10,9 +10,10 @@
 // abertura: opcional, outra foto só para as ripas da primeira tela. Ela vira a capa enquanto as ripas se abrem.
 // sombraCurta: opcional, escurece só atrás do texto e deixa o resto da capa com a cor cheia.
 // emblema: opcional, assina a cena com a marca do Nidaris (joão-de-barro em cima da casa) em vez do nome na letra do site.
+// logo: opcional, a marca do cliente em SVG. Entra no lugar do nome escrito (o nome continua para leitor de tela).
 // alto: opcional, que altura da capa aparece nas ripas fechadas (0 embaixo, 1 em cima).
 // ativo: false esconde o projeto do site inteiro.
-export interface Projeto { ativo: boolean; nome: string; tipo: string; img?: string; celular?: [number, number]; imgCelular?: string; capa?: 'nidaris' | 'agenda'; marcaNaFoto?: boolean; sujeira?: boolean; sombraCurta?: boolean; emblema?: boolean; alto?: number; abertura?: { img: string; celular: [number, number] }; alt: string; texto: string; foco: number; links: { rotulo: string; href: string }[] }
+export interface Projeto { ativo: boolean; nome: string; tipo: string; img?: string; celular?: [number, number]; imgCelular?: string; capa?: 'nidaris' | 'agenda'; marcaNaFoto?: boolean; sujeira?: boolean; sombraCurta?: boolean; emblema?: boolean; logo?: string; alto?: number; abertura?: { img: string; celular: [number, number] }; alt: string; texto: string; foco: number; links: { rotulo: string; href: string }[] }
 
 const todos: Projeto[] = [
   {
@@ -32,7 +33,7 @@ const todos: Projeto[] = [
     links: [{ rotulo: 'Visitar o site', href: 'https://nippon-detail.netlify.app' }],
   },
   {
-    ativo: true, nome: 'LSA', tipo: 'Site e sistema', img: '/clientes/img/lsa-cozinha.webp', imgCelular: '/clientes/img/lsa-balcao.webp', celular: [0.1, 0.95], foco: 0.45,
+    ativo: true, nome: 'LSA', tipo: 'Site e sistema', logo: '/clientes/img/lsa-logo.svg', img: '/clientes/img/lsa-cozinha.webp', imgCelular: '/clientes/img/lsa-balcao.webp', celular: [0.1, 0.95], foco: 0.45,
     alt: 'Cozinha feita pela LSA, com armários verdes e bancada ripada de madeira',
     texto: 'Marcenaria de móveis sob medida. O pedido feito no site vira orçamento, produção e entrega no sistema.',
     links: [{ rotulo: 'Abrir o site', href: '/clientes/lsa/' }, { rotulo: 'Testar o sistema', href: '/clientes/lsa-sistema/' }],
