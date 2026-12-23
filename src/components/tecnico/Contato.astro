@@ -20,7 +20,7 @@ const t = ui[lang];
     {perfil.links.map((l) => <a class="btn btn-contorno" href={l.url} target="_blank" rel="noopener">{l.rotulo} <IconeSeta /></a>)}
   </div>
   <p id="copiar-aviso" role="status"></p>
-  <p class="rodape">{perfil.nome} · {perfil.cidade}</p>
+  <p class="rodape">{perfil.nome} · {perfil.cidade} · <a href="/" class="underline">{t.paginaInicial}</a></p>
 </section>
 
 <script>
