@@ -18,3 +18,5 @@ copiar?.addEventListener("click", async () => {
     avisar(false);
   }
 });
+
+export {}; // vira módulo, para os nomes daqui não baterem com os de outros scripts
