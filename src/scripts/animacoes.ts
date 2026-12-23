@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { reduzMovimento } from "./comum";
 import { campo } from "./campo";
 import { requisicao } from "./requisicao";
+import { passaro, sujeira } from "./capas-vivas";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,9 @@ if (!reduzMovimento) {
   gsap.utils.toArray<HTMLElement>(".foto-proj").forEach((f) => {
     gsap.fromTo(f, { clipPath: "inset(8% 6% 8% 6% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "top 30%", scrub: true } });
   });
+
+  passaro();
+  sujeira();
 
   ScrollTrigger.create({ trigger: ".bancada", start: "top 70%", once: true, onEnter: () => rodar(0) });
 }

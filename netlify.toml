@@ -8,11 +8,11 @@
 [build.environment]
   NODE_VERSION = "24"
 
-# Provisório (302) até a home existir.
-# force: o Astro também gera um dist/index.html, e sem isto o Netlify serviria
+# A página de links virou a home.
+# force: o Astro também gera um dist/links/index.html, e sem isto o Netlify serviria
 # esse arquivo em vez de aplicar a regra.
 [[redirects]]
-  from = "/"
-  to = "/tecnico"
-  status = 302
+  from = "/links"
+  to = "/"
+  status = 301
   force = true
