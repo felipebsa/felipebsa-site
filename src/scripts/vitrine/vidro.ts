@@ -1,5 +1,5 @@
 // Vidro canelado: uma imagem vista por ripas verticais que refratam, abrem e trocam.
-import { andamentoSujeira, capas, continua, sujar, type Capa } from './capas';
+import { andamentoSujeira, capas, carregar, MANCHAS, continua, sujar, type Capa } from './capas';
 import type { Projeto } from '../../content/vitrine/projetos';
 
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -84,7 +84,6 @@ export async function criarVidro(tela: HTMLCanvasElement, fontes: Projeto[], cor
   const enviar = (t: WebGLTexture, o: TexImageSource) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, o); };
   /** pronta: o que está na textura (a foto ou ela já enquadrada). area: onde a foto fica dentro disso. */
   interface Foto extends Tex { im: HTMLImageElement; pronta: HTMLImageElement | HTMLCanvasElement; area: [number, number, number, number] }
-  const imagem = async (src: string) => { const im = new Image(); im.src = src; await im.decode(); return im; };
   const foto = (src: string) => new Promise<Foto>((ok, erro) => {
     const im = new Image();
     im.onload = () => ok({ t: textura(), w: 1, h: 1, im, pronta: im, area: [0, 0, im.naturalWidth, im.naturalHeight] });
@@ -107,7 +106,7 @@ export async function criarVidro(tela: HTMLCanvasElement, fontes: Projeto[], cor
     constructor(public p: Projeto) { this.continua = continua(p); }
     async abrir() {
       if (!this.p.capa) { this.foto = await foto((tela.clientWidth < tela.clientHeight && this.p.imgCelular) || this.p.img!); if (this.p.abertura) this.abertura = await foto(this.p.abertura.img);
-        if (this.p.sujeira) { this.manchas = await Promise.all(['/clientes/img/nippon-poeira.webp', '/clientes/img/nippon-respingos.webp'].map(imagem)); this.tela = document.createElement('canvas'); this.rasc = document.createElement('canvas'); this.tex = { t: textura(), w: 1, h: 1 }; }
+        if (this.p.sujeira) { this.manchas = await Promise.all(MANCHAS.map(carregar)); this.tela = document.createElement('canvas'); this.rasc = document.createElement('canvas'); this.tex = { t: textura(), w: 1, h: 1 }; }
         return this; }
       this.capa = capas[this.p.capa](); await this.capa.pronta; this.tela = document.createElement('canvas'); this.tex = { t: textura(), w: 1, h: 1 };
       return this;
@@ -125,15 +124,19 @@ export async function criarVidro(tela: HTMLCanvasElement, fontes: Projeto[], cor
     ver(q: number, textos: number): Tex {
       if (this.manchas) return this.suja(andamentoSujeira(q));
       if (!this.tex || !this.tela || !this.capa) return this.foto!;
-      if (Math.abs(q - this.ultimo) > (this.continua ? 0.015 : 0.0004) || Math.abs(textos - this.textos) > 0.01) { this.textos = textos; this.capa.pintar(this.tela.getContext('2d', { alpha: false })!, this.tela.width, this.tela.height, q, textos); enviar(this.tex.t, this.tela); this.tex.w = this.tela.width; this.tex.h = this.tela.height; this.ultimo = q; }
+      if (Math.abs(q - this.ultimo) > (this.continua ? (tela.clientWidth > 760 ? 0.015 : 0.03) : 0.0004) || Math.abs(textos - this.textos) > 0.01) { this.textos = textos; this.capa.pintar(this.tela.getContext('2d', { alpha: false })!, this.tela.width, this.tela.height, q, textos); enviar(this.tex.t, this.tela); this.tex.w = this.tela.width; this.tex.h = this.tela.height; this.ultimo = q; }
       return this.tex;
     }
   }
   const cenas = await Promise.all(fontes.map((f) => new Cena(f).abrir()));
   gl.uniform1i(L.uA, 0); gl.uniform1i(L.uB, 1); gl.uniform3f(L.uCor, ...cor);
 
+  let medida = '';
   const medir = () => {
     const d = Math.min(devicePixelRatio, 1.75), w = tela.clientWidth, h = tela.clientHeight, largo = w > 760;
+    // No celular a barra de endereço dispara `resize` a cada subida e descida, sem mudar o tamanho da cena.
+    if (medida === `${w} ${h} ${d}`) return;
+    medida = `${w} ${h} ${d}`;
     tela.width = Math.round(w * d); tela.height = Math.round(h * d);
     // limite de tamanho das cenas: acima disso só pesa, ainda mais no celular
     const r = Math.min(1, (largo ? 1600 : 1250) / Math.max(tela.width, tela.height));

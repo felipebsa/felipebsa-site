@@ -215,7 +215,8 @@ const RIPAS = 20;
 </style>
 
 <script>
-  import { gsap, reduzido } from '../../scripts/vitrine/rolagem';
+  import { gsap, reduzido, suavizar } from '../../scripts/vitrine/rolagem';
+  suavizar();
 
   // Cozinhas: em tela larga a rolagem puxa a fita para o lado.
   const trilho = document.querySelector<HTMLElement>('.trilho')!, fita = trilho.querySelector<HTMLElement>('.fita')!;

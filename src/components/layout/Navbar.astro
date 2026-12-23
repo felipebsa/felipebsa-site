@@ -18,6 +18,7 @@ const t = ui[lang];
 <header>
   <nav id="navbar" class="navbar" aria-label={t.navegacao}>
     <ul class="hidden items-center gap-0.5 md:flex">
+      <li><a href="/" class="nav-link !font-semibold !text-ink" aria-label={t.paginaInicialDe}>Felipe Barbosa</a></li>
       {itens.map((item) => <li><a href={`#${item.id}`} data-nav={item.id} class="nav-link">{item.rotulo}</a></li>)}
     </ul>
     <div class="flex items-center gap-2">
@@ -35,7 +36,8 @@ const t = ui[lang];
     </div>
     <div id="menu-celular" class="menu-celular md:hidden">
       <ul>
-        {itens.map((item, i) => <li style={`--i:${i}`}><a href={`#${item.id}`} data-nav={item.id} class="nav-link menu-link">{item.rotulo}</a></li>)}
+        <li style="--i:0"><a href="/" class="nav-link menu-link">{t.paginaInicial}</a></li>
+        {itens.map((item, i) => <li style={`--i:${i + 1}`}><a href={`#${item.id}`} data-nav={item.id} class="nav-link menu-link">{item.rotulo}</a></li>)}
       </ul>
     </div>
   </nav>
