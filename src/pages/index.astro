@@ -69,6 +69,15 @@ const quadros = [
   #estudo .ripa::after { background: linear-gradient(90deg, rgb(242 238 227 / 0.07), rgb(242 238 227 / 0) 30%, rgb(20 24 12 / 0.55)); }
   #estudo { color: #a3ab86; }
 
+  /* Celular e tablet: a foto é uma só, parada, com as linhas do vidro por cima.
+     Uma cópia da foto em cada ripa, redesenhada sem parar, pesa demais no celular (a imagem piscava).
+     A mesma condição está no script, em `semOnda`. */
+  @media (hover: none), (max-width: 699px) {
+    .foto { display: none; }
+    .ripa { animation: none; }
+    a.quadro .vidro { background: var(--img) 50% 55% / cover; }
+  }
+
   a.quadro:focus-visible { outline: 3px solid var(--color-ambar); outline-offset: 3px; }
   a.quadro .txt > span { justify-self: start; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-porta); padding-bottom: 0.1rem; }
   a.quadro.aberto .txt > span { background-size: 100% 1px; }
@@ -102,10 +111,12 @@ const quadros = [
 
 <script>
   // Refração: uma onda lenta passa pelas ripas. Ao apontar ou tocar, elas se alinham e a imagem fica inteira.
+  // Sem mouse ou em tela estreita a foto é uma só (veja o CSS) e a onda nem roda.
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const semOnda = matchMedia('(hover: none), (max-width: 699px)');
   const quadros = [...document.querySelectorAll<HTMLElement>('a.quadro')].map((el) => {
     const q = { el, fotos: [...el.querySelectorAll<HTMLElement>('.foto')], forca: 1, alvo: 1, largura: el.offsetWidth, onda: Number(el.dataset.onda) };
-    const abrir = (sim: boolean) => { q.alvo = sim ? 0 : 1; el.classList.toggle('aberto', sim); if (parado) desenhar(0); };
+    const abrir = (sim: boolean) => { q.alvo = sim ? 0 : 1; el.classList.toggle('aberto', sim); if (parado && !semOnda.matches) desenhar(0); };
     el.addEventListener('pointerenter', () => abrir(true));
     el.addEventListener('pointerleave', () => abrir(false));
     el.addEventListener('focus', () => el.matches(':focus-visible') && abrir(true));
@@ -120,8 +131,10 @@ const quadros = [
       const a = q.largura * q.onda * q.forca;
       q.fotos.forEach((f, i) => f.style.setProperty('--d', `${(Math.sin(t / 1700 + i * 0.75) * a).toFixed(2)}px`));
     }
-    if (!parado) requestAnimationFrame(desenhar);
+    if (!parado && !semOnda.matches) requestAnimationFrame(desenhar);
   }
   addEventListener('resize', () => quadros.forEach((q) => (q.largura = q.el.offsetWidth)));
-  requestAnimationFrame(desenhar);
+  if (!semOnda.matches) requestAnimationFrame(desenhar);
+  // Janela que passou de estreita para larga: a onda começa.
+  semOnda.addEventListener('change', () => { if (!semOnda.matches) requestAnimationFrame(desenhar); });
 </script>
