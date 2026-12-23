@@ -35,7 +35,7 @@ const letras = [...'FELIPE BARBOSA'];
             {p.img ? <img class="reserva" src={p.img} alt={p.alt} loading="lazy" /> : <canvas class="reserva" data-capa={p.capa} role="img" aria-label={p.alt}></canvas>}
             {p.sujeira && <canvas class="reserva" data-sujeira width="1200" height="675" aria-hidden="true"></canvas>}
             <div class="txt">
-              <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.logo ? <img class="logo" src={p.logo} width="1150" height="412" alt={p.nome} /> : p.nome}</span></span></h2>
+              <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.logo ? <img class="logo" src={p.logo} width="425" height="150" alt={p.nome} /> : p.nome}</span></span></h2>
               <div class="det"><p class="tipo">{p.tipo}</p><p>{p.texto}</p>{p.links.length > 0 && <p>{p.links.map((l) => <a class="botao" href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.rotulo}</a>)}</p>}</div>
             </div>
           </article>
