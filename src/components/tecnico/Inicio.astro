@@ -1,8 +1,7 @@
 ---
-/** Início: nome, disponibilidade, frase e botões. */
-import IconeCurriculo from "../ui/IconeCurriculo.astro";
+/** Início: nome, disponibilidade e frase. */
 import perfil from "../../content/perfil.json";
-import { arquivoCV, ui, type Lang } from "../../i18n/ui";
+import { ui, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,15 +18,8 @@ const palavras = perfil.nome.split(" ");
       </span>
     ))}
   </h1>
-  <div class="hero-pe">
-    <div>
-      <p class="disponivel">{t.disponivel}</p>
-      <p class="frase">{t.inicioFrase}</p>
-    </div>
-    <div class="botoes">
-      <a href={arquivoCV[lang]} data-abrir-cv class="btn btn-cv"><IconeCurriculo />{t.curriculo}</a>
-      <a href="#projetos" class="btn btn-contorno">{t.verProjetos}</a>
-      <a href="#contato" class="btn btn-contorno">{t.falarComigo}</a>
-    </div>
+  <div>
+    <p class="disponivel">{t.disponivel}</p>
+    <p class="frase">{t.inicioFrase}</p>
   </div>
 </section>

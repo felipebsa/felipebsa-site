@@ -74,7 +74,7 @@ Início and Sobre have a **plain background, no cards** (the "infinity pool" fee
 
 - Name: Felipe Barbosa.
 - First line (the one on the site, approved on Dec 7, 2026): "Dev back-end em Python, de Jundiaí. Faço sistemas com FastAPI e PostgreSQL, e um deles roda numa estética automotiva de verdade." It only talks about what he does today.
-- Buttons: **Currículo** (main, with the download icon), Ver projetos (secondary), Falar comigo (secondary, goes to `#contato`). Falar comigo came back on Dec 7, 2026; Felipe still wants to talk about it later.
+- No buttons (removed on Dec 23, 2026): Currículo, Projetos and Contato are already in the navbar.
 - **The mascot lies on top of the name** (see section 8).
 - No highlighter effect on any line.
 - Do not repeat the `{ backend developer }` badge or the "Olá, eu sou" from the current site.
@@ -253,7 +253,6 @@ If time gets tight, **animation and 3D go first**.
 
 ## 13. Open decisions
 
-- **Falar comigo button**: it came back, but Felipe wants to talk about it.
 - **Trajetória and Conquistas animations**: they stay; Felipe will review them.
 - WhatsApp number for `/clientes`: decide before that area.
 
