@@ -59,7 +59,7 @@
       "PostgreSQL",
       "Docker"
     ],
-    "repositorio": "https://github.com/felipebsa/LocTis",
+    "repositorio": "https://github.com/felipebsa/Nidaris",
     "imagem": "../assets/img/projetos/nidaris.webp",
     "en": {
       "carimbo": "MVP ready, deployment in progress",
