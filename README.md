@@ -1,6 +1,8 @@
-# Felipe Barbosa's website [site](https://felipebsa.com.br/)
+# Felipe Barbosa's website
 
-Personal website built with [Astro](https://docs.astro.build/) and Tailwind CSS 4. Content and design decisions are in [`docs/briefing.md`](docs/briefing.md).
+[Português](README.pt-BR.md)
+
+Personal website, live at [felipebsa.com.br](https://felipebsa.com.br/). Built with [Astro](https://docs.astro.build/) and Tailwind CSS 4. Content and design decisions are in [`docs/briefing.md`](docs/briefing.md) (in Portuguese).
 
 ## Pages
 
