@@ -32,7 +32,7 @@ const itens = [...Astro.props.itens].sort((a, b) => a.data.ordem - b.data.ordem)
   {itens.map(({ data: item }) => {
     const Icone = icones[item.icone];
     return (
-      <li class="traj-item">
+      <li class="traj-item" data-revelar="subir">
         {Icone && <Icone />}
         <div>
           {item.data && <p class="data-item">{item.data}</p>}

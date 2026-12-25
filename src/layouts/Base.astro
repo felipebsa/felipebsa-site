@@ -41,6 +41,14 @@ const { titulo, descricao } = Astro.props;
         var t = localStorage.getItem("tema");
         if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
+      // Com movimento liberado, os lambe-lambes começam escondidos para serem "colados"
+      // (src/scripts/colar-lambes.ts). Tem que ser aqui, antes de a página aparecer, senão piscam.
+      // Segurança: se aquele script não carregar em 5 s, mostra os cartazes parados.
+      var d = document.documentElement;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("com-movimento");
+        setTimeout(function () { if (!d.dataset.lambes) d.classList.remove("com-movimento"); }, 5000);
+      }
     </script>
   </head>
   <body class="min-h-screen">
@@ -51,5 +59,9 @@ const { titulo, descricao } = Astro.props;
       <slot />
     </div>
     <slot name="fora" />
+    <script>
+      // Entrada dos itens ao rolar (qualquer elemento com data-revelar). Fica aqui porque vale para todas as áreas.
+      import "../scripts/revelar";
+    </script>
   </body>
 </html>

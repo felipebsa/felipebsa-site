@@ -6,7 +6,7 @@
   /* Tijolos de grafite */
   --tijolo-traco: var(--ink);
   --tijolo-opacidade: 0.15;
-  /* Mascote (espaço reservado): tamanho e deslocamento em relação ao nome */
+  /* Mascote: tamanho e deslocamento em relação ao nome */
   --mascote-largura: clamp(130px, 17vw, 250px);
   --mascote-x: 0px;             /* + move para a direita */
   --mascote-y: 0.26em;          /* altura da "borda" onde ele deita (em em do nome): 0.26em ≈ topo das letras minúsculas */
@@ -63,12 +63,32 @@
   .data-item { font-size: .78rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 }
 
-/* Entrada suave das seções ao rolar (só CSS; sem suporte, aparece direto) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .revelar { animation: revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    @keyframes revelar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* ---------- Entrada ao rolar ----------
+   O script src/scripts/revelar.ts põe .a-revelar (escondido) em quem está abaixo da tela
+   e tira quando o item aparece; a transição abaixo faz o caminho de volta.
+   Usa as propriedades soltas `translate`, `rotate` e `scale` em vez de `transform`:
+   elas se somam ao transform, então o hover dos cartazes (que usa transform) continua livre.
+   --atraso vem do script, para a cascata. Curva: sai rápido e assenta devagar (ease-out forte). */
+@layer components {
+  :root { --revelar-curva: cubic-bezier(.23, 1, .32, 1); }
+
+  [data-revelar] {
+    transition:
+      opacity .45s ease-out var(--atraso, 0ms),
+      translate .7s var(--revelar-curva) var(--atraso, 0ms);
   }
+  [data-revelar="subir"].a-revelar { opacity: 0; translate: 0 1.25rem; }
+
+  /* Título que sobe de dentro de uma fenda: o recorte encolhe na mesma medida em que o texto sobe,
+     então a borda de baixo do recorte fica parada no lugar do título. O -.3em deixa sobrar espaço
+     para acentos e para a perna do "g" (os títulos grandes têm entrelinha apertada). */
+  [data-revelar="titulo"] {
+    clip-path: inset(-.3em);
+    transition:
+      clip-path .8s var(--revelar-curva) var(--atraso, 0ms),
+      translate .8s var(--revelar-curva) var(--atraso, 0ms);
+  }
+  [data-revelar="titulo"].a-revelar { clip-path: inset(-.3em -.3em 100% -.3em); translate: 0 100%; }
 }
 /* prefers-reduced-motion desliga tudo */
 @media (prefers-reduced-motion: reduce) {
