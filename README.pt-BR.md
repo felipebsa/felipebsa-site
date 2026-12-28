@@ -11,8 +11,6 @@ Site pessoal, no ar em [felipebsa.com.br](https://felipebsa.com.br/). Feito com 
 | `/` | Início com os caminhos (também é o link da bio do Instagram) | `src/pages/index.astro` |
 | `/tecnico`, `/en/tecnico` | Portfólio técnico | `src/components/tecnico/`, `src/content/` |
 | `/clientes` | Vitrine para clientes | `src/pages/clientes/`, `src/content/vitrine/` |
-| `/clientes/lsa`, `/clientes/lsa-sistema` | Site da marcenaria e demo do sistema | `src/pages/clientes/` |
-| `/clientes/barbearia/index.html` | Demo do agendamento de barbearia | `public/clientes/barbearia/` |
 
 O início e a página `/clientes` usam `src/layouts/BaseVitrine.astro` e `src/styles/vitrine.css`. O portfólio técnico usa `src/layouts/Base.astro` e `src/styles/global.css`.
 

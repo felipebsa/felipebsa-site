@@ -7,12 +7,12 @@ import { contato } from '../content/vitrine/contato';
 // onda: força da ondulação das ripas. Na foto de rosto ela é bem fraca, para não deformar.
 const quadros = [
   { id: 'clientes', nome: 'Clientes', texto: 'Sites e sistemas para a sua empresa', href: '/clientes/', img: '/clientes/img/home-felipe.webp', ripas: 14, onda: 0.006 },
-  { id: 'emprego', nome: 'Emprego', texto: 'Projetos, código e experiência', href: '/tecnico/', img: '/clientes/img/links-codigo.webp', ripas: 10, onda: 0.055 },
+  { id: 'tecnico', nome: 'Técnico', texto: 'Projetos, código e experiência', href: '/tecnico/', img: '/clientes/img/links-codigo.webp', ripas: 10, onda: 0.055 },
   { id: 'estudo', nome: 'Estudo', texto: 'Em breve', href: '', img: '', ripas: 10, onda: 0 },
 ];
 ---
 <Base titulo="Felipe Barbosa" miniatura="/clientes/previa.png" cor="#14180c" classe="bg-noite font-texto text-creme selection:bg-salvia selection:text-noite"
-  descricao="Clientes, emprego e estudo: escolha por onde entrar.">
+  descricao="Clientes, técnico e estudo: escolha por onde entrar.">
   <main>
     <header>
       <h1>{contato.nome}</h1>
@@ -44,7 +44,7 @@ const quadros = [
   nav { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(13rem, 1fr) auto; gap: 0.6rem; }
   .quadro { position: relative; display: flex; align-items: flex-end; overflow: hidden; aspect-ratio: 1; background: var(--color-mata); color: var(--color-creme); }
   #clientes { grid-column: 1 / -1; aspect-ratio: auto; }
-  #emprego { background: var(--color-salvia); color: var(--color-noite); }
+  #tecnico { background: var(--color-salvia); color: var(--color-noite); }
   .txt { position: relative; width: 100%; padding: 0.9rem; display: grid; gap: 0.45rem; font-size: 1rem; line-height: 1.25; }
   strong { font-family: var(--font-marca); font-weight: 800; font-size: clamp(2.4rem, 12.2vw, 5rem); line-height: 0.78; letter-spacing: -0.015em; text-transform: uppercase; }
   #clientes strong { font-size: clamp(5rem, 25vw, 8rem); }
@@ -61,10 +61,10 @@ const quadros = [
   /* Foto do Felipe: rosto alto no quadro, acima da palavra, e ripas mais leves */
   #clientes .foto::before { inset: -1%; background-position: 50% 55%; }
   #clientes .ripa::after { opacity: 0.45; }
-  #emprego .ripa::after { opacity: 0.55; }
-  #clientes .vidro::after, #emprego .vidro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 24 12 / 0.92) 4%, rgb(20 24 12 / 0.6) 34%, rgb(20 24 12 / 0) 68%); }
+  #tecnico .ripa::after { opacity: 0.55; }
+  #clientes .vidro::after, #tecnico .vidro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 24 12 / 0.92) 4%, rgb(20 24 12 / 0.6) 34%, rgb(20 24 12 / 0) 68%); }
   #clientes .vidro::after { background: linear-gradient(0deg, rgb(20 24 12 / 0.94) 6%, rgb(20 24 12 / 0.72) 26%, rgb(20 24 12 / 0) 46%); }
-  #emprego .vidro::after { background: linear-gradient(0deg, var(--color-salvia) 34%, rgb(185 199 138 / 0) 78%); }
+  #tecnico .vidro::after { background: linear-gradient(0deg, var(--color-salvia) 34%, rgb(185 199 138 / 0) 78%); }
   #estudo .foto { display: none; }
   #estudo .ripa::after { background: linear-gradient(90deg, rgb(242 238 227 / 0.07), rgb(242 238 227 / 0) 30%, rgb(20 24 12 / 0.55)); }
   #estudo { color: #a3ab86; }

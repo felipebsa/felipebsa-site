@@ -20,29 +20,28 @@ const todos: Projeto[] = [
     abertura: { img: '/clientes/img/nidaris-abertura.webp', celular: [0, 1] }, // só para quem abre sem animação
     alt: 'Rua de casas coloridas do Nidaris, com placas de alugado, vago e perto de vencer, e um joão-de-barro voando por cima',
     texto: 'Imóveis, contratos e finanças de quem vive de aluguel. Cada casa mostra se está alugada, vaga ou perto de vencer.',
-    // Sem botão até o Nidaris estar no ar. Aí: { rotulo: 'Abrir o sistema', href: 'https://...' }
-    // O código está em https://github.com/felipebsa/LocTis (nome antigo do projeto)
-    links: [],
+    links: [{ rotulo: 'Visitar o site', href: 'https://nidaris.felipebsa.com.br' }, { rotulo: 'Abrir o sistema', href: 'https://app-nidaris.felipebsa.com.br' }],
   },
   {
     ativo: true, nome: 'Nippon Detail', tipo: 'Site e sistema', img: '/clientes/img/nippon-marca.webp', celular: [0.24, 0.76], marcaNaFoto: true, sujeira: true, sombraCurta: true, foco: 0.5,
     abertura: { img: '/clientes/img/nippon-eclipse.webp', celular: [0.12, 0.72] },
     alt: 'Logo da Nippon Detail sobre a fachada da loja, com um carro vermelho na frente',
     texto: 'Estética automotiva em Várzea Paulista. O pedido chega pelo site e a loja controla agenda, estoque e caixa.',
+    // O endereço do Railway (nippon-detail-production) é só a API. O site que a pessoa abre é este.
     links: [{ rotulo: 'Visitar o site', href: 'https://nippon-detail.netlify.app' }],
   },
   {
     ativo: true, nome: 'LSA', tipo: 'Site e sistema', img: '/clientes/img/lsa-cozinha.webp', imgCelular: '/clientes/img/lsa-balcao.webp', celular: [0.1, 0.95], foco: 0.45,
     alt: 'Cozinha feita pela LSA, com armários verdes e bancada ripada de madeira',
     texto: 'Marcenaria de móveis sob medida. O pedido feito no site vira orçamento, produção e entrega no sistema.',
-    links: [{ rotulo: 'Abrir o site', href: '/clientes/lsa/' }, { rotulo: 'Testar o sistema', href: '/clientes/lsa-sistema/' }],
+    links: [{ rotulo: 'Abrir o site', href: 'https://woodshop.felipebsa.com.br' }, { rotulo: 'Testar o sistema', href: 'https://woodshop.felipebsa.com.br/sistema.html' }],
   },
   {
-    // O site e o painel ficam em public/clientes/barbearia. Rodam sozinhos, sem servidor.
     ativo: true, nome: 'Quinta Navalha', tipo: 'Site e agenda para barbearia', capa: 'agenda', foco: 0.5,
     alt: 'Agenda da semana de uma barbearia, com os horários sendo reservados e pagos',
     texto: 'O cliente escolhe o horário da semana e paga no Pix. O dono abre, fecha e remarca tudo no painel.',
-    links: [{ rotulo: 'Abrir o site', href: '/clientes/barbearia/index.html' }, { rotulo: 'Testar o painel', href: '/clientes/barbearia/painel.html' }],
+    // O painel (/painel/) pede a senha do dono. Só ganha botão se houver um acesso de demonstração.
+    links: [{ rotulo: 'Abrir o site', href: 'https://barbearia-production-c437e2b9.up.railway.app' }],
   },
 ];
 

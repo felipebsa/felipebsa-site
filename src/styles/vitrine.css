@@ -3,8 +3,6 @@
 @theme {
   --font-marca: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
   --font-texto: 'Host Grotesk', system-ui, sans-serif;
-  --font-lsa: 'Funnel Display', system-ui, sans-serif;
-  --font-lsa-texto: 'Funnel Sans', system-ui, sans-serif;
 
   /* Paleta do Felipe */
   --color-noite: #14180c;
@@ -14,12 +12,6 @@
   --color-creme: #f2eee3;
   --color-ambar: #e8c16e;
   --color-pessego: #e89a72;
-
-  /* LSA: azul e laranja do logo */
-  --color-anil: #1d2b63;
-  --color-anil-escuro: #101838;
-  --color-laranja: #f0812a;
-  --color-gelo: #eff1f7;
 
   --ease-porta: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -37,6 +29,3 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
-
-/* Largura de cada ripa na troca de fotos da LSA */
-@property --r { syntax: '<percentage>'; inherits: false; initial-value: 10%; }

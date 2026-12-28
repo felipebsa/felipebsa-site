@@ -11,8 +11,6 @@ Personal website, live at [felipebsa.com.br](https://felipebsa.com.br/). Built w
 | `/` | Home with the paths (also the Instagram bio link) | `src/pages/index.astro` |
 | `/tecnico`, `/en/tecnico` | Technical portfolio | `src/components/tecnico/`, `src/content/` |
 | `/clientes` | Client showcase | `src/pages/clientes/`, `src/content/vitrine/` |
-| `/clientes/lsa`, `/clientes/lsa-sistema` | Woodshop site and system demo | `src/pages/clientes/` |
-| `/clientes/barbearia/index.html` | Barbershop booking demo | `public/clientes/barbearia/` |
 
 The home and `/clientes` share `src/layouts/BaseVitrine.astro` and `src/styles/vitrine.css`. The technical portfolio uses `src/layouts/Base.astro` and `src/styles/global.css`.
 

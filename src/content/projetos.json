@@ -52,17 +52,18 @@
     "id": "nidaris",
     "ordem": 1,
     "nome": "Nidaris",
-    "carimbo": "MVP pronto, deploy em andamento",
+    "carimbo": "No ar",
     "descricao": "SaaS multi-tenant para locadores: imóveis, contratos, clientes e controle financeiro, em espaços isolados por locador.",
     "stacks": [
       "FastAPI",
       "PostgreSQL",
       "Docker"
     ],
+    "site": "https://nidaris.felipebsa.com.br",
     "repositorio": "https://github.com/felipebsa/Nidaris",
     "imagem": "../assets/img/projetos/nidaris.webp",
     "en": {
-      "carimbo": "MVP ready, deployment in progress",
+      "carimbo": "Live",
       "descricao": "Multi-tenant SaaS for landlords: properties, contracts, clients and financial control, in separate spaces for each landlord.",
       "decisoes": [
         [
@@ -98,7 +99,7 @@
   },
   {
     "id": "cvvj",
-    "ordem": 3,
+    "ordem": 5,
     "nome": "CVVJ",
     "descricao": "Organiza uma coleção de veículos antigos: cadastro, histórico de serviços, upload de imagens e controle de status.",
     "stacks": [
@@ -114,7 +115,7 @@
   },
   {
     "id": "contractsys",
-    "ordem": 4,
+    "ordem": 6,
     "nome": "Contractsys",
     "descricao": "Gestão de contratos de locação, com login e upload de documentos.",
     "stacks": [
@@ -126,6 +127,38 @@
     "imagem": "../assets/img/projetos/contractsys.webp",
     "en": {
       "descricao": "Rental contract management, with login and document upload."
+    }
+  },
+  {
+    "id": "democrapsulas",
+    "ordem": 3,
+    "nome": "Democrápsulas",
+    "descricao": "Cápsulas do tempo coletivas: cada pessoa guarda uma mensagem numa lâmpada, que só abre na data marcada. Trabalho em dupla na ETEC; fiz o servidor.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "site": "https://democrapsulas.felipebsa.com.br",
+    "repositorio": "https://github.com/etecvav26-1C2-03/democrapsulas",
+    "en": {
+      "descricao": "Collective time capsules: each person locks a message in a lamp that only opens on its set date. Two-person project at ETEC; I built the server."
+    }
+  },
+  {
+    "id": "aurea-den",
+    "ordem": 4,
+    "nome": "Áurea Den",
+    "descricao": "Catálogo de filmes com contas, busca, filtros e painel de administração. Trabalho em equipe na ETEC; liderei o projeto e fiz o back-end e o JavaScript.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "JavaScript"
+    ],
+    "site": "https://aureaden.felipebsa.com.br",
+    "repositorio": "https://github.com/etecvav26-1C2-03/aurea-den",
+    "en": {
+      "descricao": "Movie catalog with accounts, search, filters and an admin panel. Team project at ETEC; I led it and built the back end and the JavaScript."
     }
   }
 ]
