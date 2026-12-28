@@ -128,7 +128,7 @@ Repositories (list order): Backend-Learning, architecture-studies, sql-study, lo
 
 ### 4.5 Contato
 
-- Email: felipessantosbsa@gmail.com (`mailto:` link and a "Copiar e-mail" button).
+- Email: felipebsa.dev@gmail.com (`mailto:` link and a "Copiar e-mail" button).
 - GitHub: https://github.com/felipebsa
 - LinkedIn: https://www.linkedin.com/in/felipebsa
 - Instagram: https://www.instagram.com/felipe__bsa/

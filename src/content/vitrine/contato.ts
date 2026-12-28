@@ -4,7 +4,7 @@ export const contato = {
   cidade: 'Jundiaí, SP',
   // Só números, com 55 e DDD. Ex.: '5511900000000'. Vazio = o botão não aparece.
   whatsapp: '5511930683838',
-  email: 'felipessantosbsa@gmail.com',
+  email: 'felipebsa.dev@gmail.com',
   instagram: 'felipe__bsa',
 };
 
