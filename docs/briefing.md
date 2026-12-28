@@ -22,7 +22,7 @@ Felipe asked to rebuild the technical area with a new, animated look. Until he s
 - The first section says he is available for remote or on-demand projects, or an internship. This replaces the ban on the word "estágio" / "internship".
 - Dec 28, 2026: Nidaris is live. Democrápsulas and Áurea Den are listed under "Outros sistemas" as ETEC team projects, each with Felipe's role.
 - Dec 28, 2026: the demo pages hosted here (`/clientes/lsa`, `/clientes/lsa-sistema`, `/clientes/barbearia`) were removed. The projects have their own addresses, and `netlify.toml` redirects the old ones.
-- Both portfolios live on this domain. `/` is no longer a redirect: it is the link page, with three frames, Clientes (`/clientes`), Emprego (`/tecnico`) and Estudo (not clickable until `/aprendizado` exists). `/links` redirects to `/`.
+- Both portfolios live on this domain. `/` is no longer a redirect: it is the link page, with three frames, Clientes (`/clientes`), Técnico (`/tecnico`) and Estudo (not clickable until `/aprendizado` exists). `/links` redirects to `/`.
 - `/clientes` is the showcase that used to be in the `showcase-site` repository. It keeps its own look, fonts and texts; the layout and stamp rules in section 11 do not apply to it.
 - `/clientes` keeps the free, smooth scroll (Lenis) with a mouse. On touch screens it moves one scene per gesture (`src/scripts/vitrine/passos.ts`): a small swipe finishes the scene by itself. With reduced motion the covers still move, in a calm version.
 - Every area links back to `/`: the name in the top menu and "Página inicial" at the bottom.
