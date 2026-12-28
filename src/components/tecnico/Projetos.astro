@@ -55,7 +55,7 @@ const outros = projetos.filter((p) => !p.decisoes);
   <h3 class="subtitulo">{t.outrosSistemas}</h3>
   <ul class="linhas">
     {outros.map((p) => (
-      <li data-revelar="subir"><a href={p.repositorio} target="_blank" rel="noopener"><b>{p.nome}<IconeSeta /></b><span>{p.descricao}</span><em>{p.stacks.join(" · ")}</em></a></li>
+      <li data-revelar="subir"><a href={p.site ?? p.repositorio} target="_blank" rel="noopener"><b>{p.nome}<IconeSeta /></b><span>{p.descricao}</span><em>{p.stacks.join(" · ")}</em></a></li>
     ))}
   </ul>
 </section>

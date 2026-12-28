@@ -16,3 +16,25 @@
   to = "/"
   status = 301
   force = true
+
+# As demonstrações saíram daqui: cada projeto tem o próprio endereço.
+# As regras ficam para quem ainda tem o link antigo (currículos já enviados, por exemplo).
+[[redirects]]
+  from = "/clientes/lsa"
+  to = "https://woodshop.felipebsa.com.br/"
+  status = 301
+
+[[redirects]]
+  from = "/clientes/lsa-sistema"
+  to = "https://woodshop.felipebsa.com.br/sistema.html"
+  status = 301
+
+[[redirects]]
+  from = "/clientes/barbearia/painel.html"
+  to = "https://barbearia-production-c437e2b9.up.railway.app/painel/"
+  status = 301
+
+[[redirects]]
+  from = "/clientes/barbearia/*"
+  to = "https://barbearia-production-c437e2b9.up.railway.app/"
+  status = 301
