@@ -72,7 +72,7 @@
           "Every query is filtered by the authenticated owner, including references between records."
         ],
         [
-          "247 tests",
+          "258 tests",
           "Automated tests cover authentication, CRUD, pagination and cross-account access."
         ],
         [
@@ -88,7 +88,7 @@
         "Toda consulta é filtrada pelo dono autenticado, inclusive nas referências entre registros."
       ],
       [
-        "247 testes",
+        "258 testes",
         "Testes automatizados cobrem autenticação, CRUD, paginação e acesso entre contas."
       ],
       [
