@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "felipebsa-site",
   "compatibility_date": "2026-12-17",
+  // Vazio de propósito: sem este bloco o Cloudflare não gera a prévia de cada branch.
+  "previews": {},
   // Só arquivos prontos: o Cloudflare entrega a pasta que o Astro gera.
   "assets": {
     "directory": "./dist",
