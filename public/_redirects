@@ -1,0 +1,15 @@
+# Redirecionamentos no Cloudflare. No Netlify, quem manda é o netlify.toml.
+
+# A página de links virou a home.
+/links / 301
+/links/ / 301
+
+# As demonstrações saíram daqui: cada projeto tem o próprio endereço.
+# As regras ficam para quem ainda tem o link antigo (currículos já enviados, por exemplo).
+/clientes/lsa https://woodshop.felipebsa.com.br/ 301
+/clientes/lsa/ https://woodshop.felipebsa.com.br/ 301
+/clientes/lsa-sistema https://woodshop.felipebsa.com.br/sistema.html 301
+/clientes/lsa-sistema/ https://woodshop.felipebsa.com.br/sistema.html 301
+/clientes/barbearia https://barbearia-production-c437e2b9.up.railway.app/ 301
+/clientes/barbearia/painel.html https://barbearia-production-c437e2b9.up.railway.app/painel/ 301
+/clientes/barbearia/* https://barbearia-production-c437e2b9.up.railway.app/ 301
