@@ -1,12 +1,13 @@
 ---
 import '../styles/vitrine.css';
-interface Props { titulo: string; descricao: string; cor: string; classe?: string; miniatura?: string; oculta?: boolean }
-const { titulo, descricao, cor, classe = '', miniatura, oculta } = Astro.props;
+import TrocaDePagina from '../components/layout/TrocaDePagina.astro';
+interface Props { titulo: string; descricao: string; cor: string; classe?: string; miniatura?: string; oculta?: boolean; lang?: 'pt' | 'en' }
+const { titulo, descricao, cor, classe = '', miniatura, oculta, lang = 'pt' } = Astro.props;
 // Endereço do site, para a imagem de prévia funcionar no WhatsApp (o Netlify informa no build)
 const previa = miniatura && (Astro.site ? new URL(miniatura, Astro.site).href : miniatura);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <title>{titulo}</title>
@@ -23,6 +24,7 @@ const previa = miniatura && (Astro.site ? new URL(miniatura, Astro.site).href : 
       @font-face { font-family: 'Sofia Sans Extra Condensed'; src: url('/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
       @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
     </style>
+    <TrocaDePagina />
     <slot name="head" />
   </head>
   <body class={classe}>

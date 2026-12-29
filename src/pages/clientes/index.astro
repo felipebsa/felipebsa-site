@@ -23,7 +23,7 @@ const letras = [...'FELIPE BARBOSA'];
       <div class="fixo">
         <canvas id="vidro" aria-hidden="true"></canvas>
         <div class="capa" style={`--capa:url(${projetos[0].abertura?.img ?? projetos[0].img})`}>
-          <p class="fala">Faço sites e sistemas para empresas pequenas, do desenho ao banco de dados.</p>
+          <p class="fala"><span>Faço sites e sistemas para empresas pequenas, do desenho ao banco de dados.</span></p>
           <ul class="lista" aria-label="Projetos">
             {projetos.map((p, i) => <li><button data-ver={i} data-ir={i}><span>{p.nome}</span><span>{p.tipo}</span></button></li>)}
           </ul>
@@ -72,6 +72,7 @@ const letras = [...'FELIPE BARBOSA'];
   #vidro { position: absolute; inset: 0; width: 100%; height: 100%; }
   .capa { position: absolute; inset: 0; pointer-events: none; }
   .fala { position: absolute; left: var(--m); bottom: calc(14.5vw + 2.6rem); max-width: 24ch; font-size: clamp(1.15rem, 1.65vw, 1.6rem); line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
+  .fala span { display: block; }
   .lista { position: absolute; right: var(--m); bottom: calc(14.5vw + 2.6rem); width: min(27rem, 46vw); pointer-events: auto; }
   .lista button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.42rem 0; text-align: left; border-top: 1px solid rgb(242 238 227 / 0.22); color: #c5cca8; transition: color 0.25s, padding 0.45s var(--ease-porta); }
   .lista button:hover, .lista button:focus-visible, .lista button.on { color: var(--color-creme); padding-left: 0.75rem; }
@@ -95,8 +96,9 @@ const letras = [...'FELIPE BARBOSA'];
   h2 .m { padding: 0.2em 0 0.14em; margin: -0.2em 0 -0.14em; }
   .det { margin-left: auto; width: min(24rem, 100%); flex: none; font-size: 1.1rem; line-height: 1.4; }
   .tipo { color: var(--color-ambar); margin-bottom: 0.5rem; }
-  .botao { display: inline-block; margin: 1.1rem 0.6rem 0 0; padding: 0.8rem 1.4rem; background: var(--color-creme); color: var(--color-noite); font-weight: 600; transition: background-color 0.25s; }
+  .botao { display: inline-block; margin: 1.1rem 0.6rem 0 0; padding: 0.8rem 1.4rem; background: var(--color-creme); color: var(--color-noite); font-weight: 600; transition: background-color 0.35s, transform 0.35s var(--ease-porta); }
   .botao:hover { background: var(--color-ambar); }
+  .botao:active { transform: scale(0.97); }
 
   /* O rodapé entra por cima da última tela da rolagem, quando as ripas já fecharam em verde. */
   footer { position: relative; margin-top: -100svh; min-height: 100svh; background: var(--color-salvia); color: var(--color-noite); display: flex; flex-direction: column; justify-content: space-between; padding: 6rem var(--m) 1.1rem; gap: 4rem; overflow: clip; }
@@ -137,6 +139,7 @@ const letras = [...'FELIPE BARBOSA'];
 </style>
 
 <script>
+  import '../../scripts/abrir-demo';
   import { gsap, ScrollTrigger, reduzido, suavizar } from '../../scripts/vitrine/rolagem';
   import { criarPassos } from '../../scripts/vitrine/passos';
   import { capaViva, continua, encher, sujeiraViva } from '../../scripts/vitrine/capas';
@@ -265,11 +268,15 @@ const letras = [...'FELIPE BARBOSA'];
 
     // Entrada
     $$('[data-ver]')[0].classList.add('on');
+    gsap.set(letras, { yPercent: 105 }); // escondidas até a entrada
     await document.fonts.ready;
+    // A rolagem também mexe nestas letras (y). Com .from(), ao começar em cada letra o GSAP devolve o estilo que ela
+    // tinha quando a página abriu: quem rolava rápido via o nome voltar e ficar preso por cima dos projetos.
+    // .fromTo() com immediateRender: false só mexe no yPercent. A frase entra pelo <span> de dentro pelo mesmo motivo.
     gsap.timeline()
       .to(e, { entra: 1, duration: 1.7, ease: 'power2.out' }, 0.1)
-      .from(letras, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: 0.035 }, 0.45)
-      .from('.fala, .lista li, .topo > *', { opacity: 0, y: 14, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.9);
+      .fromTo(letras, { yPercent: 105 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.035, immediateRender: false }, 0.45)
+      .from('.fala span, .lista li, .topo > *', { opacity: 0, y: 14, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.9);
 
     let ultimo = scrollY;
     gsap.ticker.add((t) => {

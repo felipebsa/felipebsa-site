@@ -49,12 +49,19 @@ export function campo(tela: HTMLCanvasElement, reduzido: boolean) {
     desenhar(performance.now());
   }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   if (reduzido) return;
-  tela.parentElement!.addEventListener('pointermove', (e) => {
+  const mirar = (e: PointerEvent) => {
     const r = tela.getBoundingClientRect();
     mx = e.clientX - r.left;
     my = e.clientY - r.top;
+  };
+  // Ao entrar, a luz já aparece no mouse (px/py pulam direto), sem viajar de onde estava.
+  tela.parentElement!.addEventListener('pointerenter', (e) => {
+    mirar(e);
+    px = mx;
+    py = my;
   });
-  tela.parentElement!.addEventListener('pointerleave', () => (mx = my = -999));
+  tela.parentElement!.addEventListener('pointermove', mirar);
+  // Sem 'pointerleave' de propósito: quando o mouse sai, a luz fica parada no último ponto.
   new IntersectionObserver(([x]) => {
     visivel = x.isIntersecting;
     if (visivel && !quadro) quadro = requestAnimationFrame(laco);

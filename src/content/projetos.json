@@ -30,7 +30,7 @@
           "API and PostgreSQL on Railway, static front end on Netlify, CORS limited to that domain."
         ]
       ],
-      "nota": "I wrote the backend. The front end was built with AI help from my own references."
+      "nota": "I wrote the backend. Most of the front end was written with AI, following my own references and design direction."
     },
     "decisoes": [
       [
@@ -46,7 +46,8 @@
         "API e PostgreSQL no Railway, front estático na Netlify, CORS restrito ao domínio."
       ]
     ],
-    "nota": "Backend escrito por mim. Front-end feito com ajuda de IA a partir das minhas referências."
+    "nota": "Backend escrito por mim. A maior parte do front-end foi escrita com IA, com referências e direção de design minhas.",
+    "demo": true
   },
   {
     "id": "nidaris",
@@ -79,7 +80,7 @@
           "JSONB for attributes that differ from one property to another."
         ]
       ],
-      "nota": "I wrote the backend. The Next.js dashboard started in v0 and was wired up with AI help."
+      "nota": "I wrote the backend. I defined every detail of the front-end design, and most of its code was written with AI."
     },
     "decisoes": [
       [
@@ -95,11 +96,12 @@
         "JSONB para atributos que mudam de um imóvel para outro."
       ]
     ],
-    "nota": "Backend escrito por mim. O painel em Next.js começou no v0 e foi integrado com ajuda de IA."
+    "nota": "Backend escrito por mim. Defini cada detalhe do design do front-end, e a maior parte do código dele foi escrita com IA.",
+    "demo": true
   },
   {
     "id": "cvvj",
-    "ordem": 5,
+    "ordem": 7,
     "nome": "CVVJ",
     "descricao": "Organiza uma coleção de veículos antigos: cadastro, histórico de serviços, upload de imagens e controle de status.",
     "stacks": [
@@ -115,7 +117,7 @@
   },
   {
     "id": "contractsys",
-    "ordem": 6,
+    "ordem": 8,
     "nome": "Contractsys",
     "descricao": "Gestão de contratos de locação, com login e upload de documentos.",
     "stacks": [
@@ -131,7 +133,7 @@
   },
   {
     "id": "democrapsulas",
-    "ordem": 3,
+    "ordem": 5,
     "nome": "Democrápsulas",
     "descricao": "Cápsulas do tempo coletivas: cada pessoa guarda uma mensagem numa lâmpada, que só abre na data marcada. Trabalho em dupla na ETEC; fiz o servidor.",
     "stacks": [
@@ -147,7 +149,7 @@
   },
   {
     "id": "aurea-den",
-    "ordem": 4,
+    "ordem": 6,
     "nome": "Áurea Den",
     "descricao": "Catálogo de filmes com contas, busca, filtros e painel de administração. Trabalho em equipe na ETEC; liderei o projeto e fiz o back-end e o JavaScript.",
     "stacks": [
@@ -159,6 +161,50 @@
     "repositorio": "https://github.com/etecvav26-1C2-03/aurea-den",
     "en": {
       "descricao": "Movie catalog with accounts, search, filters and an admin panel. Team project at ETEC; I led it and built the back end and the JavaScript."
+    }
+  },
+  {
+    "id": "barbearia",
+    "ordem": 3,
+    "medio": true,
+    "nome": "Quinta Navalha",
+    "descricao": "Site e agenda para barbearia. O cliente escolhe o horário da semana e paga no Pix. O dono abre, fecha e remarca tudo no painel.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "Astro"
+    ],
+    "site": "https://barbearia-production-c437e2b9.up.railway.app",
+    "demo": true,
+    "repositorio": "https://github.com/felipebsa/barbershop-booking",
+    "imagem": "../assets/img/projetos/barbearia.webp",
+    "nota": "Arquitetura definida por mim, com referência nos backends que escrevi para a Nippon e o Nidaris.",
+    "en": {
+      "descricao": "Website and schedule for a barbershop. The customer picks a time in the week and pays by Pix. The owner opens, closes and moves everything in the dashboard.",
+      "nota": "I defined the architecture, using the backends I wrote for Nippon and Nidaris as reference."
+    }
+  },
+  {
+    "id": "lsa",
+    "ordem": 4,
+    "medio": true,
+    "nome": "LSA",
+    "carimbo": "Em desenvolvimento",
+    "descricao": "Marcenaria de móveis sob medida. O pedido feito no site vira orçamento, produção e entrega no sistema.",
+    "stacks": [
+      "FastAPI",
+      "PostgreSQL",
+      "React"
+    ],
+    "site": "https://woodshop.felipebsa.com.br",
+    "demo": true,
+    "repositorio": "https://github.com/felipebsa/woodshop-lsa",
+    "imagem": "../assets/img/projetos/lsa.webp",
+    "nota": "Arquitetura definida por mim, com referência nos backends que escrevi para a Nippon e o Nidaris.",
+    "en": {
+      "carimbo": "In development",
+      "descricao": "Custom furniture workshop. An order placed on the website becomes a quote, production and delivery in the system.",
+      "nota": "I defined the architecture, using the backends I wrote for Nippon and Nidaris as reference."
     }
   }
 ]

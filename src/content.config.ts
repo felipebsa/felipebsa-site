@@ -23,7 +23,7 @@ const projetos = defineCollection({
       nome: z.string(),
       carimbo: z.string().optional(), // status, ex.: "Em produção, cliente real"
       descricao: z.string(),
-      // Só os projetos com destaque (os que têm imagem grande) trazem decisões técnicas e nota.
+      // Só os projetos com destaque (os que têm imagem grande) trazem decisões técnicas. Os médios trazem só a nota.
       decisoes: z.array(z.tuple([z.string(), z.string()])).optional(),
       nota: z.string().optional(),
       en: z.object({
@@ -34,8 +34,10 @@ const projetos = defineCollection({
       }),
       stacks: z.array(z.string()).max(3), // as 3 que aparecem no cartaz
       site: z.url().optional(),
+      demo: z.boolean().optional(), // true = existe /demo/<id> (ver demos/gerar.mjs)
+      medio: z.boolean().optional(), // true = card médio, dois por linha, entre os destaques e a lista
       repositorio: z.url(),
-      imagem: image().optional(), // sem imagem = entra na lista "Outros sistemas"
+      imagem: image().optional(), // aparece nos destaques e nos cards médios
     }),
 });
 

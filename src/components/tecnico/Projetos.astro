@@ -1,7 +1,7 @@
 ---
 /**
- * Projetos, de src/content/projetos.json. Quem tem imagem vira destaque
- * (imagem grande + decisões técnicas); quem não tem entra em "Outros sistemas".
+ * Projetos, de src/content/projetos.json, em três tamanhos: quem tem decisões técnicas
+ * vira destaque, quem tem `medio` vira card (dois por linha no PC) e o resto entra em "Outros sistemas".
  */
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
@@ -18,7 +18,9 @@ const projetos = (await getCollection("projetos"))
   .sort((a, b) => a.data.ordem - b.data.ordem)
   .map((p) => ({ id: p.id, ...traduz(p.data, lang) }));
 const destaques = projetos.filter((p) => p.decisoes);
-const outros = projetos.filter((p) => !p.decisoes);
+const medios = projetos.filter((p) => p.medio);
+const outros = projetos.filter((p) => !p.decisoes && !p.medio);
+const demo = (id: string) => `${lang === "en" ? "/en" : ""}/demo/${id}`;
 ---
 
 <section id="projetos" class="secao">
@@ -41,6 +43,7 @@ const outros = projetos.filter((p) => !p.decisoes);
           <ul class="pilha" aria-label={t.stacksAria}>{p.stacks.map((s) => <li>{s}</li>)}</ul>
           <div class="botoes">
             {p.site && <a href={p.site} target="_blank" rel="noopener" class="btn btn-primario">{t.verSite} <IconeSeta /></a>}
+            {p.demo && <a href={demo(p.id)} class="btn btn-contorno">{t.verDemo}</a>}
             <a href={p.repositorio} target="_blank" rel="noopener" class="btn btn-contorno">{t.repositorio} <IconeSeta /></a>
           </div>
         </div>
@@ -51,6 +54,23 @@ const outros = projetos.filter((p) => !p.decisoes);
       </div>
     </article>
   ))}
+
+  <div class="medios">
+    {medios.map((p) => (
+      <article data-revelar="subir">
+        {p.imagem && <Image src={p.imagem} alt={t.imagemDoProjeto(p.nome)} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading="lazy" />}
+        <div class="nome"><h3>{p.nome}</h3>{p.carimbo && <p class="selo">{p.carimbo}</p>}</div>
+        <p>{p.descricao}</p>
+        <ul class="pilha" aria-label={t.stacksAria}>{p.stacks.map((s) => <li>{s}</li>)}</ul>
+        <div class="botoes">
+          {p.site && <a href={p.site} target="_blank" rel="noopener" class="btn btn-primario">{t.verSite} <IconeSeta /></a>}
+          {p.demo && <a href={demo(p.id)} class="btn btn-contorno">{t.verDemo}</a>}
+          <a href={p.repositorio} target="_blank" rel="noopener" class="btn btn-contorno">{t.repositorio} <IconeSeta /></a>
+        </div>
+        <p class="nota">{p.nota}</p>
+      </article>
+    ))}
+  </div>
 
   <h3 class="subtitulo">{t.outrosSistemas}</h3>
   <ul class="linhas">

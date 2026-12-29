@@ -35,6 +35,17 @@
   dd { color: var(--ink-muted); line-height: 1.5; }
   .ficha .nota { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
 
+  /* Barbearia e LSA: lado a lado no PC, um embaixo do outro no celular. O selo fica ao lado do nome para os textos dos dois começarem na mesma altura. */
+  .medios { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(4rem, 8vw, 7rem); }
+  .medios article { display: flex; flex-direction: column; }
+  .medios .nome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin: 1.4rem 0 0.7rem; }
+  .medios img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 1px solid var(--border); border-radius: 20px; }
+  .medios .selo { border-radius: 99px; padding: 0.2rem 0.8rem; background: var(--primary); color: var(--on-primary); font-family: var(--font-mono); font-size: 0.8rem; }
+  .medios h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); letter-spacing: -0.03em; line-height: 1; font-weight: 700; }
+  .medios p { line-height: 1.55; }
+  .medios .pilha { margin: 1rem 0 1.3rem; }
+  .medios .nota { margin-top: 1.4rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
+
   .linhas a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr 9rem; gap: 1.5rem; align-items: center; border-top: 1px solid var(--border); padding: 1.5rem 0.8rem; transition: background-color 0.3s, color 0.3s, padding 0.45s var(--ease); }
   .linhas li:last-child a { border-bottom: 1px solid var(--border); }
   .linhas b { font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: -0.03em; font-weight: 650; }
@@ -98,7 +109,7 @@
 
   @media (max-width: 860px) {
         .hero { padding-top: 7rem; }
-    .ficha, .sobre, .historia { grid-template-columns: 1fr; }
+    .ficha, .sobre, .historia, .medios { grid-template-columns: 1fr; }
     .historia { gap: 0; }
     .retrato { max-width: 22rem; }
     .resposta { min-height: 7rem; align-content: center; }
