@@ -96,8 +96,9 @@ const letras = [...'FELIPE BARBOSA'];
   h2 .m { padding: 0.2em 0 0.14em; margin: -0.2em 0 -0.14em; }
   .det { margin-left: auto; width: min(24rem, 100%); flex: none; font-size: 1.1rem; line-height: 1.4; }
   .tipo { color: var(--color-ambar); margin-bottom: 0.5rem; }
-  .botao { display: inline-block; margin: 1.1rem 0.6rem 0 0; padding: 0.8rem 1.4rem; background: var(--color-creme); color: var(--color-noite); font-weight: 600; transition: background-color 0.25s; }
+  .botao { display: inline-block; margin: 1.1rem 0.6rem 0 0; padding: 0.8rem 1.4rem; background: var(--color-creme); color: var(--color-noite); font-weight: 600; transition: background-color 0.35s, transform 0.35s var(--ease-porta); }
   .botao:hover { background: var(--color-ambar); }
+  .botao:active { transform: scale(0.97); }
 
   /* O rodapé entra por cima da última tela da rolagem, quando as ripas já fecharam em verde. */
   footer { position: relative; margin-top: -100svh; min-height: 100svh; background: var(--color-salvia); color: var(--color-noite); display: flex; flex-direction: column; justify-content: space-between; padding: 6rem var(--m) 1.1rem; gap: 4rem; overflow: clip; }

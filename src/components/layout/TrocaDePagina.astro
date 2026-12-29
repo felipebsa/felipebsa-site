@@ -1,0 +1,14 @@
+---
+/**
+ * Troca suave entre as páginas do site: a antiga some enquanto a nova aparece (View Transitions, do próprio navegador).
+ * Só vale quando as duas páginas têm esta regra; links para fora (GitHub etc.) abrem normalmente.
+ * Fica direto no <head> (is:inline): em arquivo separado, às vezes a regra chegava tarde e a troca era cancelada.
+ */
+---
+
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: ease-in-out; }
+</style>

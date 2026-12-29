@@ -50,7 +50,7 @@
   .btn-cv { background: var(--amber); color: var(--on-amber); }
   .btn-cv:hover { filter: brightness(.96); }
   .btn-contorno { border: 1px solid var(--border-strong); color: var(--ink); background: transparent; }
-  .btn-contorno:hover { background: var(--surface-sunken); }
+  .btn-contorno:hover { background: var(--surface-sunken); border-color: var(--primary); }
   .btn-primario { background: var(--primary); color: var(--on-primary); }
   .btn-primario:hover { filter: brightness(1.08); }
 

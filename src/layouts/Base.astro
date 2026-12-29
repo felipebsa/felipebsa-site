@@ -9,6 +9,7 @@
  *    porque, quando abrem, #pagina e o cabeçalho ficam `inert` (sem foco nem clique).
  */
 import "../styles/global.css";
+import TrocaDePagina from "../components/layout/TrocaDePagina.astro";
 import { caminho, ui, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -44,6 +45,7 @@ const alternativas = Astro.site
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
     <meta name="theme-color" content="#232a14" />
+    <TrocaDePagina />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
