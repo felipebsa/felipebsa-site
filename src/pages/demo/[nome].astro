@@ -1,0 +1,8 @@
+---
+import PaginaDemo from "../../components/demo/PaginaDemo.astro";
+import { demos } from "../../content/vitrine/demos";
+
+export const getStaticPaths = () => demos.map(({ nome }) => ({ params: { nome } }));
+---
+
+<PaginaDemo nome={Astro.params.nome} lang="pt" />
