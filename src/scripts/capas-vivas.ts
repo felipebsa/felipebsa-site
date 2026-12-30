@@ -1,6 +1,6 @@
 /**
- * Vida das capas dos projetos: o pássaro do Nidaris pula e vira, a logo da Nippon suja e é limpa.
- * Cada cena só anda enquanto a capa está na tela. Com "reduzir movimento", nem é chamada.
+ * Vida da capa do Nidaris: o pássaro pula e vira.
+ * A cena só anda enquanto a capa está na tela. Com "reduzir movimento", nem é chamada.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -48,21 +48,4 @@ export function passaro() {
   }
   proximo();
   soNaTela(ave.closest(".foto-proj")!, cena);
-}
-
-export function sujeira() {
-  const caixa = document.querySelector<HTMLElement>(".sujeira");
-  if (!caixa) return;
-  const [poeira, respingos] = caixa.querySelectorAll("img");
-  const linha = caixa.querySelector("i");
-  const cena = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 5 })
-    .set(caixa, { "--limpo": "-60%" }, 0)
-    .to(poeira, { opacity: 1, duration: 2.6, ease: "sine.inOut" }, 0.8)
-    .to(respingos, { opacity: 1, duration: 1.8, ease: "sine.inOut" }, 1.7)
-    // a limpeza: uma linha reta atravessa a capa e a sujeira some atrás dela
-    .set(linha, { opacity: 1 }, 4.2)
-    .fromTo(caixa, { "--limpo": "-60%" }, { "--limpo": "165%", duration: 2.2, ease: "sine.inOut", immediateRender: false }, 4.2)
-    .set(linha, { opacity: 0 })
-    .set([poeira, respingos], { opacity: 0 });
-  soNaTela(caixa, cena);
 }

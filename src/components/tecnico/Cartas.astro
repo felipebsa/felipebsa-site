@@ -1,0 +1,31 @@
+---
+/**
+ * Imagens de um projeto como cartas empilhadas: a capa na frente e as telas do sistema atrás, um pouco para o lado.
+ * As setas passam as cartas (src/scripts/cartas.ts). Sem JavaScript, fica a pilha parada com a capa na frente.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import IconeSeta from "../ui/IconeSeta.astro";
+import { ui, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang; nome: string; capa: ImageMetadata; telas: { imagem: ImageMetadata; nome: string }[]; sizes: string }
+const { lang, nome, capa, telas, sizes } = Astro.props;
+const t = ui[lang];
+const cartas = [{ imagem: capa, nome: t.capa, alt: t.imagemDoProjeto(nome) }, ...telas.map((c) => ({ ...c, alt: t.telaDoProjeto(c.nome, nome) }))];
+---
+
+<div class="cartas" style={`--total:${cartas.length}`} role="group" aria-label={t.imagensDe(nome)}>
+  <div class="monte">
+    {cartas.map((c, i) => (
+      <figure class="carta" style={`--i:${i}`} data-nome={c.nome} aria-hidden={i ? "true" : undefined}>
+        <Image src={c.imagem} alt={c.alt} widths={[480, 800, 1200, 2000]} quality={92} sizes={sizes} loading="lazy" draggable="false" />
+      </figure>
+    ))}
+  </div>
+  {/* Começa escondido: sem JavaScript as setas não fariam nada */}
+  <div class="passar" hidden>
+    <p aria-live="polite"><b>1/{cartas.length}</b> <span>{t.capa}</span></p>
+    <button type="button" data-passo="-1" aria-label={t.imagemAnterior}><IconeSeta /></button>
+    <button type="button" data-passo="1" aria-label={t.proximaImagem}><IconeSeta /></button>
+  </div>
+</div>

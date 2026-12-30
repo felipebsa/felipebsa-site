@@ -47,7 +47,19 @@
       ]
     ],
     "nota": "Backend escrito por mim. A maior parte do front-end foi escrita com IA, com referências e direção de design minhas.",
-    "demo": true
+    "demo": true,
+    "telas": [
+      {
+        "imagem": "../assets/img/projetos/nippon-financeiro.webp",
+        "nome": "Financeiro",
+        "en": "Finances"
+      },
+      {
+        "imagem": "../assets/img/projetos/nippon-celular.webp",
+        "nome": "Central e financeiro no celular",
+        "en": "Home and finances on a phone"
+      }
+    ]
   },
   {
     "id": "nidaris",
@@ -79,8 +91,7 @@
           "Flexible fields",
           "JSONB for attributes that differ from one property to another."
         ]
-      ],
-      "nota": "I wrote the backend. I defined every detail of the front-end design, and most of its code was written with AI."
+      ]
     },
     "decisoes": [
       [
@@ -96,7 +107,6 @@
         "JSONB para atributos que mudam de um imóvel para outro."
       ]
     ],
-    "nota": "Backend escrito por mim. Defini cada detalhe do design do front-end, e a maior parte do código dele foi escrita com IA.",
     "demo": true
   },
   {
@@ -132,35 +142,34 @@
     }
   },
   {
-    "id": "democrapsulas",
+    "id": "home-server",
     "ordem": 5,
-    "nome": "Democrápsulas",
-    "descricao": "Cápsulas do tempo coletivas: cada pessoa guarda uma mensagem numa lâmpada, que só abre na data marcada. Trabalho em dupla na ETEC; fiz o servidor.",
+    "nome": "Home server",
+    "descricao": "Um PC de casa que transformei em servidor Linux, sem abrir nenhuma porta no roteador. Cada commit entra no ar sozinho e, se a versão nova falhar, a anterior volta. Os bancos têm backup diário e restauração testada.",
     "stacks": [
-      "FastAPI",
-      "PostgreSQL",
-      "Docker"
+      "Linux",
+      "Docker",
+      "Cloudflare"
     ],
-    "site": "https://democrapsulas.felipebsa.com.br",
-    "repositorio": "https://github.com/etecvav26-1C2-03/democrapsulas",
+    "repositorio": "https://github.com/felipebsa/home-server",
     "en": {
-      "descricao": "Collective time capsules: each person locks a message in a lamp that only opens on its set date. Two-person project at ETEC; I built the server."
+      "descricao": "A PC at home that I turned into a Linux server, with no open port on the router. Each commit goes live on its own and, if the new version fails, the previous one comes back. Databases have daily backups and a tested restore."
     }
   },
   {
-    "id": "aurea-den",
+    "id": "anseris-team",
     "ordem": 6,
-    "nome": "Áurea Den",
-    "descricao": "Catálogo de filmes com contas, busca, filtros e painel de administração. Trabalho em equipe na ETEC; liderei o projeto e fiz o back-end e o JavaScript.",
+    "nome": "Anseris Team",
+    "descricao": "Organização de software que criei. Lidero o primeiro grupo, com colegas da ETEC: divido as tarefas e cuido do back-end e do deploy. De lá saíram o Áurea Den, um catálogo de filmes, e o Democrápsulas, de cápsulas do tempo.",
     "stacks": [
       "FastAPI",
       "PostgreSQL",
       "JavaScript"
     ],
-    "site": "https://aureaden.felipebsa.com.br",
-    "repositorio": "https://github.com/etecvav26-1C2-03/aurea-den",
+    "site": "https://etecvav26-1c2-03.github.io/",
+    "repositorio": "https://github.com/anseris-team",
     "en": {
-      "descricao": "Movie catalog with accounts, search, filters and an admin panel. Team project at ETEC; I led it and built the back end and the JavaScript."
+      "descricao": "A software organization I started. I lead its first group, with classmates from ETEC: I split the work and handle the back end and the deploys. Its projects include Áurea Den, a movie catalog, and Democrápsulas, a time capsule site."
     }
   },
   {
@@ -178,11 +187,29 @@
     "demo": true,
     "repositorio": "https://github.com/felipebsa/barbershop-booking",
     "imagem": "../assets/img/projetos/barbearia.webp",
-    "nota": "Arquitetura definida por mim, com referência nos backends que escrevi para a Nippon e o Nidaris.",
     "en": {
       "descricao": "Website and schedule for a barbershop. The customer picks a time in the week and pays by Pix. The owner opens, closes and moves everything in the dashboard.",
-      "nota": "I defined the architecture, using the backends I wrote for Nippon and Nidaris as reference."
-    }
+      "ponto": [
+        "No double booking",
+        "PostgreSQL itself rejects overlapping slots. In the test, 12 requests compete for the same slot and only one gets it."
+      ]
+    },
+    "telas": [
+      {
+        "imagem": "../assets/img/projetos/barbearia-celular.webp",
+        "nome": "Agenda e serviços no celular",
+        "en": "Schedule and services on a phone"
+      },
+      {
+        "imagem": "../assets/img/projetos/barbearia-agenda.webp",
+        "nome": "Agenda da semana",
+        "en": "Weekly schedule"
+      }
+    ],
+    "ponto": [
+      "Sem horário duplo",
+      "O próprio PostgreSQL recusa horários que se sobrepõem. No teste, 12 pedidos disputam a mesma vaga e só um passa."
+    ]
   },
   {
     "id": "lsa",
@@ -190,7 +217,7 @@
     "medio": true,
     "nome": "LSA",
     "carimbo": "Em desenvolvimento",
-    "descricao": "Marcenaria de móveis sob medida. O pedido feito no site vira orçamento, produção e entrega no sistema.",
+    "descricao": "Marcenaria de móveis sob medida. O pedido feito no site vira orçamento, produção e entrega no sistema. Oficina mobile first e testes automatizados.",
     "stacks": [
       "FastAPI",
       "PostgreSQL",
@@ -200,11 +227,29 @@
     "demo": true,
     "repositorio": "https://github.com/felipebsa/woodshop-lsa",
     "imagem": "../assets/img/projetos/lsa.webp",
-    "nota": "Arquitetura definida por mim, com referência nos backends que escrevi para a Nippon e o Nidaris.",
     "en": {
       "carimbo": "In development",
-      "descricao": "Custom furniture workshop. An order placed on the website becomes a quote, production and delivery in the system.",
-      "nota": "I defined the architecture, using the backends I wrote for Nippon and Nidaris as reference."
-    }
+      "descricao": "Custom furniture workshop. An order placed on the website becomes a quote, production and delivery in the system. Mobile-first workshop screen, automated tests.",
+      "ponto": [
+        "Prices for the office only",
+        "The API sends no amounts to the workshop account. A test goes through the responses and fails if one shows up."
+      ]
+    },
+    "telas": [
+      {
+        "imagem": "../assets/img/projetos/lsa-oficina.webp",
+        "nome": "Oficina no celular",
+        "en": "Workshop on a phone"
+      },
+      {
+        "imagem": "../assets/img/projetos/lsa-pedidos.webp",
+        "nome": "Pedidos",
+        "en": "Orders"
+      }
+    ],
+    "ponto": [
+      "Preço só para a gestão",
+      "A API não envia valores para a conta da oficina. Um teste percorre as respostas e falha se algum aparecer."
+    ]
   }
 ]

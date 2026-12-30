@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { reduzMovimento } from "./comum";
 import { campo } from "./campo";
 import { requisicao } from "./requisicao";
-import { passaro, sujeira } from "./capas-vivas";
+import { passaro } from "./capas-vivas";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,7 +36,6 @@ if (!reduzMovimento) {
   });
 
   passaro();
-  sujeira();
 
   ScrollTrigger.create({ trigger: ".bancada", start: "top 70%", once: true, onEnter: () => rodar(0) });
 }
