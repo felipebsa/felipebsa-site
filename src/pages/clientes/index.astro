@@ -22,7 +22,7 @@ const letras = [...'FELIPE BARBOSA'];
     <section id="inicio" class="palco" style={`--total:${mouse.total};--toque:${toque.total}`} data-mouse={`${mouse.abre} ${mouse.fim}`} data-toque={`${toque.abre} ${toque.fim}`}>
       <div class="fixo">
         <canvas id="vidro" aria-hidden="true"></canvas>
-        <div class="capa" style={`--capa:url(${projetos[0].abertura?.img ?? projetos[0].img})`}>
+        <div class="capa" style={`--capa:url(${projetos[0].abertura})`}>
           <p class="fala"><span>Faço sites e sistemas para empresas pequenas, do desenho ao banco de dados.</span></p>
           <ul class="lista" aria-label="Projetos">
             {projetos.map((p, i) => <li><button data-ver={i} data-ir={i}><span>{p.nome}</span><span>{p.tipo}</span></button></li>)}
@@ -31,11 +31,10 @@ const letras = [...'FELIPE BARBOSA'];
         </div>
         <span id="projetos"></span>
         {projetos.map((p, i) => (
-          <article class:list={["cena", { longo: p.nome.length > 8, comlogo: p.marcaNaFoto, curta: p.sombraCurta }]} data-cena={i} style={`--foco:${p.foco * 100}%${p.celular ? `;--larg:${100 / (p.celular[1] - p.celular[0])}%;--esq:${-100 * p.celular[0] / (p.celular[1] - p.celular[0])}%` : ''}`}>
-            {p.img ? <img class="reserva" src={p.img} alt={p.alt} loading="lazy" /> : <canvas class="reserva" data-capa={p.capa} role="img" aria-label={p.alt}></canvas>}
-            {p.sujeira && <canvas class="reserva" data-sujeira width="1200" height="675" aria-hidden="true"></canvas>}
+          <article class:list={["cena", { longo: p.nome.length > 8, curta: p.sombraCurta, clara: p.clara }]} data-cena={i}>
+            <canvas class="reserva" data-capa={p.capa} role="img" aria-label={p.alt}></canvas>
             <div class="txt">
-              <h2 class={p.marcaNaFoto ? 'sr-only' : p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.logo ? <img class="logo" src={p.logo} width="425" height="150" alt={p.nome} /> : p.nome}</span></span></h2>
+              <h2 class={p.emblema ? 'assina' : undefined}><span class="m"><span class="l">{p.emblema && <Fragment set:html={EMBLEMA} />}{p.logo ? <img class="logo" src={p.logo[0]} width={p.logo[1]} height={p.logo[2]} alt={p.nome} /> : p.nome}</span></span></h2>
               <div class="det"><p class="tipo">{p.tipo}</p><p>{p.texto}</p>{p.links.length > 0 && <p>{p.links.map((l) => <a class="botao" href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.rotulo}</a>)}</p>}</div>
             </div>
           </article>
@@ -45,17 +44,22 @@ const letras = [...'FELIPE BARBOSA'];
   </main>
 
   <footer id="contato">
-    <div class="linha">
+    <div class="principal">
       <p class="chamada">Me conta o que a sua empresa ainda controla no papel.</p>
-      <div class="meios">
-        {linkWhats && <a class="zap" href={linkWhats}>Chamar no WhatsApp</a>}
-        <a href={linkEmail}>{contato.email}</a>
-        <a href={`https://www.instagram.com/${contato.instagram}/`}>Instagram</a>
-        <a href="/">Página inicial</a>
-        <span>{contato.cidade}</span>
-      </div>
+      {linkWhats && (
+        <a class="zap" href={linkWhats}>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span>Chamar no WhatsApp</span>
+        </a>
+      )}
     </div>
-    <p class="marca" aria-hidden="true">{letras.map((l) => <span class="m"><span class="l">{l === ' ' ? '\u00a0' : l}</span></span>)}</p>
+    <div class="meios">
+      <p class="marca">{contato.nome}</p>
+      <a href={linkEmail}>{contato.email}</a>
+      <a href={`https://www.instagram.com/${contato.instagram}/`}>Instagram</a>
+      <a href="/">Página inicial</a>
+      <span>{contato.cidade}</span>
+    </div>
   </footer>
 </Base>
 
@@ -65,7 +69,7 @@ const letras = [...'FELIPE BARBOSA'];
   .topo.claro { color: var(--color-noite); }
   .topo nav { display: flex; gap: 1.75rem; }
   .topo a, .meios a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--ease-porta); padding-block: 0.25rem; }
-  .topo a:hover, .meios a:not(.zap):hover { background-size: 100% 1px; }
+  .topo a:hover, .meios a:hover { background-size: 100% 1px; }
 
   .palco { height: calc((var(--total) + 1) * 100vh); }
   .fixo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
@@ -76,7 +80,7 @@ const letras = [...'FELIPE BARBOSA'];
   .lista { position: absolute; right: var(--m); bottom: calc(14.5vw + 2.6rem); width: min(27rem, 46vw); pointer-events: auto; }
   .lista button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.42rem 0; text-align: left; border-top: 1px solid rgb(242 238 227 / 0.22); color: #c5cca8; transition: color 0.25s, padding 0.45s var(--ease-porta); }
   .lista button:hover, .lista button:focus-visible, .lista button.on { color: var(--color-creme); padding-left: 0.75rem; }
-  h1, .marca { font-family: var(--font-marca); font-weight: 800; font-size: calc((100vw - 2 * var(--m)) * 0.2015); line-height: 0.74; letter-spacing: -0.022em; white-space: nowrap; display: flex; justify-content: space-between; }
+  h1 { font-family: var(--font-marca); font-weight: 800; font-size: calc((100vw - 2 * var(--m)) * 0.2015); line-height: 0.74; letter-spacing: -0.022em; white-space: nowrap; display: flex; justify-content: space-between; }
   h1 { position: absolute; left: var(--m); right: var(--m); bottom: 1.1rem; color: var(--color-salvia); }
   .m { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; }
   .l { display: inline-block; will-change: transform; }
@@ -93,6 +97,11 @@ const letras = [...'FELIPE BARBOSA'];
   .assina :global(svg) { width: 1.05em; height: auto; flex: none; }
   /* logo do cliente no lugar do nome */
   .logo { display: block; width: clamp(18rem, 38vw, 40rem); max-width: 100%; height: auto; }
+  /* capa de fundo branco: texto escuro */
+  .clara { color: var(--color-noite); }
+  .clara .tipo { color: var(--color-oliva); }
+  .clara .botao { background: var(--color-noite); color: var(--color-creme); }
+  .clara .botao:hover { background: var(--color-oliva); }
   h2 .m { padding: 0.2em 0 0.14em; margin: -0.2em 0 -0.14em; }
   .det { margin-left: auto; width: min(24rem, 100%); flex: none; font-size: 1.1rem; line-height: 1.4; }
   .tipo { color: var(--color-ambar); margin-bottom: 0.5rem; }
@@ -101,12 +110,16 @@ const letras = [...'FELIPE BARBOSA'];
   .botao:active { transform: scale(0.97); }
 
   /* O rodapé entra por cima da última tela da rolagem, quando as ripas já fecharam em verde. */
-  footer { position: relative; margin-top: -100svh; min-height: 100svh; background: var(--color-salvia); color: var(--color-noite); display: flex; flex-direction: column; justify-content: space-between; padding: 6rem var(--m) 1.1rem; gap: 4rem; overflow: clip; }
-  .linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3rem; }
-  .chamada { font-size: clamp(2.2rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.04em; max-width: 15ch; font-weight: 500; }
-  .meios .zap { background: var(--color-noite); color: var(--color-creme); padding: 1rem 1.6rem; margin-bottom: 0.6rem; font-weight: 600; transition: background-color 0.25s; }
-  .meios .zap:hover { background: var(--color-oliva); }
-  .meios { display: grid; align-content: start; justify-items: start; gap: 0.5rem; font-size: 1.15rem; }
+  footer { position: relative; margin-top: -100svh; min-height: 100svh; background: var(--color-salvia); color: var(--color-noite); display: flex; flex-direction: column; padding: 5rem var(--m) 1.4rem; gap: 2.5rem; overflow: clip; }
+  /* O WhatsApp é o caminho principal: botão de ponta a ponta no meio da tela. O resto fica pequeno, embaixo. */
+  .principal { margin-block: auto; display: grid; gap: clamp(1.8rem, 5svh, 3.5rem); }
+  .chamada { font-size: clamp(2.2rem, min(5vw, 9svh), 5rem); line-height: 1; letter-spacing: -0.04em; max-width: 15ch; font-weight: 500; }
+  .zap { display: flex; align-items: center; justify-content: center; gap: 0.32em; padding: 0.42em 0.4em 0.36em; background: var(--color-noite); color: var(--color-creme); font-family: var(--font-marca); font-weight: 800; font-size: min(9.9vw, 22svh, 10.5rem); line-height: 0.9; letter-spacing: -0.015em; text-transform: uppercase; white-space: nowrap; transition: background-color 0.35s, transform 0.35s var(--ease-porta); }
+  .zap svg { width: 0.78em; height: 0.78em; flex: none; translate: 0 -0.03em; }
+  .zap:hover { background: var(--color-oliva); }
+  .zap:active { transform: scale(0.985); }
+  .meios { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.75rem; font-size: 1.05rem; }
+  .marca { margin-right: auto; font-family: var(--font-marca); font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; }
 
   @media (max-width: 760px) {
     .palco { height: calc((var(--total) * 0.85 + 1) * 100vh); }
@@ -118,6 +131,7 @@ const letras = [...'FELIPE BARBOSA'];
     .assina { font-size: clamp(4.2rem, 22vw, 8rem); }
     .longo h2 { line-height: 0.86; }
     .det { margin-left: 0; }
+    .marca { width: 100%; }
   }
 
   @media (pointer: coarse) { .palco { height: calc((var(--toque) + 1) * 100vh); } }
@@ -128,21 +142,21 @@ const letras = [...'FELIPE BARBOSA'];
   :global(.simples) .fixo { position: relative; height: auto; }
   :global(.simples) #vidro { display: none; }
   :global(.simples) .capa { position: relative; height: 100svh; }
-  :global(.simples) .capa::before { content: ''; position: absolute; inset: 4.5rem 0 calc(14.5vw + 10.5rem); background: var(--capa) center / cover; -webkit-mask: repeating-linear-gradient(90deg, #000 0 2.7vw, transparent 2.7vw 3.333vw); mask: repeating-linear-gradient(90deg, #000 0 2.7vw, transparent 2.7vw 3.333vw); }
+  :global(.simples) .capa::before { content: ''; position: absolute; inset: 4.5rem 0 calc(14.5vw + 13rem); background: var(--capa) center / cover; -webkit-mask: repeating-linear-gradient(90deg, #000 0 2.7vw, transparent 2.7vw 3.333vw); mask: repeating-linear-gradient(90deg, #000 0 2.7vw, transparent 2.7vw 3.333vw); }
   :global(.simples) .cena { position: relative; visibility: visible; pointer-events: auto; height: 100svh; }
-  :global(.simples) .reserva { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco) 50%; }
+  :global(.simples) .reserva { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
   :global(.simples) .cena::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.55) 32%, transparent 70%); }
   :global(.simples) .curta::before { background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 36%); }
+  :global(.simples) .clara::before { background: none; }
   :global(.simples) .txt { z-index: 2; }
   @media (max-width: 760px) { :global(.simples) .capa::before { inset: 11.4rem 0 calc(14.5vw + 14.4rem); } }
-  @media (max-width: 760px) { :global(.simples) .comlogo .reserva { inset: 12% auto auto var(--esq); width: var(--larg); max-width: none; height: auto; -webkit-mask: linear-gradient(transparent, #000 20%, #000 75%, transparent); mask: linear-gradient(transparent, #000 20%, #000 75%, transparent); } }
 </style>
 
 <script>
   import '../../scripts/abrir-demo';
   import { gsap, ScrollTrigger, reduzido, suavizar } from '../../scripts/vitrine/rolagem';
   import { criarPassos } from '../../scripts/vitrine/passos';
-  import { capaViva, continua, encher, sujeiraViva } from '../../scripts/vitrine/capas';
+  import { capaViva } from '../../scripts/vitrine/capas';
   import { criarVidro, type Estado } from '../../scripts/vitrine/vidro';
   import { projetos } from '../../content/vitrine/projetos';
 
@@ -158,11 +172,17 @@ const letras = [...'FELIPE BARBOSA'];
     leva('[data-ir]', (b) => Number(b.dataset.ir) + 1);
     leva('a[href="#contato"]', () => projetos.length + 1);
   };
+  /** Clique ou toque na cena, fora dos botões: cada capa responde do jeito dela (`tocar`, em capas.ts). */
+  const aoTocar = (cena: HTMLElement, faz: () => void) => cena.addEventListener('click', (ev) => { if (!(ev.target as Element).closest('a')) faz(); });
   const simples = () => {
-    new IntersectionObserver(([x]) => topo.classList.toggle('claro', x.isIntersecting), { rootMargin: '0px 0px -95% 0px' }).observe($('#contato'));
+    // menu escuro enquanto o que está embaixo dele é claro
+    const claros = new Set<Element>(), vigia = new IntersectionObserver((v) => { v.forEach((x) => claros[x.isIntersecting ? 'add' : 'delete'](x.target)); topo.classList.toggle('claro', claros.size > 0); }, { rootMargin: '0px 0px -95% 0px' });
+    $$('#contato, .cena.clara').forEach((x) => vigia.observe(x));
     document.documentElement.classList.add('simples');
-    $$<HTMLCanvasElement>('[data-capa]').forEach((c) => capaViva(c.dataset.capa!, c, reduzido));
-    $$<HTMLCanvasElement>('[data-sujeira]').forEach((c) => sujeiraViva(c).catch(() => c.remove()));
+    $$<HTMLCanvasElement>('[data-capa]').forEach(async (c) => {
+      const capa = await capaViva(c.dataset.capa!, c, reduzido);
+      if (!reduzido) aoTocar(c.closest<HTMLElement>('.cena')!, () => capa.tocar?.());
+    });
     // Os textos entram quando a cena aparece. Com menos movimento eles só clareiam, sem deslizar.
     const surge = new IntersectionObserver((v) => v.forEach((x) => {
       if (!x.isIntersecting) return;
@@ -233,7 +253,7 @@ const letras = [...'FELIPE BARBOSA'];
         const vai = passos?.destino() ?? -1, i = Math.min(n - 1, Math.max(0, vai < 0 ? Math.floor((p - ABRE) / trecho) : vai - 1));
         if (p > 0.01) mostrar(i);
         entrarCena(dentro && p < FIM + (1 - FIM) * 0.08 ? i : -1);
-        topo.classList.toggle('claro', p > VERDE);
+        topo.classList.toggle('claro', p > VERDE || Boolean(cena >= 0 && projetos[cena].clara));
       },
     });
     ScrollTrigger.create({ trigger: '#contato', start: 'top 5%', onToggle: (s) => topo.classList.toggle('claro', s.isActive || st.progress > VERDE), end: 'max' });
@@ -245,7 +265,6 @@ const letras = [...'FELIPE BARBOSA'];
       .fromTo(e, { fim: 0 }, { fim: 1, duration: (1 - FIM) * 0.62 }, FIM)
       .fromTo('#contato', { autoAlpha: 0 }, { autoAlpha: 1, duration: (1 - FIM) * 0.22 }, FIM + (1 - FIM) * 0.64)
       .set({}, {}, 1);
-    gsap.from('.marca .l', { yPercent: 105, ease: 'none', stagger: 0.04, duration: 0.5, scrollTrigger: { trigger: '#contato', start: 'top 30%', end: 'top top', scrub: 0.5 } });
 
     $$<HTMLElement>('[data-ver]').forEach((b) => {
       const ver = () => st.progress < 0.02 && mostrar(Number(b.dataset.ver));
@@ -285,10 +304,11 @@ const letras = [...'FELIPE BARBOSA'];
       if (toque || alvoForca < 1) alvoX = 0.5 + Math.sin(t * 0.55) * 0.42;
       e.mx += (alvoX - e.mx) * 0.07; e.forca += (alvoForca - e.forca) * 0.05;
       // A animação conta o tempo desde que a capa apareceu. A que está saindo fica como estava.
-      e.q[para] = continua(projetos[para]) ? Math.max(0, t - desde - 0.2) : encher(t - desde);
+      e.q[para] = Math.max(0, t - desde - 0.2);
       if (y < palco.offsetTop + palco.offsetHeight) vidro!.desenhar(e, de, para, t);
     });
     addEventListener('resize', () => vidro!.medir());
+    $$<HTMLElement>('[data-cena]').forEach((c, i) => aoTocar(c, () => vidro!.tocar(i)));
   }
   iniciar();
 </script>

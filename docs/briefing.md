@@ -18,7 +18,7 @@ Felipe asked to rebuild the technical area with a new, animated look. Until he s
 - GSAP was added for the animations.
 - The mascot is off the page (files kept).
 - LocTis is now called Nidaris (repository name unchanged). It comes before Nippon; its cover is the full emblem (ovenbird on the house) with the name; the small symbol is only for tiny sizes.
-- The two main covers have small looping details (`src/scripts/capas-vivas.ts`): the Nidaris bird hops sideways and turns, and the Nippon logo gets dusty and is wiped clean. They stop off screen and with reduced motion.
+- The Nidaris cover has a small looping detail (`src/scripts/capas-vivas.ts`): the bird hops sideways and turns. It stops off screen and with reduced motion.
 - The first section says he is available for remote or on-demand projects, or an internship. This replaces the ban on the word "estágio" / "internship".
 - Dec 28, 2026: Nidaris is live. Democrápsulas and Áurea Den are listed under "Outros sistemas" as ETEC team projects, each with Felipe's role.
 - Dec 28, 2026: the demo pages hosted here (`/clientes/lsa`, `/clientes/lsa-sistema`, `/clientes/barbearia`) were removed. The projects have their own addresses, and `netlify.toml` redirects the old ones.
@@ -26,9 +26,14 @@ Felipe asked to rebuild the technical area with a new, animated look. Until he s
 - Dec 28, 2026: in Projetos, Nidaris and Nippon stay large. Quinta Navalha and LSA are medium cards, side by side on a computer and stacked on a phone; LSA carries "Em desenvolvimento". CVVJ and Contractsys stay small.
 - Dec 28, 2026: AI is mentioned only in the front-end line of the Nidaris and Nippon notes ("a maior parte"). The Quinta Navalha and LSA cards say "Arquitetura definida por mim, com referência nos backends que escrevi para a Nippon e o Nidaris."
 - Dec 29, 2026: the demo warning is a panel smaller than the screen. It grows from the clicked button and shrinks into the yellow bar. Moving between pages of the site fades. The LSA demo asks for Gestão or Oficina on every visit and has a switch on the yellow bar; its notifications are marked "Planejado" because the real system does not have them yet. The Quinta Navalha demo uses one-hour slots.
-- Both portfolios live on this domain. `/` is no longer a redirect: it is the link page, with three frames, Clientes (`/clientes`), Técnico (`/tecnico`) and Estudo (not clickable until `/aprendizado` exists). `/links` redirects to `/`.
+- Dec 30, 2026: on `/tecnico`, Nippon, Quinta Navalha and LSA show a stack of cards: the cover in front and two system screens behind, with arrows (`src/components/tecnico/Cartas.astro`). The screens come from the demos, with made-up data. Nidaris keeps its current cover and has no stack. The Nippon cover is the red car in the shop, a sharp photo from the Nippon repository, with the logo beside it and no dust effect. Only Nippon keeps the authorship note.
+- Dec 30, 2026: in "Outros sistemas", Democrápsulas and Áurea Den became a single row, Anseris Team, which links to the team site. The home server has its own row.
+- Dec 30, 2026: the Nippon, Quinta Navalha and LSA stacks change cards only with the arrows, a click or a swipe, never by themselves or with the scroll. Quinta Navalha and LSA each also have one technical decision, taken from its code and tests.
+- Dec 30, 2026: every cover on `/clientes` is an animated scene (`src/scripts/vitrine/capas.ts`) that answers to the mouse and to a click. Nidaris: the bird over the street. Nippon: only the car, on a fully black background, with a light that goes back and forth. LSA: the machine cutting, in three layers taken from the woodshop animation, and nothing else. Quinta Navalha: the barber pole turning and a phone where a customer books and pays, with a Pix icon that rises at the payment. This replaces the photo covers and the dust effect.
+- Both portfolios live on this domain. `/` is no longer a redirect: it is the link page, with three frames, Clientes (`/clientes`), Técnico (`/tecnico`) and GitHub (his profile, "Projetos open source", opens in a new tab). GitHub is a trial from Dec 30, 2026, in the place of Estudo, which was not clickable; `/aprendizado` still comes later. `/links` redirects to `/`.
 - `/clientes` is the showcase that used to be in the `showcase-site` repository. It keeps its own look, fonts and texts; the layout and stamp rules in section 11 do not apply to it.
 - `/clientes` keeps the free, smooth scroll (Lenis) with a mouse. On touch screens it moves one scene per gesture (`src/scripts/vitrine/passos.ts`): a small swipe finishes the scene by itself. With reduced motion the covers still move, in a calm version.
+- Dec 30, 2026: at the end of `/clientes`, WhatsApp is the main action: a button from edge to edge in the middle of the screen. The name is small, on the same line as the email, Instagram and home links.
 - Every area links back to `/`: the name in the top menu and "Página inicial" at the bottom.
 
 ---

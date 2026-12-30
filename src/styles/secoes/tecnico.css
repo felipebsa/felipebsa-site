@@ -22,8 +22,37 @@
   .subtitulo { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 4rem 0 1rem; }
 
   .projeto + .projeto { margin-top: clamp(4rem, 8vw, 7rem); }
-  .foto-proj { position: relative; height: clamp(17rem, 72vh, 46rem); overflow: hidden; border-radius: 20px; background: var(--surface-sunken); }
-  .foto-proj > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+  /* A capa do Nidaris aparece inteira, na proporção dela */
+  .foto-proj { position: relative; overflow: hidden; border-radius: 20px; background: var(--surface-sunken); }
+  .foto-proj > img:first-child { width: 100%; height: auto; }
+
+  /* Cartas empilhadas (Cartas.astro). --i é o lugar na pilha: 0 na frente, e cada uma atrás anda um --passo para a direita e para cima. */
+  .cartas { --passo: clamp(0.6rem, 1.5vw, 1.4rem); }
+  .monte { display: grid; padding: calc(var(--passo) * (var(--total) - 1)) calc(var(--passo) * (var(--total) - 1)) 0 0; cursor: pointer; touch-action: pan-y; user-select: none; }
+  .carta { grid-area: 1 / 1; position: relative; overflow: hidden; aspect-ratio: 1200 / 627; border-radius: 20px; background: var(--surface-sunken); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent), 0 10px 30px -12px rgb(0 0 0 / 0.45); z-index: calc(10 - var(--i)); transform: translate(calc(var(--passo) * var(--i)), calc(var(--passo) * var(--i) * -1)); transition: transform 0.6s var(--ease); }
+  .fechada .carta { transform: none; }
+  .carta.no-ar { z-index: 20; }
+  .carta > img { width: 100%; height: 100%; object-fit: cover; }
+  /* As de trás ficam um pouco apagadas, para a da frente saltar */
+  .carta::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--bg); opacity: calc(min(var(--i), 1) * 0.25); transition: opacity 0.4s; }
+  .passar { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
+  .passar[hidden] { display: none; }
+  .passar p { margin-right: auto; font-size: 0.95rem; color: var(--ink-muted); }
+  .passar b { margin-right: 0.5rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 400; color: var(--primary); }
+  .passar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--border); border-radius: 99px; transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease); }
+  .passar button:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .passar button:active { transform: scale(0.94); }
+  /* A seta do site aponta para fora (diagonal): aqui ela deita para os lados */
+  .passar svg { width: 1.1rem; height: 1.1rem; transform: rotate(45deg); }
+  .passar [data-passo='-1'] svg { transform: rotate(-135deg); }
+
+  /* Pilha grande (Nippon), no PC: o tamanho respeita a altura da janela, para a carta e as setas caberem juntas na tela. */
+  @media (min-width: 861px) and (min-height: 560px) {
+    .projeto > .cartas > * { width: min(100%, (100svh - 11rem) * 1.86); margin-inline: auto; }
+  }
+  /* Tela larga: o menu vira coluna na esquerda (navbar.css), então a pilha deixa o espaço dele livre */
+  @media (min-width: 1536px) { .projeto > .cartas > * { max-width: calc(100vw - 27rem); } }
+
   .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 7rem); padding-top: 2rem; }
   .ficha h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.035em; line-height: 1; font-weight: 700; margin-bottom: 0.9rem; }
   .ficha p { font-size: 1.1rem; line-height: 1.55; color: var(--ink); }
@@ -36,15 +65,16 @@
   .ficha .nota { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
 
   /* Barbearia e LSA: lado a lado no PC, um embaixo do outro no celular. O selo fica ao lado do nome para os textos dos dois começarem na mesma altura. */
-  .medios { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(4rem, 8vw, 7rem); }
-  .medios article { display: flex; flex-direction: column; }
+  .medios { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(4rem, 8vw, 7rem); }
+  /* subgrid: imagem, nome, texto, decisão técnica, stacks e botões ocupam as mesmas linhas nos dois cards, então eles ficam do mesmo tamanho */
+  .medios article { display: grid; grid-template-rows: subgrid; grid-row: span 6; align-content: start; }
   .medios .nome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin: 1.4rem 0 0.7rem; }
-  .medios img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 1px solid var(--border); border-radius: 20px; }
   .medios .selo { border-radius: 99px; padding: 0.2rem 0.8rem; background: var(--primary); color: var(--on-primary); font-family: var(--font-mono); font-size: 0.8rem; }
   .medios h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); letter-spacing: -0.03em; line-height: 1; font-weight: 700; }
   .medios p { line-height: 1.55; }
+  .medios .ponto { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); font-size: 0.95rem; color: var(--ink-muted); }
+  .medios .ponto b { font-weight: 600; color: var(--ink); }
   .medios .pilha { margin: 1rem 0 1.3rem; }
-  .medios .nota { margin-top: 1.4rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
 
   .linhas a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr 9rem; gap: 1.5rem; align-items: center; border-top: 1px solid var(--border); padding: 1.5rem 0.8rem; transition: background-color 0.3s, color 0.3s, padding 0.45s var(--ease); }
   .linhas li:last-child a { border-bottom: 1px solid var(--border); }
@@ -137,17 +167,9 @@
   .contato > .rodape { max-width: none; margin-top: 3rem; border-top: 1px solid color-mix(in srgb, var(--on-primary) 30%, transparent); padding-top: 1rem; font-size: 0.9rem; }
   .mais { margin-top: 1.6rem; }
 }
-/* Nidaris e Nippon têm a logo na imagem: aparecem inteiras, na proporção delas. */
 @layer components {
-  .foto-nidaris, .foto-nippon { height: auto; }
-  .foto-nidaris > img:first-child, .foto-nippon > img:first-child { height: auto; }
-  @media (max-width: 860px) { .foto-proj:not(.foto-nidaris, .foto-nippon) { height: 24rem; } .linhas em { text-align: left; } }
+  @media (max-width: 860px) { .linhas em { text-align: left; } .medios article + article { margin-top: 3.5rem; } }
 
-  /* Capas vivas (src/scripts/capas-vivas.ts): o pássaro do Nidaris e a sujeira na logo da Nippon. */
+  /* Capas vivas (src/scripts/capas-vivas.ts): o pássaro do Nidaris. */
   .passaro { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sujeira { --limpo: -60%; position: absolute; inset: 0; pointer-events: none; }
-  .sujeira .logo { position: absolute; left: 27.5%; top: 13.333%; width: 45%; height: 54.222%; -webkit-mask: linear-gradient(100deg, transparent calc(var(--limpo) - 0.4%), #000 var(--limpo)); mask: linear-gradient(100deg, transparent calc(var(--limpo) - 0.4%), #000 var(--limpo)); }
-  .sujeira img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-  /* A linha que limpa: reta, de cima a baixo, na inclinação das letras. A borda direita dela é onde a sujeira acaba. */
-  .sujeira i { position: absolute; top: -10%; bottom: -10%; left: calc(24.8% + var(--limpo) * 0.504); width: 5%; opacity: 0; transform: translateX(-100%) skewX(-10deg); transform-origin: 100% 42%; background: linear-gradient(90deg, transparent, rgb(255 250 240 / 0.16) 93%, rgb(255 255 255 / 0.9) 95%); }
 }
