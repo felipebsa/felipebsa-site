@@ -9,7 +9,8 @@
   @media (prefers-reduced-motion: reduce) { .navbar.flutuando { animation: none; } }
   /* No celular tem menu, que abre numa pílula. */
   @media (max-width: 767px) {
-    .navbar { flex-wrap: wrap; justify-content: flex-end; }
+    /* gap só entre colunas: o menu fechado é uma linha de altura zero e o vão dela sobrava embaixo dos botões */
+    .navbar { flex-wrap: wrap; justify-content: flex-end; gap: 0 1rem; }
     /* 15.5rem: cabem o Currículo, o idioma, o tema e o ☰ */
     .navbar.flutuando { max-width: 15.5rem; }
     .navbar.menu-aberto { max-width: 15.5rem; padding: .35rem .4rem .35rem .6rem; background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 .8rem 2rem -1rem rgba(0,0,0,.55); }
