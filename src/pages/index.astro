@@ -3,16 +3,19 @@
 // Para liberar um quadro, preencha o href dele. Sem href, ele fica escuro e sem clique.
 import Base from '../layouts/BaseVitrine.astro';
 import { contato } from '../content/vitrine/contato';
+import perfil from '../content/perfil.json';
+
+const github = perfil.links.find((l) => l.rotulo === 'GitHub')!.url;
 
 // onda: força da ondulação das ripas. Na foto de rosto ela é bem fraca, para não deformar.
 const quadros = [
   { id: 'clientes', nome: 'Clientes', texto: 'Sites e sistemas para a sua empresa', href: '/clientes/', img: '/clientes/img/home-felipe.webp', ripas: 14, onda: 0.006 },
   { id: 'tecnico', nome: 'Técnico', texto: 'Projetos, código e experiência', href: '/tecnico/', img: '/clientes/img/links-codigo.webp', ripas: 10, onda: 0.055 },
-  { id: 'estudo', nome: 'Estudo', texto: 'Em breve', href: '', img: '', ripas: 10, onda: 0 },
+  { id: 'github', nome: 'GitHub', texto: 'Projetos open source', href: github, img: '/clientes/img/home-github.svg', ripas: 10, onda: 0.03 },
 ];
 ---
 <Base titulo="Felipe Barbosa" miniatura="/clientes/previa.png" cor="#14180c" classe="bg-noite font-texto text-creme selection:bg-salvia selection:text-noite"
-  descricao="Clientes, técnico e estudo: escolha por onde entrar.">
+  descricao="Clientes, técnico e GitHub: escolha por onde entrar.">
   <main>
     <header>
       <h1>{contato.nome}</h1>
@@ -22,7 +25,7 @@ const quadros = [
       {quadros.map((q) => {
         const Quadro = q.href ? 'a' : 'div';
         return (
-          <Quadro id={q.id} class="quadro" data-onda={q.onda} {...(q.href ? { href: q.href } : {})} style={`--n:${q.ripas};${q.img ? `--img:url(${q.img})` : ''}`}>
+          <Quadro id={q.id} class="quadro" data-onda={q.onda} {...(q.href ? { href: q.href } : {})} {...(q.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} style={`--n:${q.ripas};${q.img ? `--img:url(${q.img})` : ''}`}>
             <span class="vidro" aria-hidden="true">
               {Array.from({ length: q.ripas }, (_, i) => <span class="ripa" style={`--i:${i}`}><span class="foto"></span></span>)}
             </span>
@@ -65,9 +68,8 @@ const quadros = [
   #clientes .vidro::after, #tecnico .vidro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 24 12 / 0.92) 4%, rgb(20 24 12 / 0.6) 34%, rgb(20 24 12 / 0) 68%); }
   #clientes .vidro::after { background: linear-gradient(0deg, rgb(20 24 12 / 0.94) 6%, rgb(20 24 12 / 0.72) 26%, rgb(20 24 12 / 0) 46%); }
   #tecnico .vidro::after { background: linear-gradient(0deg, var(--color-salvia) 34%, rgb(185 199 138 / 0) 78%); }
-  #estudo .foto { display: none; }
-  #estudo .ripa::after { background: linear-gradient(90deg, rgb(242 238 227 / 0.07), rgb(242 238 227 / 0) 30%, rgb(20 24 12 / 0.55)); }
-  #estudo { color: #a3ab86; }
+  #github .vidro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 24 12 / 0.92) 14%, rgb(20 24 12 / 0.55) 34%, rgb(20 24 12 / 0) 56%); }
+  #github .ripa::after { opacity: 0.55; }
 
   /* Celular e tablet: a foto é uma só, parada, com as linhas do vidro por cima.
      Uma cópia da foto em cada ripa, redesenhada sem parar, pesa demais no celular (a imagem piscava).
@@ -76,6 +78,8 @@ const quadros = [
     .foto { display: none; }
     .ripa { animation: none; }
     a.quadro .vidro { background: var(--img) 50% 55% / cover; }
+    /* Quadro pequeno: o texto sobe mais, então o desenho escurece antes */
+    #github .vidro::after { background: linear-gradient(0deg, rgb(20 24 12 / 0.94) 36%, rgb(20 24 12 / 0.7) 56%, rgb(20 24 12 / 0) 78%); }
   }
 
   a.quadro:focus-visible { outline: 3px solid var(--color-ambar); outline-offset: 3px; }
