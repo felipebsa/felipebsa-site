@@ -52,7 +52,7 @@ function avisar(texto) {
   caixa.textContent = texto;
   caixa.style.cssText =
     "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;width:max-content;max-width:calc(100vw - 32px);" +
-    "padding:12px 18px;border-radius:10px;background:#e8c16e;color:#14180c;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px #0006";
+    "padding:12px 18px;border-radius:10px;background:#e3a54e;color:#14180c;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px #0006";
   // Um <dialog> aberto cobre todo o resto da página, então o aviso entra dentro dele
   (document.querySelector("dialog[open]") || document.body).append(caixa);
   setTimeout(() => caixa.remove(), 4500);
